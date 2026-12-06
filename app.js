@@ -1099,12 +1099,12 @@
      INTERVIEW SETUP
   ============================================================ */
   var resumeContext = '';
-  var resumeToken = 0;       // bumped on every new file / Remove, so an old slow read is ignored
+  var resumeReader = null;   // FileReader currently reading the file, so Remove can cancel it
   var RESUME_HINT = 'PDF, DOC, DOCX or TXT — up to 5 MB.';
 
   // Remove button: forget the chosen resume completely (file, text and status message).
   function clearResume(){
-    resumeToken++;
+    if(resumeReader){ try{ resumeReader.abort(); }catch(err){} resumeReader = null; }
     resumeContext = '';
     document.getElementById('setup-resume').value = '';
     document.getElementById('resume-status').textContent = RESUME_HINT;
@@ -1112,47 +1112,10 @@
   }
   document.getElementById('resume-remove').addEventListener('click', clearResume);
 
-  // ---- Resume text extraction (PDF, DOCX, TXT). Libraries load only when needed, from /vendor. ----
-  var loadedScripts = {};
-  function loadScriptOnce(src){
-    if(!loadedScripts[src]){
-      loadedScripts[src] = new Promise(function(resolve, reject){
-        var el = document.createElement('script');
-        el.src = src; el.onload = resolve;
-        el.onerror = function(){ delete loadedScripts[src]; reject(new Error('Could not load ' + src)); };
-        document.head.appendChild(el);
-      });
-    }
-    return loadedScripts[src];
-  }
-
-  async function extractResumeText(file){
-    var ext = (file.name.split('.').pop() || '').toLowerCase();
-    if(ext === 'txt' || file.type === 'text/plain') return file.text();
-    if(ext === 'pdf'){
-      await loadScriptOnce('vendor/pdf.min.js');
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
-      var pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-      var out = [];
-      for(var n = 1; n <= Math.min(pdf.numPages, 10); n++){      // first 10 pages is plenty for a resume
-        var page = await pdf.getPage(n);
-        var content = await page.getTextContent();
-        out.push(content.items.map(function(it){ return it.str; }).join(' '));
-      }
-      return out.join('\n');
-    }
-    if(ext === 'docx'){
-      await loadScriptOnce('vendor/mammoth.browser.min.js');
-      var res = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
-      return res.value;
-    }
-    throw { code: 'doc' };      // legacy .doc (binary Word) cannot be read in the browser
-  }
-
   document.getElementById('setup-resume').addEventListener('change', function(e){
     var file = e.target.files[0];
     var status = document.getElementById('resume-status');
-    var myToken = ++resumeToken;
+    if(resumeReader){ try{ resumeReader.abort(); }catch(err){} resumeReader = null; }
     resumeContext = '';
     document.getElementById('resume-remove').hidden = true;
     if(!file) { status.textContent = RESUME_HINT; return; }
@@ -1170,23 +1133,15 @@
       e.target.value = '';
       return;
     }
+    if(file.type === 'text/plain'){
+      var reader = new FileReader();
+      resumeReader = reader;
+      reader.onload = function(){ if(resumeReader === reader){ resumeContext = String(reader.result || '').slice(0, 4000); resumeReader = null; } };
+      reader.onerror = function(){ status.textContent = 'Could not read that file — continuing without it.'; };
+      reader.readAsText(file);
+    }
+    status.textContent = 'Attached: ' + file.name;
     document.getElementById('resume-remove').hidden = false;
-    status.textContent = 'Reading ' + file.name + '…';
-    extractResumeText(file).then(function(text){
-      if(myToken !== resumeToken) return;                 // removed or replaced while reading
-      text = (text || '').replace(/\s+/g, ' ').trim();
-      if(text.length < 20){
-        status.textContent = 'Attached: ' + file.name + ' — no readable text found (is it a scanned image?). Continuing without it.';
-        return;
-      }
-      resumeContext = text.slice(0, 4000);
-      status.textContent = 'Attached: ' + file.name + ' — resume text read (' + Math.min(text.length, 4000) + ' characters used).';
-    }).catch(function(err){
-      if(myToken !== resumeToken) return;
-      status.textContent = (err && err.code === 'doc')
-        ? 'Old .doc files cannot be read. Please save it as .docx or PDF and upload again.'
-        : 'Could not read ' + file.name + ' — continuing without it.';
-    });
   });
 
   function getSetupValues(){

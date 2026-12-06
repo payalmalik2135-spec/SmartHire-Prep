@@ -1,0 +1,7 @@
+{
+  "name": "smarthire-prep",
+  "version": "1.0.0",
+  "description": "AI mock-interview prep platform (final-year project)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

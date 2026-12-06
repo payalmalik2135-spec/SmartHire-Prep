@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartHire Prep — Prepare Smarter. Interview Better. Get Hired.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="field-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1" y="1" width="42" height="42" rx="11" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="1.4"/>
+        <path d="M13 27L21 15L25 21L31 12" stroke="url(#arrowGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 12H31V18" stroke="url(#arrowGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="13" cy="27" r="2.1" fill="#F0C75E"/>
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0B1012"/>
+            <stop offset="1" stop-color="#050708"/>
+          </linearGradient>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#C8102E"/>
+            <stop offset="1" stop-color="#D4A72C"/>
+          </linearGradient>
+          <linearGradient id="arrowGrad" x1="13" y1="27" x2="31" y2="12" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E31B23"/>
+            <stop offset="1" stop-color="#F0C75E"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="brand-name">SMART<span>HIRE</span> PREP</span>
+    </div>
+
+    <nav class="links" aria-label="Primary">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#features" data-nav="features">Features</a>
+      <a href="#how-it-works" data-nav="how-it-works">How It Works</a>
+      <a href="#rounds" data-nav="rounds">Interview</a>
+      <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+      <a href="#history" data-nav="history">History</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span id="nav-guest-actions" style="display:flex; align-items:center; gap:14px;">
+        <a class="btn btn-ghost" href="#signin">Sign In</a>
+        <a class="btn btn-primary" href="#rounds">Get Started</a>
+      </span>
+      <span id="nav-user-actions" class="user-menu" hidden>
+        <button type="button" class="user-menu-trigger" id="user-menu-trigger">
+          <span id="user-menu-label">Account</span> ▾
+        </button>
+        <div class="user-menu-panel" id="user-menu-panel" hidden>
+          <div class="user-menu-name" id="user-menu-name">—</div>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#history">History</a>
+          <button type="button" id="user-menu-profile">Profile</button>
+          <button type="button" id="user-menu-logout">Logout</button>
+        </div>
+      </span>
+      <button class="nav-toggle" aria-label="Open menu" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="page-marketing" class="app-page">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">AI-powered interview preparation</span>
+        <h1 class="headline">Prepare smarter.<br>Interview <span class="accent">better.</span><br>Get hired.</h1>
+        <p class="lede">Practice realistic AI-powered interviews, receive personalized feedback, and build the confidence you need to succeed.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#rounds">Start Practicing</a>
+          <a class="btn btn-ghost btn-lg" href="#features">Explore Features</a>
+        </div>
+      </div>
+
+      <div class="dash-wrap">
+        <div class="dash-orb" aria-hidden="true"></div>
+        <div class="dash-card">
+          <div class="dash-head">
+            <span class="dash-title">AI Interview Analytics</span>
+            <span class="dash-live">Preview</span>
+          </div>
+          <p class="dash-note">Sample visualization — your results appear after completing an interview.</p>
+
+          <div class="analytics-list">
+            <div class="analytics-row">
+              <div class="analytics-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg></div>
+              <div><h4>Real-time evaluation</h4><p>Scored the moment you answer</p></div>
+            </div>
+            <div class="analytics-row">
+              <div class="analytics-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg></div>
+              <div><h4>Technical + HR analysis</h4><p>Every interview format covered</p></div>
+            </div>
+            <div class="analytics-row">
+              <div class="analytics-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg></div>
+              <div><h4>Personalized feedback</h4><p>What to improve, and how</p></div>
+            </div>
+            <div class="analytics-row">
+              <div class="analytics-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg></div>
+              <div><h4>Progress tracking</h4><p>Watch your scores over time</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section-pad" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Platform</span>
+        <h2 class="section-title">Everything you need to succeed</h2>
+        <p class="section-sub">A complete practice loop built around how real interviews actually happen.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feat-card">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 14.5 2 2 4-4"/></svg></div>
+          <h3>AI Resume Analysis</h3>
+          <p>Upload your resume and get an instant skill breakdown mapped to your target role.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/></svg></div>
+          <h3>Personalized AI Interviews</h3>
+          <p>Practice with an interviewer that adapts its questions to your resume and role.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6c0 2 1.5 3 3 3h6"/><path d="m12 10 3 3-3 3"/><circle cx="6" cy="4" r="1.6"/></svg></div>
+          <h3>Dynamic Follow-Up Questions</h3>
+          <p>Answers you give shape the next question, just like a real conversation.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg></div>
+          <h3>Realistic Technical Questions</h3>
+          <p>Face the kind of technical questions actually asked in your domain.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 4 14h6l-1 7 9-11h-6z"/></svg></div>
+          <h3>Instant AI Feedback</h3>
+          <p>See what worked and what to fix right after every answer.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5s-1.2 6.2-3.4 8.5c-2.2-2.3-3.4-5.3-3.4-8.5S9.8 5.8 12 3.5Z"/></svg></div>
+          <h3>English &amp; Hinglish Support</h3>
+          <p>Practice in the language you're most comfortable interviewing in.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13"/><path d="M11 20V8"/><path d="M18 20V4"/></svg></div>
+          <h3>Adaptive Difficulty</h3>
+          <p>Questions get harder as you improve, so you're always stretched, not stalled.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.9" fill="currentColor"/></svg></div>
+          <h3>Personalized Improvement Plan</h3>
+          <p>Get a clear, ranked list of exactly what to practice next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section-pad" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Process</span>
+        <h2 class="section-title">Your path to success</h2>
+        <p class="section-sub">Six steps from resume to a real, confident interview performance.</p>
+      </div>
+
+      <div class="path">
+        <div class="path-step"><div class="path-num">1</div><h4>Upload Resume</h4><p>Share your resume so the AI understands your background.</p></div>
+        <div class="path-step"><div class="path-num">2</div><h4>AI Analyzes Skills</h4><p>We map your strengths, gaps, and the roles you're ready for.</p></div>
+        <div class="path-step"><div class="path-num">3</div><h4>Select Job Role</h4><p>Choose the role and interview type you want to practice.</p></div>
+        <div class="path-step"><div class="path-num">4</div><h4>Start Interview</h4><p>Answer live as the AI interviewer responds in real time.</p></div>
+        <div class="path-step"><div class="path-num">5</div><h4>Receive Feedback</h4><p>Get a scored breakdown of skill, communication, and confidence.</p></div>
+        <div class="path-step"><div class="path-num">6</div><h4>Improve &amp; Practice</h4><p>Revisit weak points and re-attempt until you're ready.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERVIEW TYPES -->
+  <section class="section-pad" id="interview">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Interview library</span>
+        <h2 class="section-title">Practice every round you'll face</h2>
+        <p class="section-sub">Six interview formats, each built around how that round is actually run.</p>
+      </div>
+
+      <div class="interview-grid">
+        <div class="int-card">
+          <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg></div>
+          <h3>Technical Interview</h3>
+          <p>Data structures, algorithms, and role-specific technical rounds.</p>
+        </div>
+        <div class="int-card">
+          <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 20c.3-2.6 1.9-4.2 4-4.6"/></svg></div>
+          <h3>HR Interview</h3>
+          <p>Salary expectations, notice period, and culture-fit conversations.</p>
+        </div>
+        <div class="int-card">
+          <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>
+          <h3>Project Discussion</h3>
+          <p>Deep dives into the projects on your resume, the way panels actually ask.</p>
+        </div>
+        <div class="int-card">
+          <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5.5"/></svg></div>
+          <h3>Problem Solving</h3>
+          <p>Think out loud through open-ended problems under time pressure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band" id="about">
+    <h2>Your next interview starts here</h2>
+    <p>SmartHire Prep pairs realistic AI interviews with honest feedback, so the next room you walk into feels familiar.</p>
+    <div class="cta-actions">
+      <a class="btn btn-gold btn-lg" href="#rounds">Start Practicing</a>
+      <a class="btn btn-ghost btn-lg" href="#features">Explore Features</a>
+    </div>
+  </section>
+</main>
+
+<!-- Themed confirmation dialog (used when leaving an interview in progress) -->
+<div class="confirm-overlay" id="confirm-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="confirm-box">
+    <h3 id="confirm-title">Leave interview?</h3>
+    <p id="confirm-message"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-ghost" id="confirm-cancel">Stay</button>
+      <button type="button" class="btn btn-primary" id="confirm-ok">Leave</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SIGN IN (name only) ============ -->
+<section class="app-page" id="page-signin" hidden>
+  <div class="app-shell auth-narrow">
+    <div class="app-head">
+      <button type="button" class="back-link" id="signin-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1>Welcome to SmartHire Prep</h1>
+      <p>Enter your name to continue your interview preparation.</p>
+    </div>
+    <form class="app-card" id="name-form" novalidate>
+      <div id="signin-banner"></div>
+      <div class="field-group">
+        <label class="field-label" for="signin-name">Your name</label>
+        <input class="text-input" id="signin-name" type="text" maxlength="80" autocomplete="name" placeholder="e.g. Payal Sharma">
+        <div class="field-hint">No password or email needed. Your practice history is saved on this device under this name.</div>
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit" id="name-continue-btn" style="width:100%; justify-content:center;">Continue</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="app-page" id="page-profile" hidden>
+  <div class="app-shell auth-narrow">
+    <div class="app-head">
+      <button type="button" class="back-link" id="profile-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1>Your Profile</h1>
+    </div>
+    <div class="app-card">
+      <div id="profile-banner"></div>
+      <div class="profile-head">
+        <div class="profile-avatar" id="profile-avatar" aria-hidden="true"></div>
+        <div>
+          <div class="user-menu-name" id="profile-name-display" style="font-size:1.1rem;">&mdash;</div>
+        </div>
+      </div>
+      <div class="profile-row"><span>Account created</span><span id="profile-created-row">&mdash;</span></div>
+      <form id="profile-form" novalidate style="margin-top:24px;">
+        <div class="field-group">
+          <label class="field-label" for="profile-name-input">Your name</label>
+          <input class="text-input" id="profile-name-input" type="text" maxlength="80" autocomplete="name" placeholder="Add your name">
+          <div class="field-hint">Shown in the menu and on your reports.</div>
+        </div>
+        <button class="btn btn-primary" type="submit" id="profile-save-btn">Save name</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERVIEW HISTORY ============ -->
+<section class="app-page" id="page-history" hidden>
+  <div class="app-shell wide">
+    <div class="app-head">
+      <button type="button" class="back-link" id="history-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1>Interview History</h1>
+      <p>Every interview you've completed, saved to your account.</p>
+    </div>
+    <div id="history-body"><!-- filled by JS --></div>
+  </div>
+</section>
+
+<!-- ============ INTERVIEW ROUNDS ============ -->
+<section class="app-page" id="page-rounds" hidden>
+  <div class="app-shell wide">
+    <div class="app-head">
+      <button type="button" class="back-link" id="rounds-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1>Choose your interview round</h1>
+      <p>Pick the round you want to practice — you'll choose your job role next.</p>
+    </div>
+
+    <div class="interview-grid" id="rounds-grid">
+      <button type="button" class="int-card round-card" data-type="Technical">
+        <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg></div>
+        <h3>Technical Interview</h3>
+        <p>Role-specific technical questions, reasoning, and problem solving.</p>
+      </button>
+      <button type="button" class="int-card round-card" data-type="HR">
+        <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 20c.3-2.6 1.9-4.2 4-4.6"/></svg></div>
+        <h3>HR Interview</h3>
+        <p>Background, motivation, teamwork, and career-goal conversations.</p>
+      </button>
+      <button type="button" class="int-card round-card" data-type="Project Discussion">
+        <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>
+        <h3>Project Discussion</h3>
+        <p>Deep dives into your projects — architecture, decisions, and trade-offs.</p>
+      </button>
+      <button type="button" class="int-card round-card" data-type="Problem Solving">
+        <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5.5"/></svg></div>
+        <h3>Problem Solving</h3>
+        <p>Coding reasoning, algorithms, debugging, and complexity trade-offs.</p>
+      </button>
+      <button type="button" class="int-card round-card" data-type="Mixed">
+        <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Mixed Interview</h3>
+        <p>A full-spectrum round covering background, projects, technical, and behavioral.</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERVIEW SETUP ============ -->
+<section class="app-page" id="page-setup" hidden>
+  <div class="app-shell full">
+    <div class="app-head">
+      <button type="button" class="back-link" id="setup-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1 id="setup-heading">Set up your interview</h1>
+      <p>Choose your role and format — the AI interviewer builds every question around what you pick here.</p>
+    </div>
+
+    <div class="app-card summary-card">
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="summary-label">Interview Type</span>
+          <span class="summary-value" id="summary-type">Not selected</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Job Role</span>
+          <span class="summary-value" id="summary-role">Not selected</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Difficulty</span>
+          <span class="summary-value" id="summary-difficulty">Medium</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Language</span>
+          <span class="summary-value" id="summary-language">English</span>
+        </div>
+      </div>
+      <div class="answer-actions" style="margin-top:16px;">
+        <button type="button" class="btn btn-ghost" id="btn-change-type">Change Interview Type</button>
+        <button type="button" class="btn btn-ghost" id="btn-change-role">Change Role</button>
+      </div>
+    </div>
+
+    <div class="app-card">
+      <div id="setup-banner"></div>
+
+      <div class="field-group">
+        <span class="field-label">Job role</span>
+        <input class="text-input" id="role-search" type="text" placeholder="Search roles — e.g. React, DevOps, Penetration Tester…" style="margin-bottom:14px;">
+        <div id="role-categories" class="role-categories"></div>
+        <p class="field-hint" id="role-selected-hint">Selected: Software Engineer</p>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Difficulty</span>
+        <div class="pill-group" id="setup-difficulty">
+          <input type="radio" name="difficulty" id="diff-0" value="Easy"><label for="diff-0">Easy</label>
+          <input type="radio" name="difficulty" id="diff-1" value="Medium" checked><label for="diff-1">Medium</label>
+          <input type="radio" name="difficulty" id="diff-2" value="Hard"><label for="diff-2">Hard</label>
+          <input type="radio" name="difficulty" id="diff-3" value="Adaptive"><label for="diff-3">Adaptive</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Language</span>
+        <div class="pill-group" id="setup-language">
+          <input type="radio" name="language" id="lang-0" value="English" checked><label for="lang-0">English</label>
+          <input type="radio" name="language" id="lang-1" value="Hinglish"><label for="lang-1">Hinglish</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Number of questions</span>
+        <div class="pill-group" id="setup-count">
+          <input type="radio" name="count" id="count-0" value="5" checked><label for="count-0">5</label>
+          <input type="radio" name="count" id="count-1" value="10"><label for="count-1">10</label>
+          <input type="radio" name="count" id="count-2" value="15"><label for="count-2">15</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Resume (optional)</span>
+        <div class="file-drop">
+          <input type="file" id="setup-resume" accept=".pdf,.doc,.docx,.txt">
+          <span id="resume-status">PDF, DOC, DOCX or TXT — up to 5 MB.</span>
+          <button type="button" class="btn btn-ghost resume-remove" id="resume-remove" hidden aria-label="Remove attached resume">&#10005; Remove</button>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:0;">
+        <button class="btn btn-primary btn-lg" type="button" id="setup-start">Start Interview</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERVIEW SESSION ============ -->
+<section class="app-page" id="page-session" hidden>
+  <div class="app-shell full">
+    <div class="app-head">
+      <button type="button" class="back-link" id="session-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1 id="session-title">Interview in progress</h1>
+      <p id="session-sub">Answer honestly — you can try again before moving on.</p>
+    </div>
+    <div class="app-card">
+      <div id="session-banner"></div>
+
+      <div class="interviewer state-ready" id="interviewer">
+        <div class="interviewer-avatar" id="interviewer-avatar">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#ivBg)" stroke="url(#ivRing)" stroke-width="1.4"/>
+            <circle class="interviewer-eye" cx="22" cy="19" r="3.2" fill="#F0C75E"/>
+            <path class="interviewer-core-ring" d="M13 30c2.2-3.4 5.8-5.2 9-5.2s6.8 1.8 9 5.2" stroke="#C8102E" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="ivBg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0B1012"/><stop offset="1" stop-color="#050708"/>
+              </linearGradient>
+              <linearGradient id="ivRing" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C8102E"/><stop offset="1" stop-color="#D4A72C"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="interviewer-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="interviewer-status">
+          <span class="interviewer-state-label" id="interviewer-state-label">Ready</span>
+          <span class="interviewer-state-sub">SmartHire AI Interviewer</span>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span id="session-progress-label">Question 1 of 5</span>
+        <span id="session-role-label"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="session-progress-fill" style="width:0%"></div></div>
+
+      <div class="question-box" id="session-question">Loading your first question…</div>
+
+      <div class="voice-controls" id="voice-controls">
+        <button class="btn btn-ghost" type="button" id="voice-play" title="Play question">▶ Play</button>
+        <button class="btn btn-ghost" type="button" id="voice-pause" title="Pause">⏸ Pause</button>
+        <button class="btn btn-ghost" type="button" id="voice-replay" title="Replay from start">⟳ Replay</button>
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-faint);">
+          🔊 <input type="range" id="voice-volume" min="0" max="1" step="0.05" value="1">
+        </label>
+        <span id="voice-status" class="field-hint" style="margin-top:0;"></span>
+      </div>
+
+      <div id="session-answer-block">
+        <textarea class="text-input" id="session-answer" placeholder="Type your answer here…"></textarea>
+
+        <div class="answer-actions">
+          <button class="btn btn-primary" type="button" id="session-submit">Submit Answer</button>
+          <button class="btn btn-ghost" type="button" id="session-end">End Interview</button>
+        </div>
+      </div>
+
+      <div id="session-eval" class="eval-card" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL REPORT ============ -->
+<section class="app-page" id="page-report" hidden>
+  <div class="app-shell wide">
+    <div class="app-head">
+      <button type="button" class="back-link" id="report-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1>Your interview report</h1>
+      <p id="report-sub">Here's how this session went.</p>
+    </div>
+    <div class="app-card" id="report-body">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="app-page" id="page-dashboard" hidden>
+  <div class="app-shell wide">
+    <div class="app-head">
+      <button type="button" class="back-link" id="dashboard-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1 id="dashboard-title">Your dashboard</h1>
+      <p>Track every interview you've completed and how you're improving.</p>
+    </div>
+    <div id="dashboard-body">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUESTION BANK STATUS (developer view: open #qbank) ============ -->
+<section class="app-page" id="page-qbank" hidden>
+  <div class="app-shell wide">
+    <div class="app-head">
+      <button type="button" class="back-link" id="qbank-back" aria-label="Go back"><svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back</span></button>
+      <h1>Question Bank Status</h1>
+      <p>Developer view. Counts come from the build report written when the bank files were validated (duplicates and invalid rows are never counted). Minimum per interview type: <strong id="qbank-min">300</strong>.</p>
+    </div>
+    <div id="qbank-body"><p style="color:var(--text-dim);">Loading…</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="26" height="26" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="42" height="42" rx="11" fill="#0B1012" stroke="#7F0712" stroke-width="1.4"/>
+          <path d="M13 27L21 15L25 21L31 12" stroke="#D4A72C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M25 12H31V18" stroke="#D4A72C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13" cy="27" r="2.1" fill="#F0C75E"/>
+        </svg>
+        <span>SmartHire Prep</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#rounds">Interview</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+    <p class="footer-meta">SmartHire Prep — a final-year AI interview preparation project. Demo interface, for academic and portfolio use.</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

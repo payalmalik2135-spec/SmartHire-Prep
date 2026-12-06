@@ -1,0 +1,362 @@
+[
+ [
+  "SQL Queries and Windows",
+  "E",
+  "Coding",
+  "Given employees(id, name, dept_id, salary) and departments(id, name), write a query listing every department with its employee count, including departments that have no employees.",
+  "LEFT JOIN;GROUP BY;COUNT of nullable column",
+  "SELECT d.name, COUNT(e.id) FROM departments d LEFT JOIN employees e ON e.dept_id = d.id GROUP BY d.id, d.name. COUNT(e.id) ignores NULLs, so empty departments show 0, whereas COUNT(*) would wrongly show 1."
+ ],
+ [
+  "SQL Queries and Windows",
+  "M",
+  "Coding",
+  "Table users(id, email) contains duplicate emails. Write a statement that deletes the duplicates but keeps the row with the lowest id for each email.",
+  "MIN id per group;DELETE with subquery;ROW_NUMBER alternative",
+  "DELETE FROM users WHERE id NOT IN (SELECT MIN(id) FROM users GROUP BY email). MySQL needs the subquery wrapped in a derived table, and a ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) approach deleting rows numbered above 1 also works."
+ ],
+ [
+  "SQL Queries and Windows",
+  "M",
+  "Coding",
+  "From sales(region, month, revenue) write a query that returns every row together with the running total of revenue within its region ordered by month.",
+  "window function;PARTITION BY;ORDER BY frame",
+  "SELECT region, month, revenue, SUM(revenue) OVER (PARTITION BY region ORDER BY month) AS running_total FROM sales. The window restarts for each region and accumulates in month order."
+ ],
+ [
+  "SQL Queries and Windows",
+  "M",
+  "Coding",
+  "With orders(id, customer_id, created_at), write a query for customers who ordered at some point but have placed no order in the last 30 days.",
+  "GROUP BY HAVING;MAX date;date arithmetic",
+  "SELECT customer_id FROM orders GROUP BY customer_id HAVING MAX(created_at) < CURRENT_DATE - INTERVAL '30 days'. A customer's latest order is older than the cutoff, so there was no recent activity."
+ ],
+ [
+  "SQL Queries and Windows",
+  "H",
+  "Coding",
+  "Table events(user_id, ts) is a click stream where a session ends after 30 minutes of inactivity. Using window functions, how do you assign a session number to every event per user?",
+  "LAG;gap flag;cumulative SUM",
+  "Use LAG(ts) over (PARTITION BY user_id ORDER BY ts) to compute the gap, flag rows where the gap is null or over 30 minutes as 1, then take a running SUM of the flag per user to get the session number."
+ ],
+ [
+  "SQL Queries and Windows",
+  "E",
+  "Debugging",
+  "Why does SELECT * FROM t WHERE col = NULL return no rows even when some col values are null, and how do you fix it?",
+  "three-valued logic;IS NULL;NULL comparison",
+  "Any comparison with NULL evaluates to UNKNOWN, not true, so no row passes the filter. Use WHERE col IS NULL, or IS NOT DISTINCT FROM where supported."
+ ],
+ [
+  "SQL Queries and Windows",
+  "H",
+  "Optimization",
+  "This query is slow on 50 million rows even though created_at is indexed: SELECT * FROM orders WHERE DATE(created_at) = '2025-03-01'. Why, and how would you rewrite it?",
+  "function on indexed column;sargable predicate;range scan",
+  "Wrapping the column in a function prevents the index from being used, forcing a full scan. Rewrite as created_at >= '2025-03-01' AND created_at < '2025-03-02' so the index range scan works."
+ ],
+ [
+  "Concurrency Puzzles",
+  "M",
+  "Debugging",
+  "Four Python threads each run 'counter += 1' one million times on a shared integer, yet the total is often below 4,000,000. Why, and what are two fixes?",
+  "read-modify-write race;lock;thread-local accumulation",
+  "The increment is a read, add and write sequence that is not atomic, so updates are lost when threads interleave. Protect it with a lock, or have each thread count locally and add its total once at the end."
+ ],
+ [
+  "Concurrency Puzzles",
+  "M",
+  "Problem Solving",
+  "Five philosophers sit at a table with one fork between each pair, and each needs two forks to eat. If all grab the left fork first they freeze; give two ways to prevent the deadlock.",
+  "circular wait;resource ordering;limiting concurrent diners",
+  "Impose a global order on forks so everyone picks the lower-numbered one first, which breaks circular wait, or allow at most four philosophers to try at once. A try-lock with back-off or a central arbiter also works."
+ ],
+ [
+  "Concurrency Puzzles",
+  "H",
+  "Coding",
+  "Implement a bounded blocking queue with put and take using a mutex and condition variables. What must each waiting loop do after waking up?",
+  "condition variables;while loop recheck;notify",
+  "Each wait sits in a while loop that re-checks the condition (full for put, empty for take) because of spurious wakeups and competing consumers. After changing state, signal the opposite condition so waiting threads proceed."
+ ],
+ [
+  "Concurrency Puzzles",
+  "M",
+  "Problem Solving",
+  "A cache does 'if key not in cache: cache[key] = load(key)' and under 100 parallel requests the expensive load runs 100 times. How do you ensure it runs once per key?",
+  "per-key lock;single-flight;double-checked lookup",
+  "Use a per-key lock or a single-flight map of in-progress futures so followers wait for the first loader's result. Re-check the cache after acquiring the lock to avoid redundant loads."
+ ],
+ [
+  "Concurrency Puzzles",
+  "H",
+  "Architecture",
+  "Eight threads add to counters in a shared map keyed by many different keys. Why can a single global lock become a bottleneck, and how does lock striping help?",
+  "contention;lock striping;concurrent map",
+  "One lock serialises all updates even for unrelated keys. Striping splits keys across several locks, or using a concurrent map with per-bucket locking or atomic counters, lets updates to different keys proceed in parallel."
+ ],
+ [
+  "Concurrency Puzzles",
+  "M",
+  "Problem Solving",
+  "Two threads must print numbers 1 to 10 alternately, one printing odd and the other even, so the output is in order. How do you coordinate them?",
+  "turn variable;condition variable or semaphore;alternation",
+  "Share a turn indicator guarded by a lock and condition variable, or use two semaphores that hand control back and forth. Each thread waits for its turn, prints, then signals the other."
+ ],
+ [
+  "Debugging Code Snippets",
+  "E",
+  "Debugging",
+  "In JavaScript, 'for (var i = 0; i < 3; i++) { setTimeout(() => console.log(i), 0); }' prints 3 3 3. Why, and how do you get 0 1 2?",
+  "var scoping;closures;event loop",
+  "var is function scoped so all callbacks share one i, which is already 3 when the timers run after the loop. Declare it with let so each iteration gets its own binding."
+ ],
+ [
+  "Debugging Code Snippets",
+  "E",
+  "Debugging",
+  "A Java method contains 'if (user.getRole() == \"ADMIN\")' where the role string comes from a database, and the check sometimes fails. What is the bug?",
+  "reference equality;string equals;interning",
+  "The == operator compares object references, not content, so equal strings from a database are different objects. Use \"ADMIN\".equals(role), which also avoids a null pointer."
+ ],
+ [
+  "Debugging Code Snippets",
+  "M",
+  "Debugging",
+  "A Node handler is 'app.post(\"/u\", (req, res) => { db.save(req.body); res.send(\"ok\"); })' and sometimes users are missing. What is wrong and how do you fix it?",
+  "unawaited promise;error handling;async handler",
+  "db.save returns a promise that is not awaited, so the response is sent before the write finishes and failures are unhandled. Make the handler async, await the save and send an error response if it rejects."
+ ],
+ [
+  "Debugging Code Snippets",
+  "M",
+  "Debugging",
+  "A Python function 'def avg(xs): return sum(xs) / len(xs)' crashes in production for some inputs. What input causes it, and how would you fix and test it?",
+  "empty input;ZeroDivisionError;edge-case tests",
+  "An empty list makes len(xs) zero and raises ZeroDivisionError. Decide the contract, either returning None or raising a clear ValueError, and add tests for empty, single and large inputs."
+ ],
+ [
+  "Debugging Code Snippets",
+  "M",
+  "Debugging",
+  "An endpoint paginates with OFFSET page*size and users see duplicate rows across pages when new records are inserted meanwhile. Why does it happen and what do you change?",
+  "offset instability;keyset pagination;stable ordering",
+  "Inserts shift rows so later pages overlap earlier ones, and the order may not be deterministic. Use keyset pagination on a unique ordered key such as (created_at, id) and return a cursor for the next page."
+ ],
+ [
+  "Debugging Code Snippets",
+  "H",
+  "Debugging",
+  "Connection A updates a row and commits, but connection B, which opened a REPEATABLE READ transaction earlier, still reads the old value. Is this a bug, and how do you get fresh data?",
+  "snapshot isolation;transaction boundaries;isolation levels",
+  "It is expected, since REPEATABLE READ gives B a consistent snapshot taken when its transaction began. End and restart the transaction or use READ COMMITTED if fresh reads are required."
+ ],
+ [
+  "Two Pointers",
+  "E",
+  "Algorithmic Reasoning",
+  "Given the sorted array [1,2,4,7,11,15] and target 15, find a pair that sums to the target using constant extra space.",
+  "two pointers;sorted input;O(n)",
+  "Start with pointers at both ends, move left up when the sum is too small and right down when too large. It finds 4 and 11 in O(n) time and O(1) space."
+ ],
+ [
+  "Two Pointers",
+  "M",
+  "Coding",
+  "Remove duplicates in place from the sorted array [0,0,1,1,1,2,2,3] and return the new length, which is 4. Which pointers do you use?",
+  "slow and fast pointers;in-place;sorted order",
+  "Keep a write pointer for the last unique position and a read pointer scanning ahead, copying a value only when it differs from the last written one. It runs in O(n) time with O(1) space."
+ ],
+ [
+  "Two Pointers",
+  "M",
+  "Algorithmic Reasoning",
+  "Given heights [1,8,6,2,5,4,8,3,7], find two lines that hold the most water; the answer is 49. Why is moving the shorter pointer inward correct?",
+  "two pointers;greedy argument;area formula",
+  "Area is width times the shorter height, so moving the taller side can only reduce width without raising the limiting height. Always moving the shorter side is the only move that can improve the result, giving O(n)."
+ ],
+ [
+  "Two Pointers",
+  "M",
+  "Coding",
+  "Sort an array containing only 0, 1 and 2, such as [2,0,2,1,1,0], in a single pass with constant extra space.",
+  "Dutch national flag;three pointers;in-place",
+  "Maintain low, mid and high pointers: swap 0s to the front, 2s to the back and advance mid over 1s. Do not advance mid after swapping with high. Time is O(n) and space O(1)."
+ ],
+ [
+  "Backtracking and Recursion",
+  "M",
+  "Algorithmic Reasoning",
+  "Generate all subsets of [1,2,3]. How many are there and what is the time complexity?",
+  "include or exclude choice;2^n subsets;O(n*2^n)",
+  "Each element is either included or excluded, giving 2^n = 8 subsets, and copying each subset costs up to n, so the time is O(n*2^n)."
+ ],
+ [
+  "Backtracking and Recursion",
+  "M",
+  "Coding",
+  "List all valid strings of 3 pairs of parentheses, which has 5 results. How does the algorithm avoid building invalid strings?",
+  "backtracking;open and close counts;Catalan number",
+  "Add an open parenthesis while opens used are less than n, and a close parenthesis only while closes used are less than opens. This prunes invalid prefixes and yields the Catalan number of results."
+ ],
+ [
+  "Backtracking and Recursion",
+  "H",
+  "Algorithmic Reasoning",
+  "Place 4 queens on a 4x4 board so none attack each other. How does backtracking prune the search and how do you check conflicts quickly?",
+  "row by row placement;column and diagonal sets;pruning",
+  "Place one queen per row and skip any square whose column, r-c diagonal or r+c diagonal is already used, tracked in sets for O(1) checks. Backtrack when a row has no safe square. N=4 has 2 solutions."
+ ],
+ [
+  "Backtracking and Recursion",
+  "M",
+  "Coding",
+  "From candidates [2,3,6,7] and target 7, find all unique combinations that sum to the target where numbers may be reused. What is the approach?",
+  "start index;reuse allowed;pruning on remainder",
+  "Recurse with a start index and remaining sum, trying each candidate from the start index onward without advancing past it to allow reuse, and stop when the remainder goes negative. The answers are [2,2,3] and [7]."
+ ],
+ [
+  "Bit Manipulation",
+  "E",
+  "Algorithmic Reasoning",
+  "Every number in [4,1,2,1,2] appears twice except one. Find the single one in O(n) time and O(1) space.",
+  "XOR properties;cancelling pairs;O(1) space",
+  "XOR of all elements cancels equal pairs because a^a=0 and a^0=a, leaving the unique number 4."
+ ],
+ [
+  "Bit Manipulation",
+  "M",
+  "Conceptual",
+  "How do you test whether n is a power of two in constant time, and how can you count set bits quickly?",
+  "n and n-1;Kernighan trick;positive check",
+  "n > 0 and (n & (n-1)) == 0 is true only for a single set bit. Repeating n &= n-1 clears the lowest set bit each time, so counting takes as many steps as there are set bits."
+ ],
+ [
+  "Bit Manipulation",
+  "M",
+  "Conceptual",
+  "How do you swap two integers without a temporary variable using XOR, and when is this a bad idea?",
+  "XOR swap;aliasing;readability",
+  "a ^= b; b ^= a; a ^= b swaps the values. It fails if both names refer to the same location because the value becomes zero, and it is less readable and no faster on modern compilers."
+ ],
+ [
+  "Bit Manipulation",
+  "H",
+  "Algorithmic Reasoning",
+  "In an array where every element appears three times except one, such as [2,2,3,2], find the single element in O(n) time and O(1) space.",
+  "bit counting modulo 3;state machine;ones and twos",
+  "For each bit position, sum the bits across all numbers modulo 3, which leaves the unique number's bit. An equivalent trick keeps ones and twos masks updated per element. The answer here is 3."
+ ],
+ [
+  "Design Data Structures",
+  "M",
+  "Coding",
+  "Implement a Trie supporting insert, search and startsWith. What is the time per operation and how does memory compare with a hash set?",
+  "trie nodes;O(L) operations;prefix queries",
+  "Each operation walks one node per character, so it costs O(L) for a word of length L. Tries support prefix queries and shared prefixes but use more memory per node than a hash set."
+ ],
+ [
+  "Design Data Structures",
+  "H",
+  "Algorithmic Reasoning",
+  "Design a queue with O(1) amortised enqueue and dequeue that also supports getMax in O(1).",
+  "monotonic deque;auxiliary structure;amortised O(1)",
+  "Keep the normal queue plus a deque of candidate maximums in decreasing order, removing smaller tail elements on enqueue and popping the head when the dequeued item equals it."
+ ],
+ [
+  "Design Data Structures",
+  "H",
+  "Coding",
+  "Design a set supporting insert, delete and getRandom all in average O(1) time.",
+  "array plus hash map;swap with last;index tracking",
+  "Store elements in a dynamic array and a hash map from value to index. On delete, swap the element with the last one, update the map and pop, so random access by index stays uniform."
+ ],
+ [
+  "Design Data Structures",
+  "M",
+  "Coding",
+  "Design a circular buffer with capacity k and explain how to tell a full buffer from an empty one.",
+  "head and tail pointers;modulo arithmetic;size counter",
+  "Keep head, tail and a size counter, advancing indices modulo k. The head equals the tail in both states, so the extra size counter or a wasted slot distinguishes full from empty."
+ ],
+ [
+  "Design Data Structures",
+  "H",
+  "Coding",
+  "Implement a time-based key-value store with set(key, value, timestamp) and get(key, timestamp) returning the latest value at or before that timestamp.",
+  "per-key sorted history;binary search;O(log n) lookup",
+  "Store a list of (timestamp, value) pairs per key, appended in increasing time, and binary search for the rightmost timestamp not greater than the query. Set is O(1) and get is O(log n)."
+ ],
+ [
+  "String Processing",
+  "E",
+  "Coding",
+  "Check whether two strings are anagrams of each other, ignoring case, in linear time.",
+  "character counts;hash map or array;normalisation",
+  "Lowercase both strings, compare lengths, and count characters in a fixed array or map, incrementing for one and decrementing for the other. All counts must end at zero. Time is O(n)."
+ ],
+ [
+  "String Processing",
+  "M",
+  "Coding",
+  "Compress 'aaabccdddd' into 'a3b1c2d4'. Which edge cases matter?",
+  "run-length encoding;edge cases;two indexes",
+  "Scan the string counting consecutive equal characters and append the character with its count. Edge cases are the empty string, a single character, counts of ten or more and input containing digits."
+ ],
+ [
+  "String Processing",
+  "M",
+  "Algorithmic Reasoning",
+  "Find the longest palindromic substring of 'babad' using expand-around-centre, and state the complexity.",
+  "centre expansion;2n-1 centres;O(n^2)",
+  "Expand outward from each of the 2n-1 centres, odd and even, tracking the longest match. 'bab' or 'aba' is correct, and the cost is O(n^2) time with O(1) space."
+ ],
+ [
+  "String Processing",
+  "H",
+  "Algorithmic Reasoning",
+  "Implement strStr, finding the first index of a needle in a haystack, faster than O(n*m) in the worst case. Outline how KMP achieves that.",
+  "failure function;prefix table;O(n+m)",
+  "KMP precomputes for the needle the longest proper prefix that is also a suffix at each position, so after a mismatch the matcher jumps instead of restarting. The total time is O(n+m)."
+ ],
+ [
+  "String Processing",
+  "M",
+  "Problem Solving",
+  "What rules must you check to validate an IPv4 address string such as '192.168.1.01'?",
+  "four octets;numeric range;leading zeros",
+  "There must be exactly four dot-separated parts, each digits only, in 0 to 255 and without leading zeros unless it is exactly '0'. So '192.168.1.01' is invalid."
+ ],
+ [
+  "Matrix and Sorting",
+  "M",
+  "Coding",
+  "Rotate an n x n matrix 90 degrees clockwise in place. What two steps do it?",
+  "transpose;reverse rows;in-place O(1) space",
+  "Transpose the matrix along its main diagonal, then reverse each row. This rotates clockwise in O(n^2) time and O(1) extra space."
+ ],
+ [
+  "Matrix and Sorting",
+  "M",
+  "Algorithmic Reasoning",
+  "Search for a value in a matrix where every row and every column is sorted ascending, in O(m+n) time.",
+  "staircase search;top-right start;elimination",
+  "Start at the top-right corner: if the value is larger than the target move left, if smaller move down. Each step eliminates a row or column, so at most m+n steps are needed."
+ ],
+ [
+  "Matrix and Sorting",
+  "M",
+  "Trade-off",
+  "When would you choose merge sort over quicksort for backend data, and what is the worst case of each?",
+  "stability;external sorting;worst case",
+  "Merge sort is stable, always O(n log n) and suits external or linked-list sorting, but needs O(n) extra space. Quicksort is usually faster in memory with good constants but has an O(n^2) worst case with poor pivots."
+ ],
+ [
+  "Matrix and Sorting",
+  "E",
+  "Coding",
+  "You must sort one million user records by last name and then first name. How do you do it with a comparator or key, and why does stability matter?",
+  "multi-key sort;comparator;stable sort",
+  "Sort with a composite key such as (last_name, first_name), giving O(n log n). A stable sort also lets you sort by the secondary key first then the primary key, preserving order among ties."
+ ]
+]

@@ -1,0 +1,650 @@
+[
+[
+"Model Selection",
+"E",
+"Project Discussion",
+"Which model families did you shortlist for your project, and what criteria narrowed the list down to the one you shipped?",
+"shortlist criteria;data size and type;interpretability;latency",
+"A strong answer names concrete candidates (for example linear model, random forest, gradient boosting) and the criteria used to cut them: data size and type, accuracy on validation, interpretability needs, latency and maintenance cost."
+],
+[
+"Model Selection",
+"M",
+"Trade-off",
+"For tabular data, gradient-boosted trees and neural networks are both options. Which did you choose for your project, or which would you choose, and why?",
+"tabular data;gradient boosting;sample size;tuning effort",
+"On moderate-sized tabular data gradient-boosted trees usually win: they handle mixed types, missing values and non-linearity with less tuning and data. Neural nets are justified for very large data, unstructured inputs or multi-modal needs."
+],
+[
+"Model Selection",
+"M",
+"Conceptual",
+"Did your project need a model that handles missing values, categorical columns or monotonic constraints natively? How did that requirement shape the algorithm you picked?",
+"native missing handling;categorical support;monotonic constraints;preprocessing burden",
+"Libraries such as LightGBM, XGBoost and CatBoost handle missing values natively, and some support categorical features and monotonic constraints, reducing preprocessing and pipeline risk. A good answer ties these requirements to a concrete choice."
+],
+[
+"Model Selection",
+"H",
+"Trade-off",
+"Suppose a model scores 1 percent better on your metric but is ten times slower and harder to explain. Describe a similar trade-off in your project and how you resolved it.",
+"marginal gain;latency;explainability;business value",
+"A strong answer weighs the gain in business terms (does 1 percent change decisions or revenue), checks latency and explanation requirements, and often picks the simpler model unless the lift is material and the cost is acceptable."
+],
+[
+"Model Selection",
+"E",
+"Project Discussion",
+"How much of your project time went into comparing algorithms versus improving the data and features, and was that split right in hindsight?",
+"time allocation;data-centric work;diminishing returns",
+"Most projects gain more from better data and features than from swapping algorithms; a good answer gives an honest split, evidence of where gains came from, and what they would rebalance."
+],
+[
+"Model Selection",
+"M",
+"Scenario",
+"Your dataset has 2,000 rows and 300 features. How would you choose a model family and protect against overfitting through the selection process itself?",
+"small data;regularised models;feature reduction;selection bias",
+"With few rows relative to features, favour regularised linear models or shallow, heavily constrained trees, reduce features, use repeated or nested cross-validation, and limit how many candidates you compare to avoid optimistic selection bias."
+],
+[
+"Model Selection",
+"M",
+"Practical",
+"Describe how you compared candidate models fairly in your project: what was held constant across them, and what was allowed to differ?",
+"same splits;same features;equal tuning budget;random seeds",
+"Fair comparison uses identical splits, features and metric, a similar tuning budget per model, and several seeds so differences are not noise; only the algorithm and its own hyperparameters vary."
+],
+[
+"Model Selection",
+"H",
+"Conceptual",
+"Did you use a linear or generalised linear model anywhere in your project? Which assumptions did you check, and what made it suitable or unsuitable?",
+"linearity;residual diagnostics;link function;multicollinearity",
+"A good answer names the assumptions relevant to the model (linearity in the link scale, independence, appropriate error distribution, limited multicollinearity), the diagnostics used such as residual plots, and why the model did or did not fit the data."
+],
+[
+"Model Selection",
+"M",
+"Project Discussion",
+"Two models in your project scored within noise of each other. What tie-breakers did you apply to choose between them?",
+"statistical noise;simplicity;inference cost;robustness",
+"When differences fall inside fold-to-fold variance, prefer the simpler, cheaper, more interpretable and more robust model, and check behaviour on key slices before deciding."
+],
+[
+"Model Selection",
+"H",
+"Architecture",
+"How did you decide whether one global model or separate models per segment (region, product, customer type) was right for your project?",
+"global versus local models;data volume per segment;shared features;maintenance",
+"Segment models can capture different dynamics but fragment data and multiply maintenance; a global model with segment features or hierarchical structure often generalises better. Evidence comes from comparing per-segment metrics for both options."
+],
+[
+"Model Selection",
+"M",
+"Practical",
+"How did you decide between building a model from scratch and fine-tuning or reusing a pre-trained model in your project?",
+"transfer learning;data availability;compute cost;domain shift",
+"Pre-trained models help when labelled data is scarce and the domain is close to the pre-training data; a strong answer compares fine-tuned versus from-scratch results, cost and licensing, and notes domain-shift risks."
+],
+[
+"Hyperparameter Tuning",
+"E",
+"Project Discussion",
+"Which hyperparameters had the biggest impact on your final model, and how did you learn that?",
+"sensitivity analysis;learning rate;tree depth;regularisation strength",
+"A good answer names a few influential parameters (for example learning rate, depth, regularisation) and shows how it learned this, such as importance plots from the search or one-at-a-time sweeps."
+],
+[
+"Hyperparameter Tuning",
+"M",
+"Trade-off",
+"Did you use grid search, random search or Bayesian optimisation for your project, and why?",
+"random search efficiency;Bayesian optimisation;search budget;dimensionality",
+"Random search covers important dimensions better than grid under a fixed budget; Bayesian methods such as Optuna help when evaluations are expensive. The choice should reflect budget and number of hyperparameters."
+],
+[
+"Hyperparameter Tuning",
+"M",
+"Conceptual",
+"How did you stop heavy hyperparameter tuning from overfitting your validation set?",
+"validation overfitting;holdout test set;limited search;nested CV",
+"Keep a separate untouched test set, limit the number of trials, prefer cross-validated scores, and confirm the final gain on the test set; nested cross-validation gives an unbiased estimate when tuning is extensive."
+],
+[
+"Hyperparameter Tuning",
+"H",
+"Conceptual",
+"Did you use nested cross-validation in your project? When is its extra cost worth paying?",
+"inner and outer loop;unbiased estimate;small datasets;compute cost",
+"Nested CV tunes in an inner loop and evaluates in an outer loop, giving an unbiased performance estimate; it is worth it on small datasets or when reporting a model comparison, but is costly on large data where a holdout suffices."
+],
+[
+"Hyperparameter Tuning",
+"M",
+"Practical",
+"How did you define the search ranges for your hyperparameters, and which ones did you search on a log scale?",
+"log scale;prior knowledge;range boundaries;iterative narrowing",
+"Parameters spanning orders of magnitude such as learning rate or regularisation strength should be searched on a log scale; ranges come from defaults and prior experience and are widened if best values sit at a boundary."
+],
+[
+"Hyperparameter Tuning",
+"M",
+"Debugging",
+"How did you use early stopping in your project, and what mistake could you make if the stopping set was also your reporting set?",
+"early stopping;validation set reuse;optimistic estimate;number of rounds",
+"Early stopping picks the iteration count using a validation set, so the score on that set is optimistic. Report on a separate test set or use cross-validated rounds."
+],
+[
+"Hyperparameter Tuning",
+"E",
+"Optimization",
+"How much compute and time did tuning consume in your project, and what improvement did it actually deliver over default settings?",
+"tuning cost;baseline defaults;diminishing returns",
+"A strong answer quantifies both, often finding that defaults get most of the performance and extended tuning gives small gains that must be weighed against compute cost."
+],
+[
+"Hyperparameter Tuning",
+"H",
+"Problem Solving",
+"After tuning, your metric rose by 0.3 percentage points. How would you decide whether that improvement is real?",
+"seed variance;paired comparison;confidence interval;practical significance",
+"Compare across repeated seeds or folds using paired tests or bootstrap intervals, and ask whether the gain is large enough to change business outcomes; otherwise treat it as noise."
+],
+[
+"Cross-Validation",
+"E",
+"Project Discussion",
+"What validation scheme did you use in your project, and why was it better than a single train-test split?",
+"k-fold;variance of estimate;data efficiency",
+"Cross-validation uses all data for both training and evaluation across folds, giving a more stable estimate than one split, especially on small datasets."
+],
+[
+"Cross-Validation",
+"M",
+"Practical",
+"If your project had a time dimension, how did you structure validation to respect the order of time?",
+"walk-forward validation;no future data;expanding window;gap",
+"Use forward-chaining splits where each fold trains on the past and validates on the future, optionally with a gap between them, rather than shuffled k-fold which leaks future information."
+],
+[
+"Cross-Validation",
+"M",
+"Practical",
+"Your data had multiple rows per user. How did you split it so the same user never appeared in both training and validation?",
+"grouped k-fold;entity leakage;group identifiers",
+"Use group-aware splitting (GroupKFold) keyed on the entity id so all rows of an entity fall in one fold; otherwise the model memorises entities and scores are inflated."
+],
+[
+"Cross-Validation",
+"M",
+"Practical",
+"How did you make sure rare classes were represented in every fold of your project's validation?",
+"stratified k-fold;class proportion;small positive counts",
+"Stratified splitting preserves class proportions per fold; with very few positives, use fewer folds or repeated stratified CV so each fold still contains enough positives to measure."
+],
+[
+"Cross-Validation",
+"H",
+"Debugging",
+"Cross-validation gave 0.85 but the held-out test set gave 0.78 in a project like yours. List the plausible causes and how you would test each.",
+"distribution shift;leakage in CV;overfit selection;small test variance",
+"Causes include leakage in CV (grouping or time), repeated tuning on CV folds, test set drawn from a different period or population, and noisy small test sets. Check split design, adversarial validation and confidence intervals."
+],
+[
+"Cross-Validation",
+"M",
+"Conceptual",
+"How many folds did you use and what is the trade-off between choosing 5 and 10 or leave-one-out?",
+"bias and variance of estimate;compute;fold size",
+"More folds reduce bias of the estimate but raise compute and can raise variance; 5 or 10 folds are common compromises, and leave-one-out is mostly for tiny datasets."
+],
+[
+"Cross-Validation",
+"M",
+"Practical",
+"How did you keep your final test set untouched throughout your project, and what process stopped you or teammates from peeking at it?",
+"holdout discipline;single evaluation;process controls",
+"Lock the test set early, store it separately, evaluate on it once or rarely, and use team conventions or access controls so decisions are driven by validation data only."
+],
+[
+"Cross-Validation",
+"H",
+"Problem Solving",
+"Production data in your project looks different from historical data. How would you build a validation set that mimics production, for example using adversarial validation?",
+"adversarial validation;covariate shift;importance weighting",
+"Train a classifier to distinguish training from production-like rows; if it succeeds, shift exists. Then pick validation rows that resemble production or reweight samples to reflect it."
+],
+[
+"Cross-Validation",
+"E",
+"Project Discussion",
+"How did you report the spread of your cross-validation scores, and what did it tell you about model stability?",
+"mean and standard deviation;stability;fold variance",
+"Report mean plus standard deviation or interval across folds; a large spread signals instability or heterogeneous data, and can alter which model you trust."
+],
+[
+"Class Imbalance",
+"E",
+"Project Discussion",
+"What was the class ratio in your project's target, and how did it change your modelling and evaluation decisions?",
+"class ratio;metric choice;resampling",
+"A good answer states the ratio, explains why accuracy is misleading, and describes adjustments such as metric choice, weighting or sampling."
+],
+[
+"Class Imbalance",
+"M",
+"Trade-off",
+"Compare class weights, resampling and threshold moving as ways to handle imbalance. Which did you use for your project and why?",
+"class weights;over and undersampling;threshold tuning",
+"Class weights and threshold moving are cheap and do not alter the data; resampling can help some models but distorts probabilities. Choose by validated metric, simplicity and the need for calibrated probabilities."
+],
+[
+"Class Imbalance",
+"M",
+"Debugging",
+"Where in your pipeline did you apply techniques like SMOTE, and what goes wrong if you apply them before splitting the data?",
+"SMOTE;train only resampling;synthetic neighbours leak",
+"Resampling must be applied only to training folds. Doing it before the split puts synthetic copies derived from validation rows into training, inflating scores."
+],
+[
+"Class Imbalance",
+"H",
+"Conceptual",
+"After oversampling or reweighting the minority class in your project, how did you handle the distortion of predicted probabilities?",
+"prior shift;probability correction;recalibration",
+"Resampling changes the apparent base rate, so scores are not true probabilities. Correct with prior-shift adjustment or recalibrate on untouched data with Platt or isotonic methods."
+],
+[
+"Class Imbalance",
+"M",
+"Conceptual",
+"Why might PR-AUC be a better headline metric than ROC-AUC for a heavily imbalanced project, and which did you report?",
+"precision recall;ROC insensitivity;false positives",
+"ROC-AUC can look strong when negatives dominate because false positive rate stays small; PR-AUC focuses on precision and recall for the rare class and is more informative."
+],
+[
+"Class Imbalance",
+"M",
+"Data Interpretation",
+"Your test set has only 30 positive cases and recall is 0.80. What can and can't you conclude, and how would you express the uncertainty?",
+"small sample;confidence interval;binomial",
+"With 30 positives, 24 detected gives a wide interval (roughly 0.62 to 0.91 Wilson). State the interval, avoid claiming small gains, and gather more positives or use repeated CV."
+],
+[
+"Class Imbalance",
+"H",
+"Problem Solving",
+"When labelled positives were extremely rare, did you consider anomaly detection instead of supervised learning? How would you decide between them?",
+"anomaly detection;label availability;novel patterns",
+"Supervised learning works when enough reliable labels exist and future positives resemble past ones; anomaly detection suits unlabelled or evolving patterns but usually has lower precision. A hybrid is common."
+],
+[
+"Class Imbalance",
+"E",
+"Conceptual",
+"What is cost-sensitive learning, and did you encode different costs for false positives and false negatives in your project?",
+"misclassification costs;weighted loss;decision threshold",
+"Cost-sensitive learning builds unequal error costs into the loss or the decision threshold so the model minimises expected cost rather than error count."
+],
+[
+"Overfitting and Regularization",
+"E",
+"Project Discussion",
+"How did you detect overfitting in your project, and which signals convinced you it was happening?",
+"train validation gap;learning curves;performance drop",
+"The classic signal is high training performance with much lower validation performance, ideally visible in learning curves as the gap widens."
+],
+[
+"Overfitting and Regularization",
+"M",
+"Practical",
+"Which regularisation techniques did you apply in your project, and how did you pick their strength?",
+"L1 and L2;dropout;tree constraints;tuned by validation",
+"Common choices are L1 or L2 penalties, dropout, early stopping, and limits on tree depth or leaf size; strength is tuned by cross-validation against a held-out metric."
+],
+[
+"Overfitting and Regularization",
+"M",
+"Data Interpretation",
+"Your learning curve shows training error of 2 percent and validation error of 15 percent, and the gap is not closing as data grows. What would you try?",
+"high variance;regularisation;feature reduction;more data",
+"A large persistent gap indicates high variance: add regularisation, simplify the model, reduce features, augment data or collect more of it, and check for leakage-like memorisation."
+],
+[
+"Overfitting and Regularization",
+"M",
+"Data Interpretation",
+"Both training and validation errors in your project plateaued at a high value. What does that imply, and how did you respond?",
+"high bias;underfitting;richer features;model capacity",
+"This indicates high bias or inadequate features: increase model capacity, add informative features, reduce regularisation, or revisit the problem framing."
+],
+[
+"Overfitting and Regularization",
+"H",
+"Debugging",
+"How would you detect that a model in your project is memorising identifiers or near-unique fields instead of learning general patterns?",
+"high cardinality features;feature importance;ID ablation",
+"Look for IDs or near-unique columns with high importance, drop them and compare, and check performance on entities unseen during training; a big drop signals memorisation."
+],
+[
+"Overfitting and Regularization",
+"H",
+"Trade-off",
+"After your model plateaued, how did you decide between collecting better data and trying a more complex model?",
+"data-centric approach;error analysis;learning curve",
+"Use learning curves and error analysis: if more data keeps helping or errors come from label noise or missing signals, improve data; if the model underfits, add capacity."
+],
+[
+"Overfitting and Regularization",
+"E",
+"Project Discussion",
+"How did you decide your model was good enough to stop iterating, and who agreed to that?",
+"stopping criteria;business threshold;diminishing returns",
+"Define target performance up front from business need, stop when returns diminish or the target is met, and get stakeholder sign-off to avoid endless tuning."
+],
+[
+"Ensembles",
+"M",
+"Project Discussion",
+"Did your project use bagging, boosting or stacking? What drove that choice?",
+"bagging reduces variance;boosting reduces bias;stacking",
+"Bagging reduces variance (random forest), boosting reduces bias sequentially (gradient boosting), and stacking combines diverse models via a meta-learner; choose by validation lift and complexity."
+],
+[
+"Ensembles",
+"H",
+"Debugging",
+"What is the main pitfall when training the meta-learner in a stacked ensemble, and how did you or would you avoid it?",
+"out of fold predictions;leakage;meta-learner",
+"The meta-learner must be trained on out-of-fold predictions of the base models; using in-sample predictions leaks and makes the stack overconfident."
+],
+[
+"Ensembles",
+"M",
+"Trade-off",
+"Was the gain from your ensemble worth the added maintenance and serving complexity?",
+"complexity cost;accuracy gain;monitoring burden",
+"Weigh the lift against extra training pipelines, latency, monitoring and debugging cost; a small lift rarely justifies a many-model ensemble in production."
+],
+[
+"Ensembles",
+"M",
+"Conceptual",
+"How did you make sure the members of your ensemble were diverse enough to add value?",
+"diversity;error correlation;different feature views",
+"Ensembles help when members make different errors; check low correlation of errors and vary algorithms, features or data samples."
+],
+[
+"Ensembles",
+"E",
+"Conceptual",
+"If you used both random forest and gradient boosting in your project, how did their behaviour differ?",
+"parallel versus sequential;overfitting tendency;tuning sensitivity",
+"Random forests average independent deep trees and are robust with little tuning; gradient boosting builds shallow trees sequentially to fix errors, usually more accurate but more tuning-sensitive."
+],
+[
+"Ensembles",
+"H",
+"Optimization",
+"Your ensemble was too slow for production. What options like distillation or pruning did you consider?",
+"knowledge distillation;pruning members;latency budget",
+"Options include distilling the ensemble into a single smaller model, dropping low-contribution members, reducing tree counts, or quantising and compiling the model."
+],
+[
+"Ensembles",
+"M",
+"Practical",
+"How did you handle randomness in your model training so that results were stable across runs?",
+"random seeds;seed averaging;run-to-run variance",
+"Fix seeds for reproducibility, but also measure variance across seeds; averaging models from several seeds can reduce variance in the final predictions."
+],
+[
+"Error Analysis",
+"E",
+"Project Discussion",
+"Walk me through how you examined your model's mistakes and what you did with what you learned.",
+"manual review of errors;patterns;feedback to features",
+"A strong answer describes sampling errors, reading them manually, grouping them into patterns, and turning those patterns into feature, data or labelling changes."
+],
+[
+"Error Analysis",
+"M",
+"Practical",
+"How did you evaluate your model on slices such as region, device or customer tenure, and what did you find?",
+"slice metrics;hidden weak segments;subgroup performance",
+"Compute metrics per meaningful slice rather than only overall; averages can hide poor performance on small or important segments, guiding targeted fixes."
+],
+[
+"Error Analysis",
+"M",
+"Problem Solving",
+"How did you categorise errors into buckets and decide which bucket to fix first?",
+"error taxonomy;impact times frequency;effort",
+"Group errors by cause, estimate frequency and business cost per bucket, and prioritise by impact relative to effort."
+],
+[
+"Error Analysis",
+"H",
+"Problem Solving",
+"During error analysis, how would you tell whether a mistake came from a noisy label or from a genuine model weakness?",
+"label noise;expert review;inter-annotator agreement",
+"Have domain experts re-review sampled errors; confident predictions that disagree with the label often indicate label noise, while consistent systematic misses indicate model or feature gaps."
+],
+[
+"Error Analysis",
+"M",
+"Data Interpretation",
+"In your project's confusion matrix, which cell was the most costly in business terms, and how did that guide changes?",
+"false negatives versus false positives;cost matrix;threshold",
+"Map each cell to its business cost, then adjust the threshold, weights or features to reduce the costliest error type."
+],
+[
+"Error Analysis",
+"M",
+"Practical",
+"Describe how you reviewed the model's worst predictions with domain experts, and what they caught that metrics did not.",
+"qualitative review;domain knowledge;hidden issues",
+"Reviewing the largest-error cases with experts reveals data problems, unmodelled factors or business rules the metric did not show."
+],
+[
+"Error Analysis",
+"M",
+"Data Interpretation",
+"For a regression project, what patterns in residual plots did you look for, and what did each pattern indicate?",
+"residual plots;heteroscedasticity;nonlinearity;bias",
+"Residuals should look random around zero; curvature suggests missing non-linearity, funnel shapes indicate heteroscedasticity, and a non-zero mean signals bias or missing features."
+],
+[
+"Error Analysis",
+"H",
+"Data Interpretation",
+"Overall recall is 0.90 but it is 0.55 for customers in their first month. What conclusions and next steps would you draw?",
+"slice gap;cold start;data coverage;targeted features",
+"The aggregate hides a weak cold-start segment, probably from sparse history or training imbalance. Add features available early, segment-specific models or rules, and report the slice metric."
+],
+[
+"Interpretability",
+"E",
+"Project Discussion",
+"Did stakeholders in your project need explanations of model outputs, and how did that requirement shape the work?",
+"explanation requirement;audience;model choice",
+"A good answer identifies who needed explanations (regulators, operations, customers), what form they needed, and how that influenced model and tooling choices."
+],
+[
+"Interpretability",
+"M",
+"Conceptual",
+"How did you compute global feature importance in your project, and what are the pitfalls of impurity-based importance?",
+"permutation importance;impurity bias;high cardinality",
+"Impurity importance in trees favours high-cardinality or continuous features and is computed on training data; permutation importance on held-out data is more reliable but struggles with correlated features."
+],
+[
+"Interpretability",
+"M",
+"Conceptual",
+"If you used SHAP in your project, what can it tell you and what can it not tell you?",
+"additive attributions;not causal;correlated features",
+"SHAP attributes a prediction to features based on the model, giving local and global views, but it explains the model not the world, is not causal, and can mislead with correlated features."
+],
+[
+"Interpretability",
+"H",
+"Conceptual",
+"How do correlated features distort permutation importance, and how did you address this in your project?",
+"correlated features;importance splitting;grouped permutation",
+"Permuting one of two correlated features lets the model use the other, understating importance; use grouped permutation, remove redundancy or use conditional importance."
+],
+[
+"Interpretability",
+"M",
+"Practical",
+"Did you use partial dependence or ICE plots in your project? What did they reveal and what are their limits?",
+"partial dependence;ICE;feature interactions;independence assumption",
+"They show how predictions vary with a feature; PDP averages and can hide heterogeneity that ICE shows, and both assume features are independent, which is risky with correlation."
+],
+[
+"Interpretability",
+"M",
+"Scenario",
+"How would you explain an individual prediction from your project to a non-technical end user who disagrees with it?",
+"local explanation;plain language;actionable reasons",
+"Give the few main drivers in plain language, avoid jargon, state uncertainty, and provide a path to appeal or action rather than raw scores."
+],
+[
+"Interpretability",
+"H",
+"Trade-off",
+"Describe a situation in your project where accuracy and interpretability conflicted, and how the final decision was made.",
+"accuracy versus transparency;risk level;surrogate",
+"Higher-stakes or regulated decisions favour transparent models; a strong answer shows measured accuracy loss, stakeholder input, and possible compromises like monotonic constraints or surrogate explanations."
+],
+[
+"Interpretability",
+"M",
+"Project Discussion",
+"Did explanation tools ever expose a flaw in your model, such as reliance on a suspicious feature? What happened next?",
+"sanity check;spurious features;iteration",
+"Explanations can reveal reliance on leaky or spurious features; the answer should describe finding it, removing or fixing the feature and re-evaluating."
+],
+[
+"Interpretability",
+"E",
+"Conceptual",
+"Did you build a simple surrogate model or rule set to approximate your complex model? What was its fidelity?",
+"surrogate model;fidelity;decision tree approximation",
+"A surrogate such as a shallow tree is trained on the complex model's predictions to give an approximate, readable explanation; fidelity measures how closely it matches."
+],
+[
+"Fairness and Bias",
+"E",
+"Project Discussion",
+"Could your project's predictions affect different groups of people differently? How did you find out?",
+"group impact;disaggregated metrics;stakeholder awareness",
+"A good answer identifies relevant groups and compares error rates and outcomes across them rather than assuming uniform performance."
+],
+[
+"Fairness and Bias",
+"M",
+"Conceptual",
+"Which fairness criteria (demographic parity, equal opportunity, calibration across groups) did you consider, and why can they conflict?",
+"fairness metrics;impossibility results;base rates",
+"Different criteria encode different values and generally cannot all hold when base rates differ; choose according to the harm context and document the choice."
+],
+[
+"Fairness and Bias",
+"H",
+"Conceptual",
+"Why is simply dropping a sensitive attribute from your features often not enough, and what did you do about proxies?",
+"proxy variables;redlining;correlation checks",
+"Other features such as location can encode the sensitive attribute, so the model can still discriminate; test for proxies and measure outcomes by group, not just inputs."
+],
+[
+"Fairness and Bias",
+"M",
+"Practical",
+"How did you test for performance gaps across demographic or business groups in your project, and what thresholds triggered action?",
+"disaggregated evaluation;thresholds;small groups",
+"Compute metrics per group with confidence intervals, define acceptable gaps with stakeholders, and handle small groups carefully."
+],
+[
+"Fairness and Bias",
+"M",
+"Practical",
+"What mitigation options exist (pre-processing, in-processing, post-processing), and which would you use for your project?",
+"reweighting;constrained training;threshold adjustment",
+"Pre-processing reweights or rebalances data, in-processing adds fairness constraints, post-processing adjusts thresholds by group; choice depends on legal limits and accuracy trade-offs."
+],
+[
+"Fairness and Bias",
+"M",
+"Project Discussion",
+"How did you document the known limitations and appropriate use of your model so others would not misuse it?",
+"model card;intended use;limitations",
+"A model card states intended use, training data, metrics by slice, known failure modes and out-of-scope uses."
+],
+[
+"Fairness and Bias",
+"H",
+"Scenario",
+"Could your model's decisions influence the data it is later trained on, creating a feedback loop? Explain how you would detect and limit it.",
+"feedback loop;selective labels;exploration",
+"If decisions determine which outcomes are observed, retraining can reinforce past bias; mitigate with exploration, holdout randomisation and monitoring of segment-level outcomes."
+],
+[
+"Calibration",
+"E",
+"Project Discussion",
+"Did the downstream use of your model need true probabilities, or was ranking enough? How did you know?",
+"probabilities versus ranking;decision use",
+"Ranking only needs correct order; expected-cost decisions, risk scores and thresholds need calibrated probabilities. A good answer links the choice to the use case."
+],
+[
+"Calibration",
+"M",
+"Data Interpretation",
+"How would you read a reliability diagram for your model, and what does a curve below the diagonal mean?",
+"reliability diagram;overconfidence;predicted versus observed",
+"A curve below the diagonal means predicted probabilities exceed observed frequencies, so the model is overconfident; above means underconfident."
+],
+[
+"Calibration",
+"M",
+"Trade-off",
+"Platt scaling and isotonic regression both recalibrate scores. How do they differ and which would suit your project?",
+"Platt scaling;isotonic regression;data size;monotone mapping",
+"Platt fits a sigmoid and works with little data; isotonic is more flexible but needs more data and can overfit. Choose by validation calibration error and sample size."
+],
+[
+"Calibration",
+"H",
+"Problem Solving",
+"How would you recalibrate a model whose probabilities degraded after the population or base rate shifted?",
+"prior shift;recalibration;recent labelled data",
+"Estimate the new base rate and apply a prior-shift correction or refit a calibration map on recent labelled data, then monitor calibration continuously."
+],
+[
+"Calibration",
+"M",
+"Practical",
+"How did you choose an operating threshold using expected cost rather than 0.5 in your project?",
+"expected cost;cost ratio;calibrated probabilities",
+"With calibrated probabilities, the optimal threshold is cost of a false positive divided by the sum of both error costs; otherwise sweep thresholds on validation data against a cost curve."
+],
+[
+"Calibration",
+"M",
+"Conceptual",
+"Which probabilistic metrics did you track (log loss, Brier score) alongside AUC, and what extra information do they provide?",
+"log loss;Brier score;calibration;discrimination",
+"AUC measures ranking only; log loss and Brier score are proper scoring rules that also reflect calibration and confidence."
+],
+[
+"Calibration",
+"H",
+"Conceptual",
+"Did your project report prediction intervals or uncertainty? Explain a method such as quantile regression or conformal prediction and its guarantee.",
+"prediction intervals;conformal prediction;coverage",
+"Conformal prediction wraps any model and gives intervals with finite-sample marginal coverage under exchangeability; quantile regression estimates conditional quantiles directly but has no guarantee."
+]
+]

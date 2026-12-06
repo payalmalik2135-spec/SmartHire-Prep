@@ -1,0 +1,642 @@
+[
+ [
+  "Build Tooling",
+  "E",
+  "Project Discussion",
+  "Which bundler or build tool does your project use, and what does it do between your source files and the files the browser receives?",
+  "bundler role;transpilation;minification;dev server",
+  "A strong answer names the tool (Vite, Webpack, etc.) and explains that it resolves imports, transpiles modern syntax and JSX/TypeScript, bundles modules, minifies and fingerprints output for production."
+ ],
+ [
+  "Build Tooling",
+  "E",
+  "Practical",
+  "What differs between running your project's dev server and producing its production build, and how do the two outputs differ?",
+  "dev server;hot module replacement;minified output;source maps",
+  "The dev server serves unminified modules with fast hot reload and source maps, while the production build bundles, minifies, tree shakes and hashes filenames for caching and speed."
+ ],
+ [
+  "Build Tooling",
+  "M",
+  "Trade-off",
+  "Did you ever weigh switching your project's build tool, for instance from Webpack to Vite or the reverse? What would you gain and risk?",
+  "migration cost;build speed;plugin ecosystem;risk",
+  "A good answer compares build and HMR speed and simpler config against plugin compatibility, migration effort, and subtle output differences that need regression testing."
+ ],
+ [
+  "Build Tooling",
+  "M",
+  "Debugging",
+  "Describe a bug that appeared only in your production build and not in development. What caused it and how did you find it?",
+  "minification;environment differences;source maps;reproduction",
+  "Typical causes are dead code elimination, minifier name mangling, env variables missing at build time, or differing module ordering. Reproducing with a local production build plus source maps isolates it."
+ ],
+ [
+  "Build Tooling",
+  "M",
+  "Practical",
+  "How does your build handle non-JavaScript assets such as CSS, SVG and fonts, and which loaders or plugins are involved?",
+  "asset pipeline;loaders or plugins;CSS extraction;hashed filenames",
+  "The answer should describe how each asset type is processed, for example CSS extracted and minified, SVGs inlined or emitted as files, and fonts copied with content hashes."
+ ],
+ [
+  "Build Tooling",
+  "M",
+  "Optimization",
+  "How long do a cold build and an incremental rebuild take in your project, and what have you done to speed them up?",
+  "build time measurement;caching;parallelism;reducing work",
+  "Strong answers give real numbers and mention persistent caches, faster transpilers, narrower include paths, fewer heavy plugins or splitting the project."
+ ],
+ [
+  "Build Tooling",
+  "H",
+  "Conceptual",
+  "How does your build decide which browsers to support, and how does that affect transpilation and polyfills in your project?",
+  "browserslist;transpile targets;polyfills;bundle size",
+  "Targets such as a browserslist config drive which syntax is transformed and which polyfills are injected, trading wider reach for larger bundles."
+ ],
+ [
+  "Build Tooling",
+  "H",
+  "Conceptual",
+  "Explain how tree shaking works in your build and give an example from your project where it failed to remove unused code.",
+  "ES modules;side effects;dead code elimination;barrel files",
+  "Tree shaking relies on static ES module imports and sideEffects hints to drop unused exports. It fails with CommonJS modules, side-effectful imports or barrel files that pull in everything."
+ ],
+ [
+  "Bundle Optimization",
+  "E",
+  "Project Discussion",
+  "How large is your project's production JavaScript, and what tool or report did you use to measure it?",
+  "bundle size;gzip or brotli;measurement tool",
+  "A solid answer states real sizes, whether they are compressed, and the tool used such as the build's size report or a bundle analyzer."
+ ],
+ [
+  "Bundle Optimization",
+  "E",
+  "Practical",
+  "What bundle visualiser or analyzer did you run on your project, and what was the most surprising thing it revealed?",
+  "bundle analyzer;treemap;unexpected dependency",
+  "The answer should identify a concrete finding, such as a large locale set, a duplicated library or an unused heavy package, and what was done about it."
+ ],
+ [
+  "Bundle Optimization",
+  "M",
+  "Optimization",
+  "Which dependency in your project did you shrink or replace to reduce the bundle, and how did you verify the saving?",
+  "dependency weight;alternatives;before and after measurement",
+  "A strong answer names a heavy library swapped for a lighter one or a targeted import, with before and after sizes confirming the gain."
+ ],
+ [
+  "Bundle Optimization",
+  "M",
+  "Conceptual",
+  "How do content-hashed filenames and vendor chunk splitting in your build help returning visitors?",
+  "content hash;long-term caching;vendor chunk;cache invalidation",
+  "Hashed names let assets be cached for a long time, and a separate vendor chunk stays cached when only app code changes."
+ ],
+ [
+  "Bundle Optimization",
+  "M",
+  "Trade-off",
+  "Did you set a performance budget for your project? Describe how it was defined, enforced and what happened when it was exceeded.",
+  "performance budget;CI check;trade-offs;enforcement",
+  "A good budget sets limits on bundle size or metrics, is checked automatically in CI, and triggers a conscious decision to optimise, defer features or raise the limit."
+ ],
+ [
+  "Bundle Optimization",
+  "M",
+  "Debugging",
+  "Have you found the same library included twice in your bundle in different versions? How did you detect and resolve it?",
+  "duplicate dependencies;lockfile;dedupe;resolutions",
+  "Duplicates arise from conflicting version ranges. Analyzer output reveals them, and deduping, aligning versions or using resolutions or overrides removes them."
+ ],
+ [
+  "Bundle Optimization",
+  "H",
+  "Optimization",
+  "Which heavy features in your project, such as charts, editors or maps, did you load on demand, and how did you decide when to prefetch them?",
+  "dynamic import;lazy loading;prefetch;user intent",
+  "Heavy widgets are imported dynamically when needed, with prefetching triggered by hover, idle time or likely navigation to hide the latency."
+ ],
+ [
+  "Bundle Optimization",
+  "H",
+  "Trade-off",
+  "Would serving modern syntax to modern browsers and a legacy bundle to old ones have paid off in your project? Discuss the trade-offs.",
+  "differential serving;bundle size;maintenance cost;browser share",
+  "Modern bundles are smaller and faster, but dual builds add complexity and testing. Worth it only if legacy traffic is meaningful and the size gain is significant."
+ ],
+ [
+  "Core Web Vitals",
+  "E",
+  "Project Discussion",
+  "Which performance metrics did you track for your project and why did you choose those?",
+  "LCP;CLS;INP;user-centred metrics",
+  "A strong answer picks user-centred metrics such as loading (LCP), visual stability (CLS) and responsiveness (INP) and ties each to a user-visible problem."
+ ],
+ [
+  "Core Web Vitals",
+  "E",
+  "Conceptual",
+  "What is the difference between lab data and field data for your project, and which did you trust for decisions?",
+  "lab versus field;Lighthouse;real user data;variability",
+  "Lab tools give reproducible diagnostics under fixed conditions while field data reflects real devices and networks. Decisions should be validated against field data."
+ ],
+ [
+  "Core Web Vitals",
+  "M",
+  "Optimization",
+  "What was the largest contentful element on your main page, and what did you do to make it appear sooner?",
+  "LCP element;resource priority;preload;server response",
+  "Identify the LCP element, then reduce its delay via preloading, right-sized images, removing render-blocking resources and faster server response."
+ ],
+ [
+  "Core Web Vitals",
+  "M",
+  "Debugging",
+  "Where did layout shift come from in your project, and what fixes did you apply?",
+  "CLS;reserved dimensions;late-loading content;font swap",
+  "Common sources are images without dimensions, injected banners and font swaps. Fixes include explicit sizes or aspect ratios, reserved space and font fallback tuning."
+ ],
+ [
+  "Core Web Vitals",
+  "M",
+  "Optimization",
+  "Describe an interaction in your project that felt sluggish and how you measured and improved its responsiveness.",
+  "INP;long tasks;main thread;profiling",
+  "Profile the interaction to find long tasks on the main thread, then break up work, defer non-urgent updates or move computation off the main thread."
+ ],
+ [
+  "Core Web Vitals",
+  "M",
+  "Case Study",
+  "When your Lighthouse score and real-user experience disagreed in your project, how did you work out which to believe?",
+  "lab versus field mismatch;device variance;sampling;investigation",
+  "Lighthouse runs on a simulated device while real users vary. Compare field percentiles by device and network and reproduce with throttling before acting."
+ ],
+ [
+  "Core Web Vitals",
+  "H",
+  "Production Incident",
+  "After a release in your project a performance metric got worse. Walk through how you would find which change caused it.",
+  "regression;bisecting releases;profiling;monitoring",
+  "Compare metrics across release markers, bisect commits or flags, profile the affected page, and fix or roll back based on the evidence."
+ ],
+ [
+  "Core Web Vitals",
+  "H",
+  "Architecture",
+  "Trace the critical rendering path of your project's first page load, and identify what blocks first paint.",
+  "critical path;render-blocking;CSS and JS;server round trips",
+  "The browser fetches HTML, then blocking CSS and synchronous scripts delay first paint. Inlining critical CSS, deferring scripts and reducing round trips shortens it."
+ ],
+ [
+  "Rendering Performance",
+  "E",
+  "Practical",
+  "Have you profiled your UI using browser performance tools? Describe what you recorded and what the flame chart told you.",
+  "performance profiler;flame chart;long tasks;hot spots",
+  "A good answer describes recording an interaction, locating long tasks and expensive functions, and acting on the biggest contributors."
+ ],
+ [
+  "Rendering Performance",
+  "E",
+  "Project Discussion",
+  "Does your project render any long lists or tables? What did you do to keep them smooth?",
+  "virtualization;pagination;DOM size;windowing",
+  "Rendering only visible rows via virtualization or paginating keeps the DOM small, avoiding slow layout and memory use."
+ ],
+ [
+  "Rendering Performance",
+  "M",
+  "Trade-off",
+  "Where in your project did memoisation or caching of computed values help, and where did it add complexity without benefit?",
+  "memoisation;measurement;dependency tracking;premature optimisation",
+  "Memoise only after measuring, since it costs memory and correctness risk when dependencies are wrong. It helps for expensive derived data or stable references."
+ ],
+ [
+  "Rendering Performance",
+  "M",
+  "Optimization",
+  "What work in your project did you debounce, throttle or move off the main thread, and why?",
+  "debounce;throttle;web workers;main thread",
+  "Debounce typing and throttle scroll or resize handlers, and use workers for heavy computation so the UI thread stays responsive."
+ ],
+ [
+  "Rendering Performance",
+  "M",
+  "Debugging",
+  "Describe layout thrashing or forced reflow in your project, or explain how you would spot it.",
+  "forced reflow;read-write batching;layout;profiler warnings",
+  "Interleaving DOM reads and writes forces repeated layout. Batch reads then writes, and use transforms or requestAnimationFrame to avoid it."
+ ],
+ [
+  "Rendering Performance",
+  "M",
+  "Debugging",
+  "Did your project ever leak memory through listeners, timers or subscriptions? How did you find and fix it?",
+  "memory leak;cleanup;heap snapshot;event listeners",
+  "Use heap snapshots and growing memory timelines to find retained objects, then clean up listeners, timers and subscriptions on unmount."
+ ],
+ [
+  "Rendering Performance",
+  "H",
+  "Optimization",
+  "How does your project behave on a low-end phone with a throttled CPU and slow network, and what did you change after testing that?",
+  "CPU throttling;low-end devices;JavaScript cost;real device testing",
+  "Test with throttling or a real budget device and reduce JavaScript execution, defer non-critical work and simplify heavy screens."
+ ],
+ [
+  "Rendering Performance",
+  "H",
+  "Trade-off",
+  "If your project used server-side rendering or hydration, what did it cost and gain; if not, would it have helped?",
+  "hydration cost;first paint;time to interactive;complexity",
+  "SSR improves first paint and SEO but adds server complexity and hydration cost before interactivity. Fit depends on content type and audience."
+ ],
+ [
+  "Asset and Image Optimization",
+  "E",
+  "Project Discussion",
+  "Which image formats and sizes does your project serve, and how did you choose them?",
+  "WebP or AVIF;compression;image dimensions;fallbacks",
+  "Modern formats like WebP or AVIF give smaller files than JPEG or PNG, delivered at appropriate dimensions with fallbacks where support is needed."
+ ],
+ [
+  "Asset and Image Optimization",
+  "E",
+  "Practical",
+  "How are web fonts loaded in your project, and what did you do to avoid invisible text or layout jumps?",
+  "font-display;subsetting;preload;fallback fonts",
+  "Use font-display swap or optional, subset fonts, preload key files and match fallback metrics to limit text flash and layout shift."
+ ],
+ [
+  "Asset and Image Optimization",
+  "M",
+  "Practical",
+  "How did you use responsive images in your project, for example srcset and sizes or the picture element?",
+  "srcset;sizes;art direction;bandwidth",
+  "srcset and sizes let the browser pick an appropriately sized file for the viewport and density, while picture supports format or crop changes."
+ ],
+ [
+  "Asset and Image Optimization",
+  "M",
+  "Optimization",
+  "What is your rule for lazy loading images and iframes, and where do you deliberately not lazy load?",
+  "native lazy loading;above the fold;LCP image;placeholder",
+  "Lazy load below-the-fold media but load the main above-the-fold image eagerly, since lazy loading it delays LCP."
+ ],
+ [
+  "Asset and Image Optimization",
+  "M",
+  "Trade-off",
+  "How are icons delivered in your project, with an icon font, SVG sprite or inline components, and what drove the choice?",
+  "SVG icons;icon font;bundle size;accessibility",
+  "Inline or sprite SVGs scale crisply, can be styled and tree shaken, while icon fonts load as one file but have accessibility and rendering drawbacks."
+ ],
+ [
+  "Asset and Image Optimization",
+  "M",
+  "Optimization",
+  "If your project includes video or other large media, how did you deliver it without hurting page performance?",
+  "video delivery;poster images;streaming;preload settings",
+  "Use compressed formats, poster images, preload none or metadata, adaptive streaming or a media CDN, and avoid autoplaying heavy files."
+ ],
+ [
+  "Asset and Image Optimization",
+  "H",
+  "Debugging",
+  "How did third-party scripts such as analytics, chat or ads affect your project, and how did you load and contain them?",
+  "third-party scripts;async or defer;main thread cost;consent",
+  "Third-party code competes for the main thread and network. Load async or on interaction, audit its cost and remove or sandbox what is not worth it."
+ ],
+ [
+  "Asset and Image Optimization",
+  "H",
+  "Problem Solving",
+  "If users upload images in your project, or if they could, how would you handle resizing, format and delivery?",
+  "upload processing;client resize;CDN transformation;limits",
+  "Validate type and size, resize or compress on the client or server, store originals and serve transformed variants through a CDN."
+ ],
+ [
+  "Caching Strategy",
+  "E",
+  "Project Discussion",
+  "How are static assets in your project cached by the browser, and what headers or filenames make that work?",
+  "Cache-Control;content hashes;immutable;max-age",
+  "Hashed filenames allow long max-age with immutable caching, while the HTML entry document is revalidated so new releases are picked up."
+ ],
+ [
+  "Caching Strategy",
+  "E",
+  "Project Discussion",
+  "Which API responses does your frontend cache, for how long, and where does that cache live?",
+  "client cache;stale time;memory or storage;freshness",
+  "The answer should name the cache location (data library cache, memory, storage), durations chosen and why data staleness was acceptable."
+ ],
+ [
+  "Caching Strategy",
+  "M",
+  "Production Incident",
+  "After a deployment of your project, how did you handle users still running the old bundle, including failed chunk loads?",
+  "stale clients;chunk load error;version check;reload prompt",
+  "Old tabs may request deleted hashed chunks. Keep old assets briefly, catch chunk errors to reload, or prompt users when a new version is available."
+ ],
+ [
+  "Caching Strategy",
+  "M",
+  "Conceptual",
+  "Did your project use a CDN? Describe what it cached, how it was invalidated and what you configured.",
+  "CDN;edge caching;invalidation;cache headers",
+  "A CDN serves static assets from edge locations. Configuration covers cache rules, purge or versioned URLs and what must never be cached."
+ ],
+ [
+  "Caching Strategy",
+  "M",
+  "Conceptual",
+  "Where could HTTP validation headers such as ETag or Last-Modified have helped in your project, and did you use them?",
+  "ETag;conditional requests;304;revalidation",
+  "Conditional requests let the server reply 304 Not Modified so the browser reuses its copy, saving bandwidth while keeping data fresh."
+ ],
+ [
+  "Caching Strategy",
+  "M",
+  "Practical",
+  "Did you apply a stale-while-revalidate approach anywhere in your project? Explain what the user saw and what happened in the background.",
+  "stale-while-revalidate;background refetch;perceived speed;consistency",
+  "Show cached data instantly while refetching in the background and updating the UI, trading brief staleness for speed."
+ ],
+ [
+  "Caching Strategy",
+  "H",
+  "Debugging",
+  "Tell me about a bug in your project caused by stale cached data and how you diagnosed and fixed it.",
+  "stale cache;diagnosis;invalidation;reproduction",
+  "A strong story identifies which cache layer served old data (browser, CDN, client store), reproduces it and fixes keys, headers or invalidation."
+ ],
+ [
+  "Caching Strategy",
+  "H",
+  "Architecture",
+  "How did you invalidate or update cached data after a user changed something in your project, and what key design did you use?",
+  "cache keys;invalidation after mutation;refetch;optimistic update",
+  "Keys should reflect query parameters, and mutations either invalidate related keys to refetch or update the cache directly."
+ ],
+ [
+  "Deployment and Hosting",
+  "E",
+  "Project Discussion",
+  "Where is your project hosted and what are the steps from a merged change to users seeing it?",
+  "hosting;deploy steps;automation;release path",
+  "The answer should trace merge, build, tests, artifact upload or deploy to the host and cache refresh, naming the actual platform used."
+ ],
+ [
+  "Deployment and Hosting",
+  "E",
+  "Practical",
+  "How do preview or staging environments work in your project, and what do you check there before release?",
+  "preview deployments;staging;verification;parity with production",
+  "Preview deployments per branch let reviewers see changes live, and staging should mirror production config for final checks."
+ ],
+ [
+  "Deployment and Hosting",
+  "M",
+  "Practical",
+  "What is the rollback procedure for your project if a release breaks something, and how fast could you execute it?",
+  "rollback;previous artifact;redeploy;time to recover",
+  "A good answer redeploys the previous build artifact or reverts a commit within minutes, with immutable builds making this safe."
+ ],
+ [
+  "Deployment and Hosting",
+  "M",
+  "Conceptual",
+  "How does your hosting handle client-side routes and redirects, for instance a refresh on a deep link?",
+  "SPA fallback;rewrite rules;redirects;404 handling",
+  "Single-page apps need the server to rewrite unknown paths to the entry HTML, while true missing resources should still return proper errors."
+ ],
+ [
+  "Deployment and Hosting",
+  "M",
+  "Trade-off",
+  "Did you use feature flags or toggles when releasing parts of your project? Explain the benefits and the costs.",
+  "feature flags;decoupling deploy from release;flag cleanup;testing",
+  "Flags decouple deployment from release and allow gradual rollout or quick disable, but add branching, testing complexity and cleanup debt."
+ ],
+ [
+  "Deployment and Hosting",
+  "M",
+  "Production Incident",
+  "Describe a deployment of your project that went wrong, or a near miss, and what you changed afterwards.",
+  "incident;root cause;process change;prevention",
+  "The answer should cover detection, mitigation, root cause and concrete preventive steps such as checks, staged rollout or monitoring."
+ ],
+ [
+  "Deployment and Hosting",
+  "H",
+  "Scenario",
+  "How would you roll out a risky frontend change, such as a redesigned checkout in your project, to a small share of users first?",
+  "gradual rollout;percentage flag;metrics comparison;kill switch",
+  "Release to a small cohort via a flag, compare error and conversion metrics to control, widen gradually and keep an instant kill switch."
+ ],
+ [
+  "Deployment and Hosting",
+  "H",
+  "Architecture",
+  "How would you design the deployment pipeline of your project so several teams could release independent parts without blocking each other?",
+  "independent deploys;micro frontends;contracts;coordination",
+  "Options include modular packages or micro frontends with independent builds, with versioned contracts and shared dependency rules to prevent breakage."
+ ],
+ [
+  "CI/CD Pipeline",
+  "E",
+  "Project Discussion",
+  "What runs automatically when someone pushes a branch or opens a pull request in your project?",
+  "CI steps;lint;test;build",
+  "Typical steps include install, lint, type check, unit tests, build and possibly preview deploy, giving fast feedback before review."
+ ],
+ [
+  "CI/CD Pipeline",
+  "E",
+  "Practical",
+  "Which linting and formatting tools does your project use, and how are they enforced so that style debates do not reach code review?",
+  "ESLint;Prettier;pre-commit hooks;CI enforcement",
+  "Linters and formatters run in editors, in pre-commit hooks and in CI, so consistency is automatic and reviews focus on logic."
+ ],
+ [
+  "CI/CD Pipeline",
+  "M",
+  "Optimization",
+  "What did you do to keep your CI pipeline fast, such as caching dependencies or parallelising jobs?",
+  "dependency caching;parallel jobs;test sharding;run only what changed",
+  "Cache installs and build outputs, parallelise independent jobs and run affected tests only to keep feedback loops short."
+ ],
+ [
+  "CI/CD Pipeline",
+  "M",
+  "Project Discussion",
+  "Which checks in your project block a merge, and how did you decide which should be required?",
+  "quality gates;required checks;branch protection;signal versus noise",
+  "Required checks should be reliable and fast, such as tests, lint and build, to avoid blocking on flaky or slow low-value checks."
+ ],
+ [
+  "CI/CD Pipeline",
+  "M",
+  "Security",
+  "How did you keep dependencies up to date and secure in your project, and how are vulnerabilities flagged?",
+  "npm audit;automated update PRs;lockfile;risk triage",
+  "Use audit tools and automated update pull requests, review changelogs, prioritise by exploitability and test before merging upgrades."
+ ],
+ [
+  "CI/CD Pipeline",
+  "M",
+  "Production Incident",
+  "How did you handle intermittent failing tests or builds in your project's pipeline, and what was the root cause of one such case?",
+  "flaky tests;root causes;quarantine;determinism",
+  "Flakiness often comes from timing, shared state or network dependence. Fix with proper waiting, isolation and mocks rather than blind retries."
+ ],
+ [
+  "CI/CD Pipeline",
+  "H",
+  "Architecture",
+  "How would you add automated accessibility and performance checks to your project's pipeline, and what thresholds would you set?",
+  "automated audits;thresholds;budget enforcement;limits of automation",
+  "Run accessibility linting and audits plus performance budgets in CI with thresholds, knowing automation catches only part of the issues."
+ ],
+ [
+  "CI/CD Pipeline",
+  "H",
+  "Scenario",
+  "Suppose your project moved into a monorepo with shared packages. How would you change the pipeline so it only builds and tests what is affected?",
+  "monorepo;affected detection;remote caching;dependency graph",
+  "Use a task runner that understands the dependency graph, builds only affected packages and shares cached results across machines."
+ ],
+ [
+  "Environment and Config",
+  "E",
+  "Project Discussion",
+  "How does your project manage settings across local, staging and production environments?",
+  "environment variables;config files;separation;defaults",
+  "The answer should describe env files or platform variables injected per environment with sensible defaults and no secrets committed."
+ ],
+ [
+  "Environment and Config",
+  "E",
+  "Conceptual",
+  "What is the difference between build-time and runtime configuration in a frontend, and which did your project use?",
+  "build-time variables;runtime config;rebuild cost;flexibility",
+  "Build-time values are baked into the bundle and need a rebuild to change, while runtime config is fetched or injected at load and is more flexible."
+ ],
+ [
+  "Environment and Config",
+  "M",
+  "Practical",
+  "How long does it take a new developer to run your project locally, and what did you do to make setup smooth?",
+  "onboarding;setup docs;scripts;reproducibility",
+  "Good setup uses documented steps, scripts, pinned versions and sample env files so a newcomer can run it in minutes."
+ ],
+ [
+  "Environment and Config",
+  "M",
+  "Practical",
+  "How did you develop the frontend while the backend was unavailable, for example with mock servers or service-level mocks?",
+  "mock API;MSW or json-server;contract;fixtures",
+  "Mocking at the network layer with fixtures lets UI work continue and can double as test infrastructure, provided mocks match the contract."
+ ],
+ [
+  "Environment and Config",
+  "M",
+  "Conceptual",
+  "How did your project ensure reproducible installs and builds, including Node and package versions?",
+  "lockfile;version pinning;engines;CI parity",
+  "Commit the lockfile, pin the Node version and install with a frozen lockfile so developers and CI produce the same result."
+ ],
+ [
+  "Environment and Config",
+  "M",
+  "Trade-off",
+  "Do you ship source maps to production in your project? Explain the debugging benefit against the exposure risk.",
+  "source maps;error tracing;code exposure;private upload",
+  "Source maps make production errors readable, but public maps expose source. Upload them privately to the error tracker instead of serving them publicly."
+ ],
+ [
+  "Environment and Config",
+  "H",
+  "Security",
+  "Which values in your project's frontend config are effectively public, and how did you make sure no secret ended up in the bundle?",
+  "public by design;secrets;proxy;review",
+  "Anything in the browser bundle is visible to users, so secrets must stay on a server, with the frontend calling a backend or proxy."
+ ],
+ [
+  "Environment and Config",
+  "H",
+  "Debugging",
+  "Tell me about a works-on-my-machine problem in your project caused by environment differences, and how you resolved it.",
+  "environment drift;versions;reproduction;standardisation",
+  "Typical causes are different Node or dependency versions, OS case sensitivity or missing env values. Standardise via lockfiles, containers and CI parity."
+ ],
+ [
+  "Monitoring and Analytics",
+  "E",
+  "Project Discussion",
+  "How do you find out about errors that users hit in your project in production?",
+  "error tracking;alerts;stack traces;context",
+  "A good answer names an error tracker or logs, shows how errors are grouped and mapped via source maps, and how the team gets notified."
+ ],
+ [
+  "Monitoring and Analytics",
+  "E",
+  "Project Discussion",
+  "Which user events or metrics did your project track, and what questions were they meant to answer?",
+  "event tracking;product questions;naming;usefulness",
+  "Track events tied to real questions such as funnel steps or feature use, with consistent naming, rather than collecting everything."
+ ],
+ [
+  "Monitoring and Analytics",
+  "M",
+  "Security",
+  "How did you handle privacy and consent for analytics in your project?",
+  "consent;personal data;anonymisation;regulations",
+  "Respect consent, avoid collecting personal data unnecessarily, anonymise identifiers and follow applicable rules such as GDPR."
+ ],
+ [
+  "Monitoring and Analytics",
+  "M",
+  "Practical",
+  "What context do you attach to frontend error reports in your project, such as release, route or recent user actions?",
+  "release tagging;breadcrumbs;user context;reproducibility",
+  "Release version, route, browser and breadcrumbs of recent actions make errors reproducible without exposing sensitive data."
+ ],
+ [
+  "Monitoring and Analytics",
+  "M",
+  "Practical",
+  "How do you watch the health of your frontend after each release, and what would trigger a rollback?",
+  "post-release monitoring;error rate;thresholds;rollback criteria",
+  "Compare error rates and key metrics with the previous release and roll back when thresholds, such as a spike in errors, are crossed."
+ ],
+ [
+  "Monitoring and Analytics",
+  "M",
+  "Optimization",
+  "Do you collect real-user performance data in your project? Describe how you used it to prioritise work.",
+  "real user monitoring;percentiles;segments;prioritisation",
+  "Collect field metrics, look at percentiles by device or region and prioritise fixes affecting the slowest or largest user segments."
+ ],
+ [
+  "Monitoring and Analytics",
+  "H",
+  "Case Study",
+  "Describe a product or design decision in your project that was changed because of analytics or usage data.",
+  "data-informed decision;hypothesis;measurement;outcome",
+  "A strong story states the question, the data observed, the change made and how success was measured afterwards."
+ ],
+ [
+  "Monitoring and Analytics",
+  "H",
+  "Debugging",
+  "Your error tracker is full of noisy reports such as extension errors or ResizeObserver warnings. How did you, or would you, triage them?",
+  "noise filtering;grouping;ignore rules;signal",
+  "Group by frequency and impact, filter known benign or third-party errors, and keep alerts for issues that affect real user flows."
+ ]
+]

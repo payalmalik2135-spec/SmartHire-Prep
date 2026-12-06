@@ -1,0 +1,482 @@
+[
+[
+"SQL Joins and Aggregation",
+"E",
+"Coding",
+"Tables: customers(customer_id, name) and orders(order_id, customer_id, amount). Write a query that lists every customer name with their total spend, showing 0 for customers who have never ordered.",
+"left join;coalesce;group by",
+"SELECT c.name, COALESCE(SUM(o.amount),0) AS total_spend FROM customers c LEFT JOIN orders o ON o.customer_id=c.customer_id GROUP BY c.customer_id, c.name; the LEFT JOIN keeps customers without orders and COALESCE turns the resulting NULL sum into 0."
+],
+[
+"SQL Joins and Aggregation",
+"M",
+"Coding",
+"Given employees(id, dept, salary), write a query returning only the departments whose average salary is higher than the average salary of the whole company.",
+"having clause;scalar subquery;group by",
+"SELECT dept, AVG(salary) FROM employees GROUP BY dept HAVING AVG(salary) > (SELECT AVG(salary) FROM employees); the filter is on an aggregate so it belongs in HAVING, not WHERE, and the company-wide average comes from a scalar subquery."
+],
+[
+"SQL Joins and Aggregation",
+"M",
+"Coding",
+"The table logins(user_id, login_date) has one row per login and users can log in several times a day. Return the user_ids that logged in on at least 3 different days.",
+"count distinct;having;duplicate rows",
+"SELECT user_id FROM logins GROUP BY user_id HAVING COUNT(DISTINCT login_date) >= 3; DISTINCT is essential because several logins on the same day would otherwise be counted as separate days."
+],
+[
+"SQL Joins and Aggregation",
+"M",
+"Debugging",
+"This query is meant to show each customer with the count of their orders over 50: SELECT c.name, COUNT(o.order_id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.customer_id WHERE o.amount>50 GROUP BY c.name. Customers with no such orders vanish from the result. Why, and how do you fix it?",
+"left join semantics;where vs on;null filtering",
+"The WHERE condition o.amount>50 is evaluated after the join and rejects the NULL-extended rows, silently turning the LEFT JOIN into an INNER JOIN. Move the predicate into the join: LEFT JOIN orders o ON o.customer_id=c.customer_id AND o.amount>50, so customers with zero qualifying orders still appear with count 0."
+],
+[
+"SQL Joins and Aggregation",
+"E",
+"Problem Solving",
+"Table a has id values (1, 2, 2, 3) and table b has id values (2, 2, 3, 4). How many rows do an INNER JOIN, a LEFT JOIN and a FULL OUTER JOIN of a to b on id return?",
+"duplicate keys;join cardinality;outer joins",
+"INNER: id 2 gives 2x2=4 rows and id 3 gives 1, so 5. LEFT: those 5 plus the unmatched id 1 from a, so 6. FULL OUTER: 6 plus the unmatched id 4 from b, so 7. Duplicate keys multiply rows on both sides."
+],
+[
+"SQL Joins and Aggregation",
+"H",
+"Coding",
+"Given events(user_id, event_type, ts), return users who have a 'signup' event but never a 'purchase' event. Show one correct approach and explain why NOT IN can be dangerous here.",
+"anti-join;not exists;null semantics",
+"SELECT DISTINCT s.user_id FROM events s WHERE s.event_type='signup' AND NOT EXISTS (SELECT 1 FROM events p WHERE p.user_id=s.user_id AND p.event_type='purchase'); a LEFT JOIN ... WHERE p.user_id IS NULL also works. NOT IN returns no rows at all if the subquery contains a single NULL user_id because the comparison becomes UNKNOWN."
+],
+[
+"SQL Joins and Aggregation",
+"M",
+"Debugging",
+"orders(order_id, amount) has an order with amount 100, and order_items has 3 rows for that order. A report does SELECT SUM(o.amount) FROM orders o JOIN order_items i ON i.order_id=o.order_id and shows 300 for it. What went wrong and how do you fix it?",
+"fan-out;one-to-many join;pre-aggregation",
+"The one-to-many join repeats the order row once per item, so its amount is summed three times (100x3=300). Aggregate before joining, e.g. join to a subquery that counts items per order, or sum from the orders table alone with an EXISTS filter, so the grain of the summed column is preserved."
+],
+[
+"SQL Joins and Aggregation",
+"E",
+"Problem Solving",
+"A column v contains the values 10, NULL, 10, 20, NULL. What do COUNT(*), COUNT(v), COUNT(DISTINCT v) and AVG(v) return?",
+"null handling;count variants;aggregate semantics",
+"COUNT(*)=5 because it counts rows, COUNT(v)=3 because NULLs are skipped, COUNT(DISTINCT v)=2 (values 10 and 20), and AVG(v)=40/3=13.33 because the NULLs are excluded from both the sum and the denominator."
+],
+[
+"SQL Window Functions",
+"M",
+"Coding",
+"Given daily_revenue(day, revenue) with one row per day, write a query for the trailing 7-day moving average of revenue, and mention what goes wrong if some days are missing.",
+"window frame;rows between;moving average",
+"SELECT day, AVG(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS ma7 FROM daily_revenue; the first six rows average fewer than 7 days, and missing days make the 7 rows span more than 7 calendar days, so generate a complete date spine first or use a RANGE frame on dates."
+],
+[
+"SQL Window Functions",
+"E",
+"Problem Solving",
+"Scores in descending order are 90, 85, 85, 80. What do ROW_NUMBER(), RANK() and DENSE_RANK() return for each row?",
+"ranking functions;ties;gaps",
+"ROW_NUMBER gives 1,2,3,4 (arbitrary order among ties), RANK gives 1,2,2,4 (ties share a rank and a gap follows), and DENSE_RANK gives 1,2,2,3 (no gap after ties)."
+],
+[
+"SQL Window Functions",
+"M",
+"Coding",
+"With sales(category, product, revenue), write a query returning the top 2 products by revenue within each category and say how you would handle ties for second place.",
+"partition by;row_number vs dense_rank;subquery filter",
+"SELECT * FROM (SELECT category, product, revenue, DENSE_RANK() OVER (PARTITION BY category ORDER BY revenue DESC) rk FROM sales) t WHERE rk <= 2; window functions cannot be filtered in WHERE of the same query so a subquery or CTE is needed, and DENSE_RANK keeps all tied products while ROW_NUMBER would cut ties arbitrarily."
+],
+[
+"SQL Window Functions",
+"E",
+"Data Interpretation",
+"Monthly revenue is 200 in January, 250 in February and 225 in March. Using LAG(), what month-over-month growth values does the query yield for each month?",
+"lag function;percent change;null first row",
+"January has no previous row so LAG is NULL and growth is NULL; February is (250-200)/200=25%; March is (225-250)/250=-10%. Growth is computed as (revenue - LAG(revenue) OVER (ORDER BY month)) / LAG(revenue) OVER (ORDER BY month)."
+],
+[
+"SQL Window Functions",
+"H",
+"Algorithmic Reasoning",
+"A user has logged in on days 1, 2, 3, 5, 6 and 9. Explain how to use ROW_NUMBER to find streaks of consecutive login days and state the streaks and their lengths.",
+"gaps and islands;row_number trick;consecutive groups",
+"For each row compute day - ROW_NUMBER() OVER (ORDER BY day); consecutive days share the same constant (0,0,0,1,1,3), so grouping on it gives streaks: days 1-3 (length 3), days 5-6 (length 2) and day 9 (length 1)."
+],
+[
+"SQL Window Functions",
+"M",
+"Data Interpretation",
+"For a customer, daily sales are 10 (day 1), 20 (day 2), 20 (day 2, second order) and 30 (day 3). What running totals do SUM(x) OVER (ORDER BY day) and SUM(x) OVER (ORDER BY day ROWS UNBOUNDED PRECEDING) give?",
+"range vs rows frame;peer rows;running total",
+"With ORDER BY and no frame the default is RANGE, which includes all tied peers: 10, 50, 50, 80. The ROWS version accumulates physically row by row: 10, 30, 50, 80. Ties on the ordering key make the two differ."
+],
+[
+"SQL Window Functions",
+"M",
+"Coding",
+"The table profiles(user_id, email, updated_at) has multiple versions per user. Write a query that keeps only the most recent row for each user.",
+"row_number;partition by;deduplication",
+"SELECT user_id, email, updated_at FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY updated_at DESC) rn FROM profiles) t WHERE rn = 1; add a deterministic tiebreaker to ORDER BY if two versions can share a timestamp."
+],
+[
+"SQL Window Functions",
+"H",
+"Algorithmic Reasoning",
+"A user's event timestamps are 10:00, 10:10, 10:50, 10:55 and 11:40, and a new session starts after a gap of more than 30 minutes. Describe the SQL approach for sessionization and give the number of sessions here.",
+"lag;session flag;cumulative sum",
+"Use LAG(ts) to get the gap, flag a row as a new session when the gap is NULL or over 30 minutes, then take a running SUM of the flags to assign session ids. Gaps are 10, 40, 5 and 45 minutes, so there are 3 sessions: {10:00, 10:10}, {10:50, 10:55} and {11:40}."
+],
+[
+"Pandas Data Manipulation",
+"E",
+"Coding",
+"A DataFrame df has columns store, month and sales. Write one line that adds a column giving each row's share of its own store's total sales, and explain why transform is used.",
+"groupby transform;broadcast;vectorization",
+"df['share'] = df['sales'] / df.groupby('store')['sales'].transform('sum'); transform returns a result aligned to the original rows (same length), so the division is element-wise, whereas agg would return one row per store."
+],
+[
+"Pandas Data Manipulation",
+"M",
+"Coding",
+"A DataFrame has columns id, q1, q2, q3 holding sales per quarter. How do you reshape it to long format with columns id, quarter and sales, and how many rows result for 200 ids?",
+"melt;wide to long;reshaping",
+"pd.melt(df, id_vars='id', var_name='quarter', value_name='sales') produces one row per id per quarter, so 200 x 3 = 600 rows. pivot reverses the operation."
+],
+[
+"Pandas Data Manipulation",
+"M",
+"Problem Solving",
+"Left DataFrame keys are ['a','a','b'] and right DataFrame keys are ['a','a','a','c']. How many rows do an inner merge and a left merge return, and which argument guards against accidental many-to-many merges?",
+"merge cardinality;many-to-many;validate argument",
+"Inner: key a gives 2x3=6 rows, b has no match, so 6. Left: 6 plus the unmatched b row = 7. Pass validate='one_to_one' or 'many_to_one' to pd.merge so pandas raises an error when the key assumption is violated."
+],
+[
+"Pandas Data Manipulation",
+"M",
+"Coding",
+"A DataFrame df has a datetime index and a daily sales column. Write the code for weekly total sales and mention which day the weekly bins end on by default.",
+"resample;datetime index;aggregation",
+"df['sales'].resample('W').sum(); the default 'W' is W-SUN, so bins end on Sunday and are labelled by that Sunday. Use 'W-MON' or 'MS' style rules to change anchoring."
+],
+[
+"Pandas Data Manipulation",
+"M",
+"Optimization",
+"This code is slow on 5 million rows: df['tier'] = df.apply(lambda r: 'high' if r['spend'] > 100 else 'low', axis=1). Rewrite it and explain the performance difference.",
+"vectorization;np.where;apply overhead",
+"df['tier'] = np.where(df['spend'] > 100, 'high', 'low'); axis=1 apply calls a Python function once per row with Series construction overhead, while np.where runs the comparison in compiled C over whole arrays and is typically 10-100x faster."
+],
+[
+"Pandas Data Manipulation",
+"H",
+"Coding",
+"A DataFrame orders has customer_id, order_date and amount. Write pandas code that computes, for each order, the number of days since that customer's previous order.",
+"sort values;groupby diff;timedelta",
+"orders = orders.sort_values(['customer_id','order_date']); orders['gap_days'] = orders.groupby('customer_id')['order_date'].diff().dt.days; the first order per customer gets NaN, and sorting first is essential because diff works positionally."
+],
+[
+"Pandas Data Manipulation",
+"M",
+"Coding",
+"From sales with columns region, rep and revenue, return the top 2 reps by revenue within each region using pandas.",
+"sort then head;groupby;top n per group",
+"sales.sort_values('revenue', ascending=False).groupby('region').head(2); alternatively groupby('region')['revenue'].nlargest(2) or rank within groups. Sorting first ensures head picks the highest values in each group."
+],
+[
+"Pandas Data Manipulation",
+"E",
+"Coding",
+"A DataFrame df has a column city with some repeated names. Show how to count how many rows each city has, sorted from most to fewest, and how to include missing values in the count.",
+"value_counts;dropna option;sorting",
+"df['city'].value_counts(dropna=False) returns counts in descending order and, with dropna=False, includes NaN as its own entry; the default excludes missing values."
+],
+[
+"Pandas Debugging",
+"E",
+"Debugging",
+"Why does this code often fail to update df and raise SettingWithCopyWarning, and how do you fix it? df[df['x'] > 0]['y'] = 1",
+"chained assignment;loc indexer;copy vs view",
+"df[mask] returns a copy (or ambiguous view), and the second indexing assigns into that temporary object, not into df. Use a single indexing operation: df.loc[df['x'] > 0, 'y'] = 1."
+],
+[
+"Pandas Debugging",
+"M",
+"Debugging",
+"After reading a CSV, df['a'] and df['b'] contain the strings '1,200' and '35'. df['a'] + df['b'] gives '1,20035' instead of a number. Explain and fix.",
+"dtype object;string concatenation;to_numeric",
+"Columns with thousands separators are read as object dtype, and + on strings concatenates. Clean and convert: pd.to_numeric(df['a'].str.replace(',', ''), errors='coerce') (or pass thousands=',' to read_csv) and likewise for b before adding."
+],
+[
+"Pandas Debugging",
+"M",
+"Debugging",
+"summary = df.groupby('g').agg({'x': 'mean'}) followed by summary.merge(other, on='g') raises KeyError: 'g'. Why, and what is the fix?",
+"groupby index;reset_index;merge keys",
+"groupby moves the key 'g' into the index so it is no longer a column. Call .reset_index() (or use as_index=False) before merging, or merge with left_index=True / on the index level name."
+],
+[
+"Pandas Debugging",
+"M",
+"Debugging",
+"A loop does 'for i, row in df.iterrows(): row['x'] = row['x'] * 2' but df is unchanged afterwards. Why, and what should replace it?",
+"iterrows copy;vectorized update;mutation",
+"iterrows yields copies of each row, so modifying row does not write back to df. Use the vectorized df['x'] = df['x'] * 2 (or df['x'] *= 2), which is both correct and much faster."
+],
+[
+"Pandas Debugging",
+"E",
+"Data Interpretation",
+"np.mean([4, np.nan, 8]) returns nan but pd.Series([4, np.nan, 8]).mean() returns 6.0. Explain the difference and how to get 6.0 from NumPy.",
+"nan propagation;skipna;nanmean",
+"NumPy propagates NaN through arithmetic, so the mean is nan, while pandas skips NaN by default (skipna=True) and averages the two valid values (12/2=6.0). In NumPy use np.nanmean([4, np.nan, 8])."
+],
+[
+"Pandas Debugging",
+"M",
+"Debugging",
+"pd.merge(a, b, on='user_id') raises 'You are trying to merge on object and int64 columns'. Name the cause and list two other key problems that silently drop matches even when dtypes agree.",
+"dtype mismatch;whitespace and case;key hygiene",
+"One side holds user_id as strings and the other as integers; cast both with astype consistently. Even matching dtypes can fail from leading/trailing whitespace, case differences or leading zeros ('007' vs '7'), so normalize keys with str.strip(), lower() and a standard format before merging."
+],
+[
+"Pandas Debugging",
+"E",
+"Debugging",
+"df.drop_duplicates() leaves two rows with customer names 'Ann' and 'Ann ' in the table. Why does this happen and how do you handle it?",
+"exact matching;whitespace normalization;str.strip",
+"drop_duplicates compares values exactly, and a trailing space makes the strings different. Normalize first, e.g. df['name'] = df['name'].str.strip().str.lower(), then drop duplicates (ideally on a stable key such as email)."
+],
+[
+"Pandas Debugging",
+"M",
+"Debugging",
+"pd.to_datetime('03/04/2024') returns 2024-03-04, but the source system writes dates as day/month/year, so it should be 3 April. Why did this happen and how should you parse it safely?",
+"ambiguous date format;dayfirst;explicit format",
+"By default pandas treats such strings as month-first (MM/DD/YYYY), so a valid but wrong date is produced without any error. Specify the format explicitly, pd.to_datetime(s, format='%d/%m/%Y'), and validate the results, since values like 25/04/2024 would otherwise fail or parse inconsistently."
+],
+[
+"Data Cleaning Cases",
+"E",
+"Data Interpretation",
+"An age column contains 34, 29, -1, 0, 999 and missing values. How would you interpret the -1, 0 and 999 entries and what do you do before computing average age?",
+"sentinel values;missing codes;validation rules",
+"-1, 0 and 999 are likely sentinel codes for unknown or invalid input rather than real ages. Confirm with the data dictionary, convert them to NaN (and keep a missing-indicator if informative), apply a plausible range check, and only then average the valid values."
+],
+[
+"Data Cleaning Cases",
+"M",
+"Problem Solving",
+"A salary column from a web form contains '$85,000', '85k', '85000.00' and 'n/a'. Outline a robust parsing routine and how you would audit the result.",
+"regex parsing;unit normalization;audit unparsed values",
+"Lowercase and strip currency symbols and commas, convert a trailing 'k' to x1000, map 'n/a'-style tokens to NaN, and cast to float. Audit by logging rows that failed to parse, comparing the distribution to a known range, and checking that no values are off by a factor of 1000."
+],
+[
+"Data Cleaning Cases",
+"M",
+"Problem Solving",
+"Two customer records are 'Jon Smith, jon.s@mail.com' and 'John Smith, jon.s@mail.com'. How would you deduplicate customers when names have variants but emails are sometimes missing?",
+"entity resolution;blocking;fuzzy matching",
+"Use deterministic keys first (normalized email, phone), then fuzzy match on name and address with edit distance or Jaro-Winkler inside blocks (e.g. same postcode) to avoid all-pairs comparison, set a threshold, and send borderline pairs for manual review while keeping a mapping to a canonical customer id."
+],
+[
+"Data Cleaning Cases",
+"M",
+"Scenario",
+"Events from several regions show some purchases occurring before the user's signup timestamp. Both columns are stored as naive local-time strings. What is the likely cause and how do you correct the pipeline?",
+"time zones;utc normalization;timestamp ordering",
+"Signup and purchase timestamps were probably recorded in different local time zones (or one in UTC), so comparisons are invalid. Convert both to timezone-aware UTC using each source's zone, store UTC, and re-check ordering; investigate any remaining negative durations as true data errors."
+],
+[
+"Data Cleaning Cases",
+"H",
+"Data Interpretation",
+"Five temperature readings are 21.1, 21.3, 21.2, 85.0 and 21.4. Show why a 3-sigma z-score rule fails to flag 85.0 and propose a robust alternative.",
+"masking effect;median absolute deviation;z-score limit",
+"The mean is 34.0 and the sample standard deviation about 28.5, so the z-score of 85.0 is only about 1.79, below 3 (with n=5 the maximum possible z is 1.79). Use the median (21.3) and MAD (0.1): the robust z-score of 85.0 is 0.6745*63.7/0.1, which is hundreds, so it is flagged clearly."
+],
+[
+"Data Cleaning Cases",
+"H",
+"Problem Solving",
+"In an income survey 30% of values are missing, and high earners are far more likely to leave the field blank. Why is mean imputation harmful here and what would you do instead?",
+"mnar;imputation bias;sensitivity analysis",
+"Missingness depends on the unobserved income itself (MNAR), so the observed mean is biased downward and mean imputation also shrinks variance and distorts relationships. Add a missing indicator, use model-based or multiple imputation with auxiliary variables (e.g. occupation, region), and run sensitivity analyses on plausible MNAR scenarios."
+],
+[
+"Data Cleaning Cases",
+"E",
+"Practical",
+"A state column contains 'NY', 'New York', 'new york ', 'N.Y.' and 'ny'. Describe how you would standardize it and verify the cleaning worked.",
+"string normalization;mapping table;unique value check",
+"Strip whitespace, lowercase, remove punctuation, then map variants to one canonical code with a lookup dictionary. Verify by comparing value_counts before and after, confirming the number of unique values equals the expected number of states, and reviewing any unmapped leftovers."
+],
+[
+"Data Cleaning Cases",
+"H",
+"Data Interpretation",
+"A weight column mixes kilograms and pounds without a unit field; the histogram shows one cluster near 70 and another near 155 for adult users. How do you detect and repair this?",
+"unit inconsistency;bimodality;conversion rules",
+"The two modes are about 2.2 apart in ratio (155/70 = 2.21, matching 1 kg = 2.2046 lb), so the second cluster is almost certainly pounds. Recover the unit from source or app version if possible; otherwise classify using a threshold or mixture model plus other fields, convert pounds by dividing by 2.2046, and flag ambiguous values in the 50-120 overlap."
+],
+[
+"A/B Test Analysis",
+"M",
+"Data Interpretation",
+"Control converted 200 of 5,000 visitors and treatment converted 250 of 5,000. Run a two-proportion z-test and state the conclusion at alpha 0.05.",
+"two-proportion z-test;pooled variance;p-value",
+"Pooled p=450/10000=0.045, SE=sqrt(0.045*0.955*(2/5000))=0.00415, z=(0.05-0.04)/0.00415=2.41, giving two-sided p about 0.016, so the lift is statistically significant at 5%."
+],
+[
+"A/B Test Analysis",
+"M",
+"Data Interpretation",
+"Control converted 300 of 8,000 users and the variant converted 360 of 8,000. Give the 95% confidence interval for the absolute difference and say what it implies.",
+"confidence interval;unpooled standard error;absolute lift",
+"Rates are 3.75% and 4.5%, difference 0.75 points; SE=sqrt(0.0375*0.9625/8000+0.045*0.955/8000)=0.00314, so the CI is 0.0075 +/- 1.96*0.00314, about [0.13, 1.37] percentage points. It excludes zero (p about 0.017) but the effect could be anywhere from tiny to about 1.4 points."
+],
+[
+"A/B Test Analysis",
+"H",
+"Data Interpretation",
+"Mobile: control 20/200 converted, treatment 90/800. Desktop: control 160/800, treatment 44/200. Treatment wins within each segment but loses overall. Compute the rates and explain.",
+"simpson paradox;segment mix;randomization failure",
+"Mobile 10% vs 11.25%, desktop 20% vs 22%, yet overall control is 180/1000=18% and treatment 134/1000=13.4%. The arms have very different segment mixes (treatment is 80% low-converting mobile), so randomization or assignment is broken; check for an SRM by segment and analyze stratified or fix the allocation."
+],
+[
+"A/B Test Analysis",
+"M",
+"Data Interpretation",
+"Revenue per user: control mean 10.0, sd 40, n=20,000; treatment mean 10.6, sd 42, n=20,000. Is the 0.6 difference significant, and what is its 95% CI?",
+"welch t-test;revenue metric;confidence interval",
+"SE=sqrt(40^2/20000+42^2/20000)=sqrt(0.1682)=0.410, z=0.6/0.410=1.46, p about 0.14, and the 95% CI is 0.6 +/- 0.80, i.e. about [-0.20, 1.40]. Not significant; the huge variance means the test was not sensitive enough for a 6% revenue lift."
+],
+[
+"A/B Test Analysis",
+"E",
+"Problem Solving",
+"A test needs 40,000 users per arm. The site has 6,000 eligible users per day, 100% of them are enrolled and split 50/50. How many days should the test run and why not stop exactly at the computed day?",
+"sample size to duration;weekly seasonality;full cycles",
+"3,000 users per arm per day gives 40,000/3,000 = 13.3 days, so run at least 14 days. Rounding up to full weeks (two weeks here) ensures each weekday is equally represented and avoids day-of-week bias."
+],
+[
+"A/B Test Analysis",
+"E",
+"Practical",
+"Baseline conversion is 4% and the new design converts at 5%. State the absolute and relative lift and the extra monthly revenue if 1,000,000 visitors arrive at an average order value of 30 dollars.",
+"absolute vs relative lift;revenue impact;business translation",
+"Absolute lift is 1 percentage point and relative lift is 25%. One million visitors yield 10,000 extra orders, i.e. about 300,000 dollars more revenue per month, assuming the effect persists and AOV is unchanged."
+],
+[
+"A/B Test Analysis",
+"H",
+"Problem Solving",
+"A feature is only reachable by 20% of assigned users. Across all assigned users the treatment lifts conversion by 0.3 percentage points. What is the likely effect among users who can reach the feature, and what caveat applies to analyzing only exposed users?",
+"dilution;intent to treat;triggered analysis",
+"If only the 20% exposed users are affected, the diluted 0.3 pp implies about 0.3/0.2 = 1.5 pp among them. Compare exposed users only to the equivalent would-be-exposed users in control (triggered analysis); comparing exposed treatment users to all control users is biased because exposure is self-selected."
+],
+[
+"A/B Test Analysis",
+"H",
+"Data Interpretation",
+"A guardrail rule says page load time must not worsen by more than 50 ms. The test shows +30 ms with a 95% CI of [-5, 65] ms. Can you conclude non-inferiority?",
+"non-inferiority margin;confidence bound;guardrail metrics",
+"No. Non-inferiority requires the upper confidence bound to lie below the margin, and 65 ms exceeds 50 ms, so a degradation larger than the limit is still plausible. Collect more data to narrow the interval or examine the cause of the latency before shipping."
+],
+[
+"Hypothesis Tests by Hand",
+"M",
+"Data Interpretation",
+"A battery is claimed to last 500 hours. A sample of 36 batteries has mean 490 and standard deviation 30. Run a one-sample t-test at alpha 0.05, two-sided.",
+"one-sample t-test;degrees of freedom;critical value",
+"t=(490-500)/(30/sqrt(36))=-2.0 with 35 degrees of freedom; the critical value is about 2.03 and the p-value is about 0.053, so you fail to reject at 5% (it is borderline)."
+],
+[
+"Hypothesis Tests by Hand",
+"M",
+"Data Interpretation",
+"Group A had 30 conversions and 70 non-conversions; group B had 50 conversions and 50 non-conversions. Perform a chi-square test of independence and state the result.",
+"chi-square test;expected counts;degrees of freedom",
+"Total conversions 80 of 200, so expected counts are 40 and 60 in each group. Chi-square = 2*(10^2/40) + 2*(10^2/60) = 5 + 3.33 = 8.33 with 1 degree of freedom, p about 0.004, so conversion differs significantly between groups."
+],
+[
+"Hypothesis Tests by Hand",
+"E",
+"Problem Solving",
+"In 300 test runs of a new payment service there were 0 failures. What is a quick approximate 95% upper bound on the true failure rate and what is the rule behind it?",
+"rule of three;zero events;upper bound",
+"The rule of three gives an upper bound of about 3/n = 3/300 = 1%. It comes from solving (1-p)^n = 0.05, giving p about 3/n, and shows that zero observed failures does not mean a zero failure rate."
+],
+[
+"Hypothesis Tests by Hand",
+"E",
+"Data Interpretation",
+"A regression reports a slope of 0.8 with a standard error of 0.5. Compute the t-statistic and say whether the coefficient is significant at 5% with a large sample.",
+"t-statistic;standard error;coefficient significance",
+"t = 0.8/0.5 = 1.6, below the roughly 1.96 critical value, and the 95% CI is about [-0.18, 1.78] which contains zero, so the coefficient is not significant at 5%. That does not prove the effect is zero."
+],
+[
+"Hypothesis Tests by Hand",
+"H",
+"Problem Solving",
+"Group 1 has n=100, mean 10, sd 2. Group 2 has n=300, mean 14, sd 3. Compute the mean and sample standard deviation of the pooled data of 400 observations.",
+"pooled mean;within and between variance;sum of squares",
+"Mean = (1000+4200)/400 = 13.0. Within SS = 99*4 + 299*9 = 3087; between SS = 100*3^2 + 300*1^2 = 1200; total SS = 4287, variance = 4287/399 = 10.74, sd about 3.28."
+],
+[
+"Hypothesis Tests by Hand",
+"M",
+"Data Interpretation",
+"Five users have before-minus-after differences of 2, 3, -1, 4 and 1 minutes. Run a paired t-test against zero mean difference and interpret.",
+"paired t-test;differences;small sample",
+"Mean difference 1.8, sd 1.92, SE=0.86, t=2.09 with 4 degrees of freedom; the two-sided critical value is 2.776 (p about 0.10), so it is not significant with only five pairs."
+],
+[
+"Hypothesis Tests by Hand",
+"H",
+"Problem Solving",
+"Server A logged 45 errors over 1,000 hours and server B logged 30 errors over 1,000 hours. Test whether their Poisson error rates differ, using a conditional binomial or normal approximation.",
+"poisson rates;conditional test;normal approximation",
+"Conditional on 75 total errors, under equal rates A's count is Binomial(75, 0.5) with mean 37.5 and sd sqrt(18.75)=4.33; z=(45-37.5)/4.33=1.73 gives two-sided p about 0.08, so no significant difference at 5%."
+],
+[
+"Hypothesis Tests by Hand",
+"E",
+"Data Interpretation",
+"Two groups have means 105 and 100 with a common standard deviation of 15. Compute Cohen's d and describe the effect size.",
+"cohen's d;effect size;standardized difference",
+"d = (105-100)/15 = 0.33, a small-to-medium effect by Cohen's conventions (0.2 small, 0.5 medium, 0.8 large); it is independent of sample size, unlike a p-value."
+],
+[
+"Probability Puzzles",
+"M",
+"Problem Solving",
+"A family has two children and you learn at least one is a boy. What is the probability both are boys, and how does it change if you learn that the older child is a boy?",
+"conditional probability;sample space;information in conditioning",
+"Equally likely outcomes BB, BG, GB, GG; given at least one boy, 1 of 3 remaining outcomes is BB so the probability is 1/3. If the older child is a boy, only BB and BG remain, so it is 1/2."
+],
+[
+"Probability Puzzles",
+"E",
+"Problem Solving",
+"An urn holds 5 red and 3 blue balls. Two balls are drawn without replacement. What is the probability that both are red?",
+"sampling without replacement;combinations;hypergeometric",
+"P = (5/8)*(4/7) = 20/56 = 5/14, equivalently C(5,2)/C(8,2) = 10/28 = 5/14, about 0.357."
+],
+[
+"Probability Puzzles",
+"M",
+"Problem Solving",
+"You roll two fair six-sided dice. What is the expected value of the larger of the two numbers?",
+"expected maximum;order statistics;linearity",
+"P(max=k) = (2k-1)/36, so E[max] = sum k(2k-1)/36 = (2*91 - 21)/36 = 161/36, about 4.47."
+],
+[
+"Probability Puzzles",
+"M",
+"Problem Solving",
+"How many rolls of a fair die are needed on average to see every face at least once?",
+"coupon collector;geometric waiting time;harmonic sum",
+"The wait for each new face is geometric: 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 6*(1+1/2+1/3+1/4+1/5+1/6) = 14.7 rolls on average."
+]
+]

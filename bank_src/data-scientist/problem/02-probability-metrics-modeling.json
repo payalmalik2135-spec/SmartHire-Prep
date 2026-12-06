@@ -1,0 +1,482 @@
+[
+[
+"Probability Puzzles",
+"M",
+"Problem Solving",
+"You roll a fair die once, then flip a fair coin as many times as the die shows. What is the expected number of heads?",
+"tower property;conditional expectation;linearity",
+"E[heads] = E[ E[heads | N] ] = E[N/2] = 3.5/2 = 1.75."
+],
+[
+"Probability Puzzles",
+"H",
+"Problem Solving",
+"A game lets you roll a fair die and receive the face value in dollars, and you may re-roll once but must keep the second result. What is the optimal strategy and the expected payout?",
+"optimal stopping;backward induction;expected value",
+"The re-roll is worth 3.5, so keep 4, 5 or 6 and re-roll on 1, 2 or 3. EV = (3/6)*3.5 + (4+5+6)/6 = 1.75 + 2.5 = 4.25 dollars."
+],
+[
+"Probability Puzzles",
+"M",
+"Problem Solving",
+"You start with 3 dollars and bet 1 dollar per round on a fair coin, stopping when you hit 0 or 10 dollars. What is the probability you reach 10?",
+"gambler's ruin;martingale;random walk",
+"For a fair game the ruin probability is linear in wealth, so P(reach 10) = 3/10 = 0.3."
+],
+[
+"Probability Puzzles",
+"H",
+"Problem Solving",
+"A well-shuffled 52-card deck is dealt face up in a row. What is the expected number of adjacent pairs where both cards are red?",
+"linearity of expectation;indicator variables;adjacent pairs",
+"There are 51 adjacent pairs and each is red-red with probability (26/52)*(25/51) = 25/102, so the expectation is 51*25/102 = 12.5 by linearity, even though the indicators are dependent."
+],
+[
+"Metric Interpretation",
+"E",
+"Data Interpretation",
+"In a dataset with a 10% positive rate, the top-scoring decile of a model contains 30% of all positives. What is the lift of that decile?",
+"lift;base rate;decile analysis",
+"The top decile has a positive rate of 30% of positives spread across 10% of rows, i.e. 3x the average density, so lift = 30%/10% = 3.0."
+],
+[
+"Metric Interpretation",
+"E",
+"Data Interpretation",
+"A churn model flags 200 customers, of whom 60 actually churn, and there are 400 churners in total. Compute precision and recall.",
+"precision;recall;flagged list",
+"Precision = 60/200 = 0.30 and recall = 60/400 = 0.15; the model is weak at covering churners and most flags are false alarms."
+],
+[
+"Metric Interpretation",
+"M",
+"Data Interpretation",
+"Actual values are 10, 20, 30 and predictions are 12, 18, 33. Compute MAE, RMSE and R-squared.",
+"mae;rmse;r-squared",
+"Errors are 2, -2, 3. MAE = 7/3 = 2.33, RMSE = sqrt(17/3) = 2.38, and R-squared = 1 - 17/200 = 0.915 because SST = 100+0+100 = 200."
+],
+[
+"Metric Interpretation",
+"M",
+"Problem Solving",
+"Positives have scores 0.9 and 0.6; negatives have scores 0.7, 0.3 and 0.2. Compute the ROC AUC by counting pairs.",
+"auc as ranking probability;pair counting;ties",
+"There are 2x3 = 6 positive-negative pairs. 0.9 beats all three negatives (3 correct); 0.6 beats 0.3 and 0.2 but not 0.7 (2 correct). AUC = 5/6 = 0.833."
+],
+[
+"Metric Interpretation",
+"M",
+"Problem Solving",
+"At threshold 0.5 a model gets TP=60, FP=40, FN=40; at threshold 0.3 it gets TP=80, FP=120, FN=20. A missed positive costs 10 and a false alarm costs 1. Which threshold is cheaper?",
+"threshold selection;cost-sensitive;precision-recall trade-off",
+"At 0.5: precision 0.60, recall 0.60, cost = 40*10 + 40*1 = 440. At 0.3: precision 0.40, recall 0.80, cost = 20*10 + 120*1 = 320. The 0.3 threshold is cheaper despite lower precision."
+],
+[
+"Metric Interpretation",
+"H",
+"Data Interpretation",
+"A 3-class confusion matrix (rows actual, columns predicted) is [[50,5,5],[10,30,10],[0,5,45]]. Compute accuracy and macro-averaged recall, and say which class is weakest.",
+"multiclass confusion matrix;macro averaging;per-class recall",
+"Accuracy = 125/160 = 0.78. Per-class recall is 50/60=0.83, 30/50=0.60 and 45/50=0.90, so macro recall = 0.78. The middle class is weakest, with 20 of its 50 samples misclassified."
+],
+[
+"Metric Interpretation",
+"M",
+"Problem Solving",
+"A classifier gives probabilities 0.9, 0.2 and 0.6 for examples whose true labels are 1, 0 and 1. Compute the average log loss.",
+"log loss;cross-entropy;probability scoring",
+"Log loss = -(ln 0.9 + ln 0.8 + ln 0.6)/3 = (0.105 + 0.223 + 0.511)/3 = 0.28; each term uses the probability assigned to the true class."
+],
+[
+"Metric Interpretation",
+"H",
+"Data Interpretation",
+"Among 1,000 predictions with scores between 0.8 and 0.9, only 65% are actually positive. What does this say about the model, and what fixes would you try?",
+"calibration;overconfidence;platt or isotonic",
+"The model is overconfident in this bin (average predicted about 0.85 vs observed 0.65). Recalibrate on held-out data with Platt scaling or isotonic regression, check a reliability diagram and expected calibration error, and verify the drift is not caused by a distribution shift."
+],
+[
+"Model Selection Cases",
+"M",
+"Problem Solving",
+"You have 500 rows, 200 features and a continuous target. Compare using a gradient boosting model against a Lasso regression, and say how you would pick between them.",
+"small sample;high dimensionality;cross-validation comparison",
+"With n=500 and p=200, variance is a major risk. Lasso (or elastic net) is a strong low-variance baseline and gives feature selection, while boosting needs tight regularization. Compare both with repeated or nested cross-validation on the same folds and prefer the simpler model unless the gain exceeds fold noise."
+],
+[
+"Model Selection Cases",
+"H",
+"Data Interpretation",
+"Five-fold CV AUCs are Model A: 0.80, 0.81, 0.82, 0.81, 0.81 and Model B: 0.75, 0.90, 0.78, 0.92, 0.80. Both average about 0.81 to 0.83. Which would you prefer and what extra analysis do you run?",
+"fold variance;paired comparison;stability",
+"A has mean 0.81 and sd about 0.01; B has mean 0.83 but sd about 0.08, so B's lead is within noise and its performance is unstable. Compare paired fold differences with repeated CV, investigate why B swings across folds (e.g. data subsets) and favor A unless B's advantage is shown to be consistent."
+],
+[
+"Model Selection Cases",
+"M",
+"Data Interpretation",
+"Polynomial regression of degree 1, 2, 3 and 6 gives training MSE 9.0, 4.1, 3.9, 1.2 and cross-validated MSE 9.3, 4.5, 4.8, 12.0. Which degree do you choose and why?",
+"cross-validated error;overfitting;model complexity",
+"Choose degree 2: it has the lowest CV MSE (4.5). Training error keeps falling with degree, but degree 6's CV MSE of 12.0 versus training 1.2 shows heavy overfitting; degree 1 underfits."
+],
+[
+"Model Selection Cases",
+"H",
+"Scenario",
+"Three years of weekly sales data gives 5% MAPE under random 5-fold CV but 15% in production. How should the validation be redesigned?",
+"temporal leakage;walk-forward validation;gap between train and test",
+"Random folds let the model train on future weeks and interpolate neighbours, which is not possible in production. Use expanding-window (walk-forward) backtests that train on the past and test on later periods at the real forecast horizon, with a gap for features computed over lagged windows."
+],
+[
+"Model Selection Cases",
+"M",
+"Data Interpretation",
+"With 1,000 training rows the model has 2% training error and 20% validation error; with 10,000 rows it has 4% training and 12% validation error. Diagnose the problem and say what to do.",
+"learning curve;high variance;more data and regularization",
+"The large and shrinking train-validation gap indicates high variance (overfitting), which improves as data grows, so more data helps. Also add regularization, reduce model capacity or use bagging; the remaining 12% error may also reflect noise or missing features."
+],
+[
+"Model Selection Cases",
+"E",
+"Problem Solving",
+"A decision tree with no depth limit is trained on 1,000 rows. What is the maximum number of leaves it can reach, and why is that a warning sign?",
+"tree capacity;memorization;pure leaves",
+"A tree can isolate each row, so it can have up to 1,000 leaves (at most one per sample) and reach 0% training error by memorizing the data, which is why depth, min_samples_leaf or pruning must be tuned."
+],
+[
+"Model Selection Cases",
+"M",
+"Trade-off",
+"A bank needs a credit-approval model under a regulation that requires reasons for each decision. Logistic regression gets AUC 0.78 and a gradient boosting model gets 0.80. Which would you recommend?",
+"interpretability;regulatory constraints;marginal gain",
+"Prefer logistic regression (or a monotonic-constrained, explainable model): a 0.02 AUC gain rarely justifies losing straightforward reason codes, auditability and stability. If the gain is valuable, use boosting with SHAP-based reason codes and validation approved by compliance."
+],
+[
+"Model Selection Cases",
+"M",
+"Optimization",
+"A grid search covers 5 learning rates, 4 depths and 6 tree counts with 5-fold CV. How many model fits is that, and why might 60 random-search samples be a better use of compute?",
+"grid search cost;random search;hyperparameter importance",
+"5x4x6 = 120 combinations, times 5 folds = 600 fits. 60 random samples with 5 folds need 300 fits and test 60 distinct values per hyperparameter instead of 5 to 6, which matters when only a few hyperparameters strongly affect performance."
+],
+[
+"Feature Engineering Decisions",
+"M",
+"Problem Solving",
+"Hour of day (0-23) is used as a numeric feature in a linear model, but 23:00 and 00:00 are one hour apart. How do you encode it, and what is the distance between those two hours after encoding?",
+"cyclical encoding;sine cosine;wraparound",
+"Use sin(2*pi*h/24) and cos(2*pi*h/24). Hour 23 maps to (-0.259, 0.966) and hour 0 to (0, 1), a distance of 2*sin(pi/24) = 0.261, the same as any adjacent hours."
+],
+[
+"Feature Engineering Decisions",
+"E",
+"Practical",
+"A categorical feature 'plan' has three levels and you fit an unregularized linear regression with an intercept. Why must you drop one dummy column?",
+"dummy variable trap;perfect multicollinearity;reference level",
+"The three dummies sum to 1, equal to the intercept column, so the design matrix is singular and coefficients are not identifiable. Drop one level as the reference; other coefficients are then differences relative to it."
+],
+[
+"Feature Engineering Decisions",
+"M",
+"Problem Solving",
+"You want a debt_to_income feature, but 3% of rows have income 0 or missing. How do you build it safely?",
+"division by zero;missing indicators;feature robustness",
+"Compute debt/income only where income > 0, set the rest to NaN or a capped value, add an indicator flag for zero or missing income, and consider capping extreme ratios (winsorizing) so a few tiny incomes do not create enormous values."
+],
+[
+"Feature Engineering Decisions",
+"H",
+"Scenario",
+"A churn model uses days_since_last_purchase computed relative to today's date, even for training rows whose label window ended months ago. What is wrong and how do you fix it?",
+"point-in-time features;temporal leakage;snapshot date",
+"The feature should be computed as of each row's snapshot (prediction) date; using today's date leaks information from after the snapshot and makes all values depend on the extraction time. Build features with an as-of date per example and only use events before it."
+],
+[
+"Feature Engineering Decisions",
+"M",
+"Problem Solving",
+"In a corpus of 4 documents, the word 'refund' appears in exactly 1 document and 3 times in a 10-word document. Compute its TF-IDF there using tf=count/length and idf=ln(N/df).",
+"tf-idf;inverse document frequency;term weighting",
+"tf = 3/10 = 0.3 and idf = ln(4/1) = 1.386, so TF-IDF = 0.3 * 1.386 = 0.416. Rarer terms get higher idf."
+],
+[
+"Feature Engineering Decisions",
+"M",
+"Problem Solving",
+"A category has 2 rows, both positive, the global positive rate is 10%, and you use smoothed target encoding with smoothing weight 20. What encoded value does the category get?",
+"smoothed target encoding;shrinkage;small groups",
+"Encoded value = (2*1 + 20*0.10)/(2 + 20) = 4/22 = 0.182, far below the raw 100% mean, so tiny categories are pulled toward the global rate. Compute it out-of-fold to prevent leakage."
+],
+[
+"Feature Engineering Decisions",
+"H",
+"Problem Solving",
+"You model log(price) with linear regression and exponentiate predictions to get prices. Residual standard deviation on the log scale is 0.3. Why are the back-transformed predictions biased, and what correction can you apply?",
+"retransformation bias;jensen inequality;smearing",
+"exp(prediction) estimates the conditional median, not the mean, because E[exp(e)] > 1. With normal residuals the mean is higher by a factor exp(sigma^2/2) = exp(0.045) = 1.046, about 4.6%; Duan's smearing estimator is a non-parametric alternative."
+],
+[
+"Feature Engineering Decisions",
+"E",
+"Practical",
+"A feature 'age' ranges from 18 to 90. Would you bin it into groups for a gradient boosting model versus a logistic regression, and why?",
+"binning;non-linear effects;tree models",
+"Trees find their own thresholds, so manual bins add little and lose information. Logistic regression is linear in age, so bins (or splines) let it capture non-linear effects such as risk rising at older ages, at the cost of some information loss."
+],
+[
+"Algorithmic Reasoning",
+"E",
+"Algorithmic Reasoning",
+"Given the array [2, 7, 11, 15] and target 9, describe a linear-time method to find two numbers that sum to the target and give its complexity.",
+"hash map;complement lookup;time complexity",
+"Scan once, keeping a dictionary of seen values; for each x check whether target - x was seen. 9-2=7 is found at 7, returning indices 0 and 1. Time O(n) and space O(n), versus O(n^2) for the pairwise approach."
+],
+[
+"Algorithmic Reasoning",
+"M",
+"Algorithmic Reasoning",
+"How would you find the k most frequent items in a stream of n log events and what is the complexity?",
+"counter;min-heap;top k",
+"Count with a hash map in O(n), then keep a min-heap of size k over the distinct items for O(m log k) time (m distinct values), or use quickselect for O(m) average. A heap uses O(k) extra memory beyond the counts."
+],
+[
+"Algorithmic Reasoning",
+"H",
+"Algorithmic Reasoning",
+"Describe a data structure for maintaining the running median of a stream and give the medians after seeing 5, 15, 1 and 3.",
+"two heaps;running median;log time insert",
+"Keep a max-heap of the lower half and a min-heap of the upper half, balanced to differ by at most one element; inserts are O(log n) and the median is O(1). Medians after each value: 5, 10, 5, 4."
+],
+[
+"Algorithmic Reasoning",
+"M",
+"Algorithmic Reasoning",
+"You must join two tables of 1,000,000 rows each on a key. Compare the cost of a nested-loop join with a hash join.",
+"join algorithms;time complexity;hash table",
+"A naive nested loop does about 10^12 comparisons (O(n*m)). A hash join builds a hash table on one side and probes with the other, taking about 2x10^6 operations on average (O(n+m)) at the cost of O(n) memory."
+],
+[
+"Algorithmic Reasoning",
+"E",
+"Algorithmic Reasoning",
+"A sorted array holds 10 million model scores. How can you count the scores above 0.5 quickly, and what is the complexity?",
+"binary search;bisect;sorted data",
+"Binary search for the first position with score > 0.5 (e.g. bisect_right) in O(log n), about 24 steps for 10 million items, and subtract from n to get the count."
+],
+[
+"Algorithmic Reasoning",
+"H",
+"Algorithmic Reasoning",
+"The values 2, 4, 4, 4, 5, 5, 7, 9 arrive one at a time. Explain how Welford's algorithm computes the mean and variance online, and give the final population variance.",
+"welford algorithm;online variance;numerical stability",
+"Maintain count, mean and M2: on each x update delta = x - mean, mean += delta/n, M2 += delta*(x - mean_new). It is numerically stabler than sum-of-squares. The final mean is 5 and population variance = M2/n = 32/8 = 4."
+],
+[
+"Algorithmic Reasoning",
+"M",
+"Algorithmic Reasoning",
+"Compute the cosine similarity of a = (1, 2, 3) and b = (2, 0, 1), and explain why sparse representations make it cheap for large vocabularies.",
+"cosine similarity;dot product;sparse vectors",
+"Dot product = 2 + 0 + 3 = 5; norms are sqrt(14) = 3.742 and sqrt(5) = 2.236, so cosine = 5/8.367 = 0.598. With sparse vectors only shared non-zero coordinates contribute to the dot product, so the cost depends on non-zeros rather than vocabulary size."
+],
+[
+"Algorithmic Reasoning",
+"H",
+"Algorithmic Reasoning",
+"Compute the Levenshtein edit distance between 'kitten' and 'sitting' and explain how dynamic programming gives it, as used in fuzzy name matching.",
+"edit distance;dynamic programming;fuzzy matching",
+"The distance is 3 (substitute k to s, substitute e to i, insert g). The DP table d[i][j] = min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+cost) fills in O(m*n) time and space, which can be reduced to O(min(m,n)) memory."
+],
+[
+"Time Series Problems",
+"E",
+"Problem Solving",
+"A weekly series is 10, 12, 14, 13. What is the 3-period simple moving average forecast for the next week and what is the naive forecast?",
+"moving average;naive forecast;baseline",
+"The 3-period MA is (12+14+13)/3 = 13, and the naive forecast simply repeats the last value, 13. Both are baselines any model should beat."
+],
+[
+"Time Series Problems",
+"M",
+"Problem Solving",
+"Simple exponential smoothing with alpha 0.5 starts with level 100 and then observes 110 and 90. What are the levels and the next forecast?",
+"exponential smoothing;level update;alpha",
+"Level after 110 = 0.5*110 + 0.5*100 = 105; after 90 = 0.5*90 + 0.5*105 = 97.5. The forecast for all future steps is 97.5, as SES gives a flat forecast."
+],
+[
+"Time Series Problems",
+"M",
+"Data Interpretation",
+"A series is 5, 8, 12, 17, 23. Compute the first and second differences and say what they tell you about the trend and stationarity.",
+"differencing;polynomial trend;stationarity",
+"First differences: 3, 4, 5, 6; second differences: 1, 1, 1. A constant second difference indicates a quadratic trend, and two rounds of differencing make the series stationary in mean (d=2)."
+],
+[
+"Time Series Problems",
+"M",
+"Data Interpretation",
+"An autocorrelation plot of daily sales shows significant spikes at lags 7, 14 and 21 that slowly decay. What does that suggest and what transformation would you try?",
+"autocorrelation;weekly seasonality;seasonal differencing",
+"The series has a weekly seasonal pattern. Apply seasonal differencing at lag 7 (or include day-of-week terms, or SARIMA/Prophet-style seasonality) and re-check residual autocorrelation."
+],
+[
+"Time Series Problems",
+"M",
+"Data Interpretation",
+"Actual demand is [100, 10] and the forecast is [90, 20]. Compute MAPE, MAE and WAPE and say which is most appropriate here.",
+"mape;wape;scale of errors",
+"Percentage errors are 10% and 100%, so MAPE = 55%. MAE = 10 and WAPE = sum|error|/sum actual = 20/110 = 18.2%. MAPE is dominated by the small actual and is undefined at zero, so WAPE or MAE is more stable here."
+],
+[
+"Time Series Problems",
+"E",
+"Problem Solving",
+"A model is backtested with 36 months of data, an initial training window of 24 months, a forecast horizon of 3 months and a step of 3 months. How many backtest folds are there?",
+"rolling origin;backtest folds;forecast horizon",
+"Training ends at months 24, 27, 30 and 33, and each fold tests the next 3 months (25-27, 28-30, 31-33, 34-36), so there are 4 folds."
+],
+[
+"Time Series Problems",
+"H",
+"Data Interpretation",
+"Normal Monday traffic is 1,000 with sd 100 and normal Sunday traffic is 600 with sd 50. A Sunday shows 700 and a Monday shows 850. Which is more anomalous and why does a single global threshold fail?",
+"seasonal baseline;z-score;anomaly detection",
+"Sunday z = (700-600)/50 = +2.0 and Monday z = (850-1000)/100 = -1.5, so Sunday is more anomalous, although 850 is lower in absolute terms. A single global mean and sd ignores the weekday pattern; compare to a seasonally adjusted expectation instead."
+],
+[
+"Time Series Problems",
+"H",
+"Problem Solving",
+"A random walk is y_t = y_(t-1) + e_t with e_t having standard deviation 2 and y_0 = 0. What is the standard deviation of y_100 and why does that make the series non-stationary?",
+"random walk;variance growth;unit root",
+"Var(y_t) = t*sigma^2 = 100*4 = 400, so the sd is 20. The variance grows with time, so the series is non-stationary (unit root); difference it or test with ADF before regressing it against other trending series to avoid spurious results."
+],
+[
+"Product Analytics Calculations",
+"E",
+"Data Interpretation",
+"A funnel shows 10,000 visits, 4,000 product views, 800 add-to-carts, 400 checkouts and 300 purchases. Give each step conversion, the overall conversion and the largest drop-off.",
+"funnel analysis;step conversion;drop-off",
+"Step rates are 40%, 20%, 50% and 75%, and overall conversion is 300/10,000 = 3%. The largest drop is product view to add-to-cart (20%)."
+],
+[
+"Product Analytics Calculations",
+"E",
+"Data Interpretation",
+"A signup cohort of 1,000 users has 400 active on day 1, 200 on day 7 and 100 on day 30. Compute retention at each point and describe the shape.",
+"retention curve;cohort analysis;decay",
+"D1 retention 40%, D7 20%, D30 10%. The steepest loss is in the first day, with retention flattening afterward, which is typical; the product should focus on onboarding in the first 24 hours."
+],
+[
+"Product Analytics Calculations",
+"M",
+"Problem Solving",
+"Average DAU is 20,000 and MAU is 80,000. Compute the stickiness ratio and the implied average days active per month.",
+"dau mau;stickiness;engagement",
+"DAU/MAU = 25%, which implies each monthly active user is active on roughly 0.25*30 = 7.5 days per month on average."
+],
+[
+"Product Analytics Calculations",
+"M",
+"Problem Solving",
+"ARPU is 10 dollars per month, gross margin is 70% and monthly churn is 5%. Estimate customer lifetime value and compare it with a CAC of 120 dollars.",
+"lifetime value;churn;unit economics",
+"Expected lifetime = 1/0.05 = 20 months, and LTV = 10*0.70*20 = 140 dollars. LTV/CAC = 1.17, well under the common 3x target and with payback of about 17 months, so acquisition economics are thin."
+],
+[
+"Product Analytics Calculations",
+"H",
+"Data Interpretation",
+"Product A has a 5.0 average from 3 reviews and product B has 4.6 from 500 reviews. Using a Bayesian average with prior mean 4.0 and prior weight 20 reviews, which ranks higher?",
+"bayesian average;shrinkage;small samples",
+"A = (3*5 + 20*4)/23 = 4.13 and B = (500*4.6 + 20*4)/520 = 4.58, so B ranks higher; shrinking toward the prior stops tiny samples from dominating the ranking."
+],
+[
+"Product Analytics Calculations",
+"M",
+"Data Interpretation",
+"DAU dropped 10% overnight. iOS (60% of DAU) fell 15% and Android (40%) was flat. Check the decomposition and say what you investigate first.",
+"metric decomposition;segmentation;logging issues",
+"Contribution = 0.60*(-15%) + 0.40*0% = -9%, which accounts for nearly all of the 10% fall, so the issue is iOS-specific. Check for a release or SDK/logging change, outages and app store issues before assuming a real behavior change."
+],
+[
+"Product Analytics Calculations",
+"H",
+"Problem Solving",
+"Monthly churn is 8% on Basic (500 users), 4% on Pro (300) and 1% on Enterprise (200). Compute blended churn, then recompute if the mix changes to 300 Basic, 300 Pro, 400 Enterprise with unchanged plan rates.",
+"mix shift;weighted average;blended metric",
+"Initial: (40+12+2)/1000 = 5.4%. New mix: (24+12+4)/1000 = 4.0%. Blended churn improved only because of mix shift, not because any plan got better, so report plan-level rates alongside the aggregate."
+],
+[
+"Product Analytics Calculations",
+"H",
+"Case Study",
+"A campaign spent 50,000 dollars and 1,000 customers purchased, but a holdout group shows 600 of them would have bought anyway. What are the naive and incremental CAC?",
+"incrementality;holdout test;cac",
+"Naive CAC = 50,000/1,000 = 50 dollars. Only 400 purchases are incremental, so incremental CAC = 50,000/400 = 125 dollars, 2.5x higher, which changes the ROI decision."
+],
+[
+"Regression Calculations",
+"E",
+"Problem Solving",
+"Fit a simple linear regression by hand for x = (1, 2, 3) and y = (2, 4, 5). Give the slope and intercept.",
+"least squares;slope formula;intercept",
+"x-bar = 2, y-bar = 3.667, Sxy = 3, Sxx = 2, so slope = 1.5 and intercept = 3.667 - 1.5*2 = 0.667."
+],
+[
+"Regression Calculations",
+"M",
+"Data Interpretation",
+"In a log-log demand model ln(sales) = a - 1.2*ln(price), what happens to sales if price rises 10%?",
+"elasticity;log-log model;percent change",
+"The coefficient is the elasticity of -1.2, giving about -12% as a rough rule; exactly, 1.1^(-1.2) = 0.892, so sales fall about 10.8%."
+],
+[
+"Regression Calculations",
+"M",
+"Data Interpretation",
+"A logistic regression coefficient for has_coupon is 0.69 and the baseline purchase probability is 20%. Give the odds ratio and the probability with a coupon.",
+"odds ratio;log-odds;probability conversion",
+"Odds ratio = e^0.69 = 2.0. Baseline odds are 0.2/0.8 = 0.25, so odds become 0.5 and the probability = 0.5/1.5 = 33%."
+],
+[
+"Regression Calculations",
+"M",
+"Data Interpretation",
+"A predictor has an R-squared of 0.90 when regressed on all other predictors. What are its VIF and the inflation of its standard error?",
+"vif;multicollinearity;standard error inflation",
+"VIF = 1/(1-0.9) = 10, so the coefficient's standard error is inflated by sqrt(10) = 3.16 times, a common sign to drop or combine features."
+],
+[
+"Regression Calculations",
+"E",
+"Problem Solving",
+"A model has R-squared 0.80, n = 50 observations and p = 5 predictors. Compute adjusted R-squared.",
+"adjusted r-squared;degrees of freedom;penalty for predictors",
+"Adjusted R-squared = 1 - (1-0.80)*(n-1)/(n-p-1) = 1 - 0.2*49/44 = 0.777."
+],
+[
+"Regression Calculations",
+"H",
+"Problem Solving",
+"Two exam scores have correlation 0.6. A student scores 2 standard deviations above the mean on exam 1. What score do you expect on exam 2 and what is this effect called?",
+"regression to the mean;correlation;standardized prediction",
+"The expected z-score on exam 2 is 0.6*2 = 1.2, so the student is predicted to drop toward the mean. This is regression to the mean, and it occurs whenever the correlation is below 1."
+],
+[
+"Regression Calculations",
+"M",
+"Data Interpretation",
+"A Poisson regression for weekly ticket counts has a coefficient of 0.18 for a new product release flag. Interpret it as a rate ratio.",
+"poisson regression;rate ratio;log link",
+"Rate ratio = e^0.18 = 1.20, so tickets are about 20% higher in release weeks, holding other variables fixed; with differing exposure, include log exposure as an offset."
+],
+[
+"Regression Calculations",
+"H",
+"Data Interpretation",
+"A model is y = 2 + 3x + 1.5z + 0.5xz. What is the effect of a one-unit increase in x when z = 4, and why is the coefficient 3 not the effect of x by itself?",
+"interaction term;conditional effect;marginal effect",
+"The effect of x is 3 + 0.5*z = 3 + 2 = 5 when z=4. The coefficient 3 is the effect of x only when z=0; with an interaction, the effect of x depends on z."
+]
+]

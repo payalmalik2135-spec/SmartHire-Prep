@@ -1,0 +1,602 @@
+[
+[
+"Bias-Variance and Overfitting",
+"E",
+"Scenario",
+"A model scores 99% accuracy on training data but 72% on validation data. What is happening, and what three steps would you take?",
+"overfitting;generalization gap;regularization;more data",
+"This is overfitting: the model memorized training noise, so the generalization gap is large. Reduce capacity or add regularization, gather or augment data, use early stopping or fewer features, and confirm with cross-validation."
+],
+[
+"Bias-Variance and Overfitting",
+"M",
+"Conceptual",
+"Explain the bias-variance trade-off and describe how learning curves help you tell high bias from high variance.",
+"bias;variance;learning curves;model capacity",
+"High bias (underfitting) shows training and validation error both high and close together; high variance shows low training error with a large gap to validation error. Plotting error against training set size reveals which regime you are in and whether more data or a different model will help."
+],
+[
+"Bias-Variance and Overfitting",
+"M",
+"Problem Solving",
+"Learning curves show training and validation error both high and converging close together as data grows. Would collecting more data help, and what would you change instead?",
+"underfitting;high bias;model capacity;feature richness",
+"No, this signals underfitting (high bias), so more data of the same kind will not help much. Increase model capacity, add richer features or interactions, reduce regularization, or switch to a more flexible algorithm."
+],
+[
+"Bias-Variance and Overfitting",
+"H",
+"Conceptual",
+"Decompose expected squared prediction error into its components and explain which component bagging mainly reduces and why.",
+"bias squared;variance;irreducible noise;bagging;averaging",
+"Expected error equals bias squared plus variance plus irreducible noise. Bagging averages many high-variance, low-bias models trained on bootstrap samples, which reduces variance while leaving bias roughly unchanged."
+],
+[
+"Bias-Variance and Overfitting",
+"H",
+"Conceptual",
+"What is double descent, and why does it challenge the classical U-shaped curve of test error against model complexity?",
+"double descent;interpolation threshold;overparameterization;implicit regularization",
+"Test error peaks near the interpolation threshold, where the model just fits the training data, then falls again as capacity keeps growing. Heavily overparameterized models with implicit regularization (SGD, minimum-norm solutions) can generalize well, so more capacity does not always mean more overfitting."
+],
+[
+"Bias-Variance and Overfitting",
+"E",
+"Conceptual",
+"What is the difference between a model parameter and a hyperparameter? Give two examples of each for a gradient boosting model.",
+"parameters;hyperparameters;learned versus set;tuning",
+"Parameters are learned from data during training, such as split features, thresholds and leaf values. Hyperparameters are set before training, such as learning rate, max depth and number of trees, and are tuned on validation data."
+],
+[
+"Bias-Variance and Overfitting",
+"M",
+"Trade-off",
+"A complex model beats a simple one by 2% validation accuracy but is 50 times slower to serve. What factors do you weigh when choosing?",
+"latency and cost;business value of gain;maintainability;uncertainty of improvement",
+"Compare the gain's business value against serving cost, latency limits, infrastructure and maintenance burden, and check whether the 2% exceeds validation noise. Often a simpler model, or a distilled version of the complex one, is the better engineering choice."
+],
+[
+"Bias-Variance and Overfitting",
+"M",
+"Practical",
+"Before building anything sophisticated, how do you establish a baseline model, and why does it matter?",
+"baseline;trivial predictor;simple model;benchmark",
+"Start with a trivial baseline (majority class, mean, last value) and a simple model such as regularized linear or logistic regression. This sets a floor, exposes data problems quickly, and shows whether added complexity actually pays off."
+],
+[
+"Regularization",
+"E",
+"Conceptual",
+"How do L1 and L2 penalties differ in their effect on coefficients, and why does L1 produce sparse solutions?",
+"L1 sparsity;L2 shrinkage;constraint geometry;feature selection",
+"L2 shrinks coefficients smoothly toward zero but rarely to exactly zero. L1 penalizes absolute values, whose constant-magnitude gradient and diamond-shaped constraint region push many coefficients exactly to zero, performing feature selection."
+],
+[
+"Regularization",
+"M",
+"Conceptual",
+"Two predictors are almost perfectly correlated. How do Lasso, Ridge and Elastic Net each treat them?",
+"correlated features;Lasso instability;Ridge grouping;Elastic Net",
+"Ridge splits weight roughly equally between them, Lasso tends to pick one fairly arbitrarily and drop the other, and Elastic Net mixes both penalties so correlated features tend to be kept or dropped together."
+],
+[
+"Regularization",
+"M",
+"Practical",
+"Why should features be standardized before fitting Ridge or Lasso, and should the intercept be penalized?",
+"feature scaling;penalty depends on units;intercept not penalized",
+"The penalty depends on coefficient size, which depends on feature units, so unscaled large-range features are penalized unfairly. The intercept is normally left unpenalized so the fit does not depend on the target's location."
+],
+[
+"Regularization",
+"M",
+"Practical",
+"How do you select the regularization strength for a Lasso model, and what is the one-standard-error rule?",
+"cross-validation;lambda grid;one-standard-error rule;parsimony",
+"Cross-validate over a grid of lambda values and pick the one with lowest CV error. The one-standard-error rule picks the largest lambda whose CV error is within one standard error of the minimum, giving a simpler, more regularized model."
+],
+[
+"Regularization",
+"H",
+"Algorithmic Reasoning",
+"Derive the closed-form Ridge regression solution and explain how it handles a singular X^T X matrix.",
+"closed form;lambda I;positive definite;invertibility",
+"Minimizing ||y - Xw||^2 + lambda*||w||^2 gives w = (X^T X + lambda*I)^-1 X^T y. Adding lambda*I makes the matrix positive definite and invertible even with collinear features or more features than samples."
+],
+[
+"Regularization",
+"M",
+"Conceptual",
+"Name three regularization techniques other than L1 or L2 penalties and say which model families they apply to.",
+"early stopping;dropout;tree constraints;data augmentation",
+"Early stopping (neural nets, boosting), dropout (neural nets), limiting tree depth or minimum leaf size and subsampling (trees and boosting), and data augmentation. Each limits effective capacity without an explicit weight penalty."
+],
+[
+"Regularization",
+"H",
+"Problem Solving",
+"Lasso selects noticeably different features on different bootstrap samples of your data. What does this tell you, and how can stability selection help?",
+"selection instability;correlated features;stability selection;subsampling",
+"The selected set is unstable, typically from correlated features or weak signals, so it should not be interpreted as the true feature set. Stability selection reruns Lasso on many subsamples and keeps only features chosen in a high fraction of runs, controlling false selections."
+],
+[
+"Linear and Logistic Regression",
+"E",
+"Conceptual",
+"List the main assumptions of ordinary least squares and indicate which ones matter most for prediction versus inference.",
+"linearity;independent errors;homoscedasticity;no multicollinearity",
+"Linearity, independent errors, constant error variance, no perfect multicollinearity, and roughly normal errors for small-sample inference. Prediction mainly needs linearity and representative data, while valid standard errors, p-values and intervals need independence and homoscedasticity."
+],
+[
+"Linear and Logistic Regression",
+"M",
+"Data Interpretation",
+"A residual-versus-fitted plot fans out like a funnel as fitted values increase. What is this called, why does it matter, and how can you address it?",
+"heteroscedasticity;invalid standard errors;log transform;weighted least squares",
+"This is heteroscedasticity: error variance grows with the prediction. OLS coefficients stay unbiased but standard errors are wrong; use a log or Box-Cox transform of the target, weighted least squares, or robust standard errors."
+],
+[
+"Linear and Logistic Regression",
+"M",
+"Practical",
+"How do you detect multicollinearity, and what does it do to coefficient estimates compared with predictions?",
+"VIF;correlation matrix;coefficient instability;prediction unaffected",
+"Check pairwise correlations, variance inflation factors (above about 5-10 is a concern) and condition numbers. It inflates coefficient variance, making them unstable and hard to interpret, while overall predictions often remain fine."
+],
+[
+"Linear and Logistic Regression",
+"E",
+"Conceptual",
+"Why is plain linear regression a poor choice for predicting a binary outcome, and what does logistic regression do differently?",
+"probability bounds;log-odds;sigmoid;log-loss",
+"Linear regression can predict outside [0,1] and its error assumptions fail for binary targets. Logistic regression models log-odds as linear in the features, applies a sigmoid to get valid probabilities, and is trained with log-loss."
+],
+[
+"Linear and Logistic Regression",
+"M",
+"Data Interpretation",
+"In a logistic regression predicting churn, the coefficient on months_of_tenure is -0.2. How do you interpret it?",
+"odds ratio;exp of coefficient;holding others fixed",
+"Each extra month of tenure multiplies the odds of churn by exp(-0.2), about 0.82, an 18% reduction in odds with other features held fixed. It is a change in odds, not in probability."
+],
+[
+"Linear and Logistic Regression",
+"M",
+"Debugging",
+"Logistic regression fitted on perfectly separable data returns enormous coefficients and convergence warnings. Why does this happen and what do you do?",
+"perfect separation;no finite MLE;regularization;Firth penalty",
+"With perfect separation the likelihood keeps increasing as weights grow, so no finite maximum likelihood estimate exists. Add L2 or L1 regularization, use Firth penalized likelihood, or remove or combine the offending feature."
+],
+[
+"Linear and Logistic Regression",
+"H",
+"Algorithmic Reasoning",
+"Derive the gradient of the logistic regression log-loss with respect to the weights and explain why the loss is convex.",
+"gradient;sigmoid;Hessian;convexity",
+"With p = sigmoid(w.x), the gradient is the sum over samples of (p_i - y_i) x_i. The Hessian is X^T S X with S = diag(p(1-p)), which is positive semi-definite, so the loss is convex with no spurious local minima."
+],
+[
+"Linear and Logistic Regression",
+"M",
+"Conceptual",
+"What is the difference between R-squared and adjusted R-squared, and why can in-sample R-squared mislead model selection?",
+"explained variance;penalty for predictors;overfitting;held-out evaluation",
+"R-squared is the fraction of variance explained and never decreases when predictors are added, even useless ones. Adjusted R-squared penalizes the number of predictors, but neither replaces held-out evaluation, since in-sample fit rewards overfitting."
+],
+[
+"Tree Models and Ensembles",
+"E",
+"Conceptual",
+"How does a decision tree choose a split for classification, and what are Gini impurity and entropy?",
+"impurity reduction;Gini;entropy;greedy splitting",
+"At each node it greedily picks the feature and threshold that maximize impurity reduction in the children. Gini is 1 minus the sum of squared class proportions and entropy is -sum p log p; both are zero for a pure node."
+],
+[
+"Tree Models and Ensembles",
+"M",
+"Conceptual",
+"Why do random forests sample features at each split, and what are the two sources of randomness?",
+"bootstrap sampling;feature subsampling;decorrelated trees;variance reduction",
+"Randomness comes from bootstrap sampling of rows and a random feature subset at each split. Feature subsampling decorrelates the trees, so averaging reduces variance more than it would for near-identical trees."
+],
+[
+"Tree Models and Ensembles",
+"M",
+"Trade-off",
+"Compare bagging and boosting in terms of what they reduce, how the learners are trained and how easily they parallelize.",
+"bagging variance;boosting bias;sequential training;parallelism",
+"Bagging trains deep independent learners on bootstrap samples in parallel and mainly reduces variance. Boosting trains shallow learners sequentially, each correcting earlier errors, mainly reducing bias, but it is more sensitive to noise and harder to parallelize."
+],
+[
+"Tree Models and Ensembles",
+"M",
+"Practical",
+"What does the learning rate do in gradient boosting, and how does it interact with the number of trees?",
+"shrinkage;number of estimators;early stopping;generalization",
+"It scales each tree's contribution (shrinkage). Smaller rates need more trees but usually generalize better, so fix a small rate and use early stopping on a validation set to choose the number of trees."
+],
+[
+"Tree Models and Ensembles",
+"H",
+"Conceptual",
+"Explain how each new tree is fitted in gradient boosting and why this is described as gradient descent in function space.",
+"pseudo-residuals;negative gradient;additive model;step size",
+"Each tree is fit to the negative gradient of the loss with respect to current predictions (plain residuals for squared error). Adding it with a step size moves the prediction function in the direction that most reduces the loss, like a gradient step taken over function values."
+],
+[
+"Tree Models and Ensembles",
+"M",
+"Conceptual",
+"What is out-of-bag error in a random forest, and when can you use it in place of cross-validation?",
+"bootstrap leaves out 37%;OOB estimate;independent rows;grouped or temporal data",
+"Each tree's bootstrap sample omits about 37% of rows; predicting each row only with trees that did not see it gives a nearly unbiased error estimate for free. It can replace CV for independent rows but not for grouped or time-ordered data."
+],
+[
+"Tree Models and Ensembles",
+"M",
+"Conceptual",
+"How do XGBoost, LightGBM and CatBoost differ in tree growth strategy and handling of categorical features?",
+"level-wise versus leaf-wise;histogram splits;ordered target statistics;categorical handling",
+"XGBoost grows trees level-wise by default and mostly needs encoded categories; LightGBM grows leaf-wise using histograms and supports categorical splits natively; CatBoost uses symmetric trees and ordered target statistics to handle categoricals with less leakage."
+],
+[
+"Tree Models and Ensembles",
+"H",
+"Conceptual",
+"Why is impurity-based feature importance in random forests biased, and what alternatives would you use?",
+"cardinality bias;train-set computation;permutation importance;SHAP",
+"It favors high-cardinality and continuous features and is computed on training data, so noise features can get credit. Use permutation importance on held-out data, SHAP values or drop-column importance, remembering correlated features share importance."
+],
+[
+"Tree Models and Ensembles",
+"E",
+"Conceptual",
+"Why are tree-based models insensitive to feature scaling, and what can they not do at the edges of the training data?",
+"rank-based splits;monotonic transformation;piecewise constant;no extrapolation",
+"Splits depend only on the ordering of feature values, so scaling and monotonic transforms do not change the tree. Predictions are piecewise constant, so trees cannot extrapolate beyond the range seen in training."
+],
+[
+"Feature Engineering",
+"E",
+"Practical",
+"How would you encode a categorical variable with 10,000 levels, such as zip code, for a model?",
+"high cardinality;target or frequency encoding;hashing;embeddings",
+"One-hot would create 10,000 sparse columns. Alternatives include frequency or out-of-fold target encoding, feature hashing, learned embeddings, grouping rare levels, or deriving meaningful attributes such as region or median income."
+],
+[
+"Feature Engineering",
+"M",
+"Conceptual",
+"What is target encoding, how can it leak the label, and how do you prevent that?",
+"mean target per category;leakage;out-of-fold encoding;smoothing",
+"It replaces a category with the mean target for that category. Computing it on the same rows leaks each row's own label, so use out-of-fold encoding with smoothing toward the global mean, computed inside the cross-validation pipeline."
+],
+[
+"Feature Engineering",
+"M",
+"Practical",
+"A numeric feature is missing for 20% of rows and missingness correlates with the target. How do you handle it?",
+"informative missingness;missing indicator;imputation;native NaN support",
+"Impute with the median or a model and add a missing-indicator feature so the model can use the informative missingness, or use algorithms with native NaN handling such as gradient boosting. Fit imputers on training folds only."
+],
+[
+"Feature Engineering",
+"E",
+"Conceptual",
+"When is feature scaling necessary, and how do standardization and min-max scaling differ?",
+"distance-based models;gradient-based models;standardization;min-max",
+"It is needed for distance- and gradient-based models (kNN, SVM, neural nets, regularized linear models) but not for trees. Standardization gives zero mean and unit variance, while min-max maps to [0,1] and is more sensitive to outliers."
+],
+[
+"Feature Engineering",
+"M",
+"Practical",
+"How would you engineer features from a timestamp column to predict hourly bike-share demand?",
+"calendar features;cyclical encoding;lags and rolling stats;external data",
+"Extract hour, day of week, month, weekend and holiday flags; encode cyclic features with sine and cosine so 23:00 is close to 00:00; add lagged and rolling demand statistics and join weather or event data."
+],
+[
+"Feature Engineering",
+"M",
+"Conceptual",
+"A feature is strongly right-skewed. When does a log transform help, and which models benefit most?",
+"skewness;log1p;linear models;trees unaffected",
+"A log transform compresses large values, making relationships more linear and residuals more homoscedastic, helping linear models, kNN and neural nets; trees gain little. Use log1p when zeros exist and invert predictions if the target is transformed."
+],
+[
+"Feature Engineering",
+"M",
+"Conceptual",
+"What are interaction features, and how does the need to create them differ between linear models and tree ensembles?",
+"feature interactions;linear models need explicit terms;trees learn splits;ratios",
+"Interactions are products or ratios that capture effects depending on another variable. Linear models need them engineered explicitly, while trees learn interactions through successive splits, though explicit ratios can still help."
+],
+[
+"Feature Engineering",
+"H",
+"Scenario",
+"You are building a churn model from raw event logs. How do you construct features without leaking future information?",
+"prediction date;point-in-time correctness;label window;training snapshots",
+"Fix a prediction date per customer, compute features only from data before it, and take the label from a window after it. Build snapshots at several dates for training and mirror this logic exactly at serving time."
+],
+[
+"Feature Engineering",
+"M",
+"Conceptual",
+"Distinguish filter, wrapper and embedded feature selection methods and give an example of each.",
+"filter methods;wrapper methods;embedded methods;computational cost",
+"Filters score features independent of any model (correlation, mutual information), wrappers search subsets by training models (recursive feature elimination), and embedded methods select during training (Lasso, tree importances). Filters are cheapest and wrappers costliest."
+],
+[
+"Model Evaluation Metrics",
+"E",
+"Conceptual",
+"Define precision, recall and F1, and give a use case where you would prioritize recall over precision.",
+"precision;recall;F1 harmonic mean;cost of misses",
+"Precision = TP/(TP+FP), recall = TP/(TP+FN), and F1 is their harmonic mean. Prioritize recall when misses are costly, such as cancer screening or fraud, accepting more false alarms."
+],
+[
+"Model Evaluation Metrics",
+"M",
+"Conceptual",
+"On a dataset with 0.5% positives, why can PR AUC be more informative than ROC AUC?",
+"class imbalance;false positive rate;precision-recall curve",
+"ROC uses the false positive rate, which is dominated by the huge number of negatives, so a model with many false positives can still show a high AUC. Precision-recall reflects precision on the rare class and exposes the problem."
+],
+[
+"Model Evaluation Metrics",
+"E",
+"Conceptual",
+"What does an AUC of 0.5 mean, and what is the probabilistic interpretation of AUC?",
+"ranking quality;random classifier;positive versus negative score",
+"AUC is the probability that a randomly chosen positive example is scored higher than a randomly chosen negative one. 0.5 means no better than random ranking and 1.0 means perfect separation."
+],
+[
+"Model Evaluation Metrics",
+"M",
+"Data Interpretation",
+"A confusion matrix has TP=80, FP=20, FN=40 and TN=860. Compute precision, recall, F1 and accuracy.",
+"precision;recall;F1;accuracy",
+"Precision = 80/100 = 0.80, recall = 80/120 = 0.667, F1 = about 0.727, and accuracy = 940/1000 = 0.94. Accuracy looks strong mainly because negatives dominate."
+],
+[
+"Model Evaluation Metrics",
+"M",
+"Problem Solving",
+"In fraud detection a missed fraud costs 500 dollars and a false alarm costs 5 dollars. How do you choose the decision threshold on a calibrated probability?",
+"expected cost;decision threshold;calibrated probabilities",
+"Flag a transaction when the expected cost of ignoring it exceeds the cost of flagging: p*500 > (1-p)*5, so the threshold is 5/505, about 1%. This needs calibrated probabilities, verified on validation data."
+],
+[
+"Model Evaluation Metrics",
+"M",
+"Conceptual",
+"What is probability calibration, how do you check it, and how can you fix a miscalibrated model?",
+"reliability diagram;Brier score;Platt scaling;isotonic regression",
+"A calibrated model's predicted 0.3 happens about 30% of the time. Check with reliability diagrams or calibration error and fix with Platt scaling or isotonic regression fitted on held-out data."
+],
+[
+"Model Evaluation Metrics",
+"M",
+"Conceptual",
+"Why is accuracy a poor metric for detecting a condition with 0.1% prevalence, and what would you report instead?",
+"accuracy paradox;prevalence;recall and precision;PR AUC",
+"Predicting that nobody has the condition gets 99.9% accuracy while catching nothing. Report recall, precision, PR AUC or cost-weighted metrics at a chosen operating point."
+],
+[
+"Model Evaluation Metrics",
+"H",
+"Conceptual",
+"What are log loss and the Brier score, and why might you prefer them to AUC when predicted probabilities drive decisions?",
+"proper scoring rules;probability quality;AUC ignores calibration",
+"Both are proper scoring rules that evaluate the probability values: log loss is the negative mean log-likelihood and Brier is the mean squared error of probabilities. AUC measures only ranking, so a well-ranked but badly calibrated model scores well on AUC and poorly on these."
+],
+[
+"Model Evaluation Metrics",
+"M",
+"Conceptual",
+"How do micro, macro and weighted averaging of F1 differ for a multiclass problem?",
+"micro averaging;macro averaging;weighted averaging;class imbalance",
+"Micro pools TP, FP and FN across classes (equal to accuracy for single-label problems), macro averages per-class F1 equally so rare classes matter, and weighted averages by class support."
+],
+[
+"Model Evaluation Metrics",
+"M",
+"Trade-off",
+"When would you optimize MAE rather than RMSE for a regression model, and how does each respond to outliers?",
+"MAE versus RMSE;outlier sensitivity;median versus mean;Huber loss",
+"RMSE squares errors so outliers dominate and it targets the conditional mean; MAE is linear in errors, more robust, and targets the median. Choose by business cost: use RMSE if large errors are disproportionately costly, otherwise MAE or Huber loss."
+],
+[
+"Cross-Validation and Data Leakage",
+"E",
+"Conceptual",
+"Why do we split data into training, validation and test sets, and what goes wrong if you tune on the test set?",
+"data splits;hyperparameter tuning;unbiased estimate;test set contamination",
+"Training fits parameters, validation guides model and hyperparameter choices, and the test set gives a final unbiased estimate. Tuning on the test set leaks information, making the reported performance optimistic."
+],
+[
+"Cross-Validation and Data Leakage",
+"M",
+"Conceptual",
+"Describe k-fold cross-validation, how to pick k, and when to use stratified folds.",
+"k-fold;bias-variance of estimate;stratification;compute cost",
+"Split data into k folds, train on k-1 and validate on the remaining one, then average. Typical k is 5 or 10, trading estimate bias against compute; stratify for classification so each fold keeps the class ratio."
+],
+[
+"Cross-Validation and Data Leakage",
+"M",
+"Production Incident",
+"A model has an offline AUC of 0.98 but only 0.65 in production. Which leakage and mismatch causes do you investigate first?",
+"target leakage;train-test duplicates;training-serving skew;temporal split violations",
+"Check for features that use future or label-derived information, duplicates across train and test, preprocessing fit on all data, random splits of time-ordered data, and differences between how features are computed offline and online."
+],
+[
+"Cross-Validation and Data Leakage",
+"M",
+"Debugging",
+"A teammate fits a StandardScaler and an imputer on the full dataset and then runs cross-validation. What is wrong, and how do you restructure the code?",
+"preprocessing leakage;pipeline;fit on training fold only",
+"Fitting on all data leaks validation statistics into training. Wrap preprocessing and the model in a scikit-learn Pipeline so transformers are re-fit on each training fold only."
+],
+[
+"Cross-Validation and Data Leakage",
+"M",
+"Practical",
+"Each customer appears in many rows of your dataset. How should you split into folds, and why?",
+"group-aware splitting;GroupKFold;identity leakage",
+"Use group-aware splitting (GroupKFold) so all rows from one customer land in the same fold. Otherwise the model sees the same customer in training and validation, inflating scores."
+],
+[
+"Cross-Validation and Data Leakage",
+"H",
+"Conceptual",
+"What is nested cross-validation, and when is it necessary?",
+"inner loop tuning;outer loop evaluation;selection bias;small datasets",
+"An inner loop tunes hyperparameters and an outer loop estimates the generalization of the entire tuning procedure. It is needed with small datasets or many configurations, because the best CV score found during tuning is optimistically biased."
+],
+[
+"Cross-Validation and Data Leakage",
+"M",
+"Problem Solving",
+"One feature dominates importance and gives near-perfect predictive power. How do you decide whether it is legitimate or leakage?",
+"availability at prediction time;feature lineage;ablation test;domain review",
+"Ask whether the value is available at prediction time and whether it is generated after or because of the outcome, for example a closure date used to predict churn. Check the feature's timestamps with domain experts and measure performance with it removed."
+],
+[
+"Imbalanced Classification",
+"E",
+"Practical",
+"What techniques can you use for a classification problem with a 1:200 class ratio at the data, algorithm and metric levels?",
+"resampling;class weights;PR AUC;threshold tuning",
+"Data: undersampling, oversampling or SMOTE; algorithm: class weights or cost-sensitive loss; metrics: PR AUC, recall at a precision target and threshold tuning instead of accuracy. Always use stratified splits."
+],
+[
+"Imbalanced Classification",
+"M",
+"Debugging",
+"A colleague applied SMOTE to the whole dataset before splitting into train and test and reports excellent recall. What is the problem?",
+"synthetic sample leakage;resample training only;nearest neighbors",
+"Synthetic points interpolated from neighbors end up in both sets, so test data contains near copies of training points, inflating performance. Resample only within training folds and keep the test set untouched."
+],
+[
+"Imbalanced Classification",
+"M",
+"Conceptual",
+"How do class weights differ from resampling, and how do both affect predicted probabilities?",
+"loss reweighting;data resampling;shifted base rate;recalibration",
+"Class weights rescale the loss without changing the data, while resampling changes the data distribution. Both shift the base rate the model learns, so output probabilities are no longer calibrated and need recalibration or threshold adjustment."
+],
+[
+"Imbalanced Classification",
+"M",
+"Problem Solving",
+"You undersampled the majority class so training data is 50/50, while true prevalence is 2%. How do you correct predicted probabilities?",
+"prior shift;odds correction;recalibration on untouched data",
+"Rescale the odds: corrected odds = model odds x (true prior odds / training prior odds) = model odds x (0.02/0.98), then convert back to a probability. Alternatively recalibrate on an untouched validation set."
+],
+[
+"Imbalanced Classification",
+"H",
+"Case Study",
+"In fraud detection, labels arrive weeks late and only flagged transactions are investigated. What problems does this create for training and evaluation, and how do you handle them?",
+"delayed labels;selection bias;random audit sample;time-based validation",
+"Delayed labels leave recent data unlabeled and biased toward early-resolving cases, and investigating only flagged transactions hides unflagged fraud. Use label maturity windows, random audits for unbiased labels, exploration or reject inference, and time-based validation."
+],
+[
+"Imbalanced Classification",
+"M",
+"Conceptual",
+"What is focal loss, and when is it helpful?",
+"focal loss;easy example down-weighting;extreme imbalance;object detection",
+"Focal loss scales cross-entropy by (1-p_t)^gamma so easy, well-classified examples contribute little and training focuses on hard ones. It helps under extreme imbalance, as in dense object detection."
+],
+[
+"Imbalanced Classification",
+"M",
+"Problem Solving",
+"Analysts can review only 100 flagged cases per day. Which evaluation metric would you use for the model, and why?",
+"precision at k;capacity constraint;ranking quality",
+"Use precision at k (or recall at k) with k=100 per day, because only the top-ranked cases are acted on. Global metrics like AUC may not reflect performance in the small reviewed slice."
+],
+[
+"Unsupervised Learning",
+"E",
+"Conceptual",
+"How does k-means work, and what are its main assumptions and weaknesses?",
+"centroids;within-cluster sum of squares;spherical clusters;k-means++",
+"It alternates assigning points to the nearest centroid and recomputing centroids to minimize within-cluster squared distance. It assumes roughly spherical, similar-size clusters, needs k in advance, and is sensitive to scale, outliers and initialization."
+],
+[
+"Unsupervised Learning",
+"M",
+"Conceptual",
+"How can you choose the number of clusters using the elbow method, the silhouette score and the gap statistic?",
+"elbow method;silhouette;gap statistic;interpretability",
+"The elbow method looks for the bend in within-cluster sum of squares versus k, silhouette compares each point's cohesion with the nearest other cluster (higher is better), and the gap statistic compares dispersion with a null reference. Combine them with business interpretability."
+],
+[
+"Unsupervised Learning",
+"M",
+"Trade-off",
+"When would DBSCAN be a better choice than k-means, and how do you set eps and min_samples?",
+"density-based clustering;noise points;k-distance plot;arbitrary shapes",
+"DBSCAN finds arbitrarily shaped clusters, labels noise and needs no k, so it suits non-convex clusters with outliers. Choose eps from the knee of a k-distance plot and min_samples from dimensionality; it struggles when densities vary."
+],
+[
+"Unsupervised Learning",
+"M",
+"Practical",
+"How would you cluster customers described by both numeric and categorical features?",
+"Gower distance;k-prototypes;feature scaling;mixed data",
+"Use Gower distance with hierarchical clustering or k-medoids, or k-prototypes, or encode categoricals and scale carefully. Check that cluster structure is stable and not driven by feature weighting choices."
+],
+[
+"Unsupervised Learning",
+"H",
+"Conceptual",
+"Compare Gaussian mixture models with k-means and outline the EM algorithm.",
+"soft assignment;covariance modelling;E-step;M-step",
+"GMMs give soft assignments and model cluster covariance, with k-means being the special case of equal spherical covariances and hard assignments. EM alternates an E-step computing responsibilities with an M-step re-estimating means, covariances and weights, increasing the likelihood each iteration."
+],
+[
+"Unsupervised Learning",
+"M",
+"Case Study",
+"You produced customer segments with no ground-truth labels. How do you validate them and make them useful to the business?",
+"cluster stability;profiling;downstream outcomes;actionability",
+"Check internal metrics and stability across resamples, profile segments on variables not used for clustering, test whether segments differ on outcomes such as revenue or churn, and judge interpretability and actionability with stakeholders."
+],
+[
+"Unsupervised Learning",
+"E",
+"Conceptual",
+"What does PCA do, and how do you decide how many components to keep?",
+"orthogonal directions;maximum variance;explained variance ratio;scree plot",
+"PCA projects data onto orthogonal directions of maximum variance. Keep enough components to reach a target cumulative explained variance such as 90-95%, use the scree-plot elbow, or choose by downstream validation performance."
+],
+[
+"Unsupervised Learning",
+"M",
+"Conceptual",
+"Why must data be centered, and usually scaled, before PCA?",
+"centering;scaling;variance dominated by units",
+"PCA finds directions of maximal variance around the mean, so centering is required for the components to be correct. Without scaling, features with larger units dominate the variance and therefore the components."
+],
+[
+"Unsupervised Learning",
+"M",
+"Conceptual",
+"Why is t-SNE unsuitable for making clustering decisions or producing model features, and how does UMAP differ?",
+"local structure only;perplexity;no out-of-sample mapping;UMAP",
+"t-SNE preserves local neighborhoods but distorts global distances and cluster sizes, depends on perplexity and seed, and cannot transform new points. UMAP is faster, preserves more global structure and can embed new data, but still should not be over-interpreted."
+],
+[
+"Unsupervised Learning",
+"H",
+"Algorithmic Reasoning",
+"Show how PCA relates to the singular value decomposition of the centered data matrix.",
+"SVD;covariance eigenvectors;singular values;numerical stability",
+"For centered X = U S V^T, the covariance X^T X/(n-1) = V S^2 V^T/(n-1), so the right singular vectors V are the principal directions and eigenvalues are s_i^2/(n-1). SVD avoids forming the covariance and is numerically more stable."
+]
+]

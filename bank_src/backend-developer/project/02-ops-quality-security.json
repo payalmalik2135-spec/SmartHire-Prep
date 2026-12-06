@@ -1,0 +1,362 @@
+[
+ [
+  "Validation and Error Handling",
+  "E",
+  "Project Discussion",
+  "Where in your project do you validate incoming data, and which library or mechanism performs the checks?",
+  "schema validation;server-side checks;early rejection",
+  "Validation should happen at the request boundary using a schema or DTO validator such as Joi, Pydantic or Bean Validation. It must be server-side because client checks can be bypassed, and invalid input is rejected early with a 400 or 422 and a clear message."
+ ],
+ [
+  "Validation and Error Handling",
+  "M",
+  "Practical",
+  "How does your project convert exceptions into HTTP responses, and where is that translation centralised?",
+  "global exception handler;error mapping;consistent error body",
+  "A single global handler or middleware maps domain and framework exceptions to status codes and a uniform JSON error body. This keeps controllers free of try/catch clutter and guarantees that unexpected errors become a generic 500."
+ ],
+ [
+  "Validation and Error Handling",
+  "M",
+  "Debugging",
+  "A user reports a 500 error but your logs only say 'Something went wrong'. What did you change in your project so each failure can be traced to a root cause?",
+  "correlation id;log the stack trace;preserve original cause",
+  "Log the full exception with stack trace and the original cause, tag it with a request or correlation id, and return that id to the client. Support can then find the exact log entry instead of guessing."
+ ],
+ [
+  "Validation and Error Handling",
+  "H",
+  "Trade-off",
+  "Does your project signal expected failures, such as 'email already registered', with exceptions or with result objects, and what trade-offs did you notice?",
+  "exceptions vs result types;control flow;performance and readability",
+  "Exceptions keep the happy path clean but hide failure paths and are costly when used for routine flow, while result objects make failures explicit in the signature at the price of more boilerplate. A sensible split is result values for expected business outcomes and exceptions for truly exceptional faults."
+ ],
+ [
+  "Validation and Error Handling",
+  "M",
+  "Security",
+  "How does your project make sure error responses do not reveal internals such as SQL text, file paths or whether an account exists?",
+  "generic client message;detailed server log;user enumeration",
+  "Clients get a generic message and an error code while full details go only to server logs. For login and reset flows the same response is returned whether or not the account exists, to prevent user enumeration."
+ ],
+ [
+  "Logging and Monitoring",
+  "E",
+  "Project Discussion",
+  "Which events does your project log, and at which log levels?",
+  "log levels;what to log;signal vs noise",
+  "Typical choices are ERROR for failed operations, WARN for recoverable anomalies, INFO for key business events such as order placed, and DEBUG for diagnostics that stay off in production. Logging every request body at INFO creates noise and risk."
+ ],
+ [
+  "Logging and Monitoring",
+  "M",
+  "Practical",
+  "How do your logs let you follow one request through several layers or services of your project?",
+  "correlation id;request context;structured logs",
+  "Generate or accept a request id at the edge, store it in a per-request context such as MDC or async local storage, and include it in every log line and outgoing call. Searching that id then reconstructs the full path."
+ ],
+ [
+  "Logging and Monitoring",
+  "M",
+  "Security",
+  "How did you keep passwords, tokens and personal data out of your project's logs?",
+  "redaction;allow-listed fields;masking",
+  "Never log raw request bodies or headers by default, use an allow-list of fields, and mask values such as tokens and emails in a logging filter. Reviewing logs for leaks should be part of code review."
+ ],
+ [
+  "Logging and Monitoring",
+  "H",
+  "Production Incident",
+  "Suppose your project's API starts timing out at 2 a.m.; which metrics and alerts would tell you first, and which of them does your project actually expose?",
+  "RED metrics;latency percentiles;alert thresholds;saturation",
+  "Request rate, error rate and p95 or p99 latency show the symptom, while database pool usage, CPU, memory and queue depth point to saturation. Alerts should fire on user-facing symptoms with sensible thresholds and link to a runbook."
+ ],
+ [
+  "Logging and Monitoring",
+  "E",
+  "Project Discussion",
+  "Does your project expose a health-check endpoint, and what exactly does it verify?",
+  "liveness vs readiness;dependency checks;orchestrator use",
+  "A liveness check says the process is running, while a readiness check also confirms dependencies such as the database are reachable before traffic is routed. Load balancers and orchestrators use these endpoints to restart or route around bad instances."
+ ],
+ [
+  "Testing Strategy",
+  "E",
+  "Project Discussion",
+  "How did you write unit tests for the core business logic of your project, and how did you isolate that logic from the database?",
+  "mocks and fakes;pure functions;fast tests",
+  "Keep business rules in plain functions or services that receive their dependencies, then replace repositories with fakes or mocks in tests. This makes tests fast, deterministic and independent of infrastructure."
+ ],
+ [
+  "Testing Strategy",
+  "M",
+  "Practical",
+  "How did you write integration tests for your API endpoints, and how did you give each test a clean database state?",
+  "test database;rollback or truncate;fixtures",
+  "Run the real app against a disposable database, for example a container, and reset state per test using transaction rollback, truncation or fresh fixtures. This catches wiring, SQL and serialization problems that unit tests miss."
+ ],
+ [
+  "Testing Strategy",
+  "M",
+  "Conceptual",
+  "What code coverage does your project have, and which important failures can still slip through despite a high coverage number?",
+  "coverage vs assertion quality;edge cases;integration gaps",
+  "Coverage only shows which lines ran, not whether assertions were meaningful, so tests can pass while missing edge cases, concurrency issues and integration faults. Treat the number as a gap-finder, not a quality guarantee."
+ ],
+ [
+  "Testing Strategy",
+  "H",
+  "Scenario",
+  "How would you test a concurrency-sensitive part of your project, such as two users booking the last available item at once?",
+  "parallel requests;database constraints;assert final state",
+  "Fire many simultaneous requests from threads or a load tool and assert the final state, for example exactly one booking and no negative stock. Backing the rule with a database constraint or locking makes the test meaningful and the behaviour reliable."
+ ],
+ [
+  "Testing Strategy",
+  "M",
+  "Project Discussion",
+  "Do your tests run automatically on every push in your project, and what happens in your workflow when one fails or turns out to be flaky?",
+  "continuous integration;merge gate;flaky tests",
+  "A CI job runs the suite on each push and blocks the merge on failure. Flaky tests should be fixed or quarantined quickly, because ignoring them teaches the team to ignore red builds."
+ ],
+ [
+  "Caching in Practice",
+  "E",
+  "Project Discussion",
+  "Did you cache anything in your project, and which data did you choose to cache and why?",
+  "read-heavy data;slow-changing data;hit ratio",
+  "Good candidates are data that is read often, expensive to compute and tolerant of slight staleness, such as reference data or aggregates. Caching write-heavy or highly personalised data usually gives a poor hit ratio."
+ ],
+ [
+  "Caching in Practice",
+  "M",
+  "Project Discussion",
+  "How did your project invalidate cached data after the underlying record changed?",
+  "TTL;delete on write;stale reads",
+  "Common approaches are short TTLs, deleting or updating the key in the same code path that writes the record, or publishing change events. Each trades freshness against complexity, and a race between write and refill can still cache stale data."
+ ],
+ [
+  "Caching in Practice",
+  "H",
+  "Production Incident",
+  "What would your project do if its cache layer went down, and does the application still behave correctly?",
+  "graceful fallback;cache stampede;timeouts and circuit breaker",
+  "The app should fall back to the database with short cache timeouts so a dead cache does not stall requests. Without protection, the sudden load on the database can cause a stampede, so rate limiting or a circuit breaker helps."
+ ],
+ [
+  "Caching in Practice",
+  "M",
+  "Security",
+  "How did you design the cache key for your most cached object, and what could happen if two users accidentally shared a key?",
+  "key composition;tenant or user scoping;data leakage",
+  "The key must include every input that changes the result, such as user, tenant, locale and query parameters. A key that omits the user can serve one person's private data to another, which is a data leak."
+ ],
+ [
+  "Caching in Practice",
+  "M",
+  "Optimization",
+  "How did you measure whether caching actually improved your project?",
+  "hit ratio;latency before and after;memory cost",
+  "Compare latency and database load before and after, and track the cache hit ratio and eviction rate. A low hit ratio or large memory footprint means the cache adds complexity without benefit."
+ ],
+ [
+  "Background Jobs and Async Work",
+  "E",
+  "Project Discussion",
+  "Which tasks in your project run outside the request cycle, such as sending emails, and why were they moved out?",
+  "queue and worker;response latency;reliability",
+  "Slow or unreliable work like emailing, report generation or third-party calls is queued and processed by workers so the user gets a fast response. It also allows retries without holding a request open."
+ ],
+ [
+  "Background Jobs and Async Work",
+  "M",
+  "Practical",
+  "How does your project retry a failed background task, and how do you stop a retried job from sending a duplicate email?",
+  "retry with backoff;idempotency key;dead-letter queue",
+  "Retries use exponential backoff and a maximum attempt count, with exhausted jobs going to a dead-letter queue. The job records an idempotency key or sent flag so a repeated run detects the work was already done."
+ ],
+ [
+  "Background Jobs and Async Work",
+  "M",
+  "Scenario",
+  "How does your project make sure a nightly scheduled job does not run twice when two application instances are running?",
+  "distributed lock;single scheduler;idempotent job",
+  "Use a distributed lock or database row lock, a dedicated scheduler instance, or a queue where only one consumer takes the job. Making the job idempotent adds protection if it does run twice."
+ ],
+ [
+  "Background Jobs and Async Work",
+  "H",
+  "Production Incident",
+  "How would you know that a background worker in your project has silently stopped or is falling far behind?",
+  "queue depth;oldest job age;heartbeat alerts",
+  "Monitor queue depth, the age of the oldest pending job and processing rate, and alert when they cross thresholds. A heartbeat or last-success timestamp catches a worker that is alive but doing nothing."
+ ],
+ [
+  "Background Jobs and Async Work",
+  "M",
+  "Scenario",
+  "A user uploads a large CSV that takes minutes to process in your project; how does the design report progress and the final result back to them?",
+  "202 Accepted;job id;status polling or webhook",
+  "Accept the upload, return 202 with a job id, and process in the background. The client polls a status endpoint or receives a webhook or push notification when the job finishes or fails."
+ ],
+ [
+  "Deployment and CI/CD",
+  "E",
+  "Project Discussion",
+  "Describe the steps from a developer pushing code to that code running in your project's live environment.",
+  "build;test;deploy",
+  "A typical pipeline checks out the code, builds it, runs tests and linters, produces an artifact or image, and deploys it to staging and then production, ideally with automated or approved promotion."
+ ],
+ [
+  "Deployment and CI/CD",
+  "M",
+  "Practical",
+  "How did you manage separate development, staging and production configuration for your project?",
+  "environment variables;no secrets in repository;environment parity",
+  "Configuration is read from environment variables or a config service per environment, with secrets kept out of the repository. Staging should mirror production closely so deployment issues surface early."
+ ],
+ [
+  "Deployment and CI/CD",
+  "M",
+  "Scenario",
+  "What was your process for running database migrations during a deployment of your project, and what is your plan if a migration fails halfway?",
+  "versioned migrations;backward compatibility;rollback plan",
+  "Use versioned migration scripts run by a tool, written to be backward compatible so old and new code can run together. If a migration fails, rely on transactional DDL where available or a tested down script and restore from backup as the last resort."
+ ],
+ [
+  "Deployment and CI/CD",
+  "H",
+  "Architecture",
+  "How would you deploy a new version of your project with zero downtime, and which parts of your application must be stateless for that to work?",
+  "rolling or blue-green;graceful shutdown;externalised state",
+  "Run old and new instances side by side behind a load balancer, drain connections on shutdown and shift traffic gradually. Sessions, files and scheduled state must live outside the instance so any instance can serve any request."
+ ],
+ [
+  "Deployment and CI/CD",
+  "M",
+  "Trade-off",
+  "Which automated checks, such as linting, tests or dependency scanning, gate a merge in your project's pipeline, and why those?",
+  "quality gates;fast feedback;risk-based selection",
+  "Pick checks that catch the most likely defects quickly, for example tests, linting and vulnerability scans. Slow or noisy gates get bypassed, so keep the pipeline fast and the checks trusted."
+ ],
+ [
+  "Containers and Configuration",
+  "E",
+  "Project Discussion",
+  "Did you containerise your project, and what does your Dockerfile contain?",
+  "base image;dependency install;entry command",
+  "A Dockerfile starts from a base image, copies dependency manifests and installs them, copies the source, exposes a port and defines the start command. Ordering instructions well makes builds cacheable."
+ ],
+ [
+  "Containers and Configuration",
+  "M",
+  "Optimization",
+  "How did you keep your project's container image small and your rebuilds fast?",
+  "multi-stage build;layer caching;dockerignore",
+  "Use a slim base image, multi-stage builds so build tools do not ship, copy dependency files before source to reuse cache layers, and exclude junk with .dockerignore."
+ ],
+ [
+  "Containers and Configuration",
+  "M",
+  "Security",
+  "How does your project load secrets such as database passwords, and how would you rotate one without changing the code?",
+  "environment or secret manager;rotation;not in version control",
+  "Secrets are injected at runtime from environment variables or a secret manager, never committed to git or baked into the image. Rotation means updating the secret store and restarting or reloading the app."
+ ],
+ [
+  "Containers and Configuration",
+  "M",
+  "Practical",
+  "In your local setup, how do the application container and the database container find and talk to each other, for example with Docker Compose?",
+  "service names;shared network;readiness wait",
+  "Compose places services on a shared network where each service name resolves as a hostname, so the app connects to the database by that name. A healthcheck or retry logic is needed because the database may not be ready when the app starts."
+ ],
+ [
+  "Containers and Configuration",
+  "H",
+  "Architecture",
+  "If your project had to run as several instances behind a load balancer, which assumptions in the current code would break?",
+  "local state;in-memory sessions;local file storage;scheduled jobs",
+  "In-memory sessions or caches, files saved on local disk, in-process locks and schedulers that fire on every instance would all misbehave. State must move to shared stores and jobs need coordination."
+ ],
+ [
+  "Application Security Hardening",
+  "M",
+  "Security",
+  "Which OWASP Top 10 risks did you consider for your project, and what did you do about the two most relevant ones?",
+  "OWASP Top 10;broken access control;injection",
+  "Relevant risks usually include broken access control and injection, addressed with server-side ownership checks and parameterised queries. A strong answer ties each risk to a concrete control in the code."
+ ],
+ [
+  "Application Security Hardening",
+  "E",
+  "Security",
+  "How does your project prevent SQL injection, and where might raw queries still be risky?",
+  "parameterised queries;ORM usage;dynamic identifiers",
+  "Use prepared statements or ORM bindings so user input is never concatenated into SQL. Dynamic table names, column names or ORDER BY fragments cannot be parameterised and need allow-lists."
+ ],
+ [
+  "Application Security Hardening",
+  "M",
+  "Security",
+  "How did you configure CORS in your project, and what could go wrong with allowing every origin together with credentials?",
+  "allowed origins;credentials;browser same-origin policy",
+  "Allow only known origins and methods. A wildcard with credentials lets any website make authenticated requests from a victim's browser and read the responses, and browsers reject that combination for good reason."
+ ],
+ [
+  "Application Security Hardening",
+  "M",
+  "Practical",
+  "How do you scan your project's dependencies for known vulnerabilities, and what do you do when a fix needs a major version upgrade?",
+  "dependency scanning;upgrade planning;compensating controls",
+  "Run tools such as npm audit, pip-audit or Dependabot in CI to flag known CVEs. For breaking upgrades, assess exploitability, plan and test the upgrade, and add temporary mitigations if it cannot ship immediately."
+ ],
+ [
+  "Application Security Hardening",
+  "H",
+  "Security",
+  "What limits did you place on request size, upload types and call frequency to resist abuse in your project, and how did you choose the numbers?",
+  "body size limit;content type validation;rate limiting",
+  "Cap body size, validate the real file type rather than the extension, and rate-limit by user or IP. Numbers come from legitimate usage data plus headroom, and are tuned using monitoring."
+ ],
+ [
+  "Debugging and Performance Profiling",
+  "M",
+  "Debugging",
+  "Walk me through how you would find out why one endpoint of your project takes 3 seconds while the others answer in 100 ms.",
+  "profiling;query timing;external call latency",
+  "Reproduce it, then time each stage using tracing or a profiler, looking at database queries, N+1 patterns, external calls and serialization. Fix the biggest contributor first and re-measure."
+ ],
+ [
+  "Debugging and Performance Profiling",
+  "H",
+  "Debugging",
+  "Did your project ever leak memory or database connections, and how did you detect and fix it?",
+  "heap dump;unclosed resources;connection pool exhaustion",
+  "Symptoms are rising memory or pool exhaustion errors under steady load. Heap dumps and pool metrics reveal objects or connections that are never released, typically fixed by closing resources in finally blocks or with context managers."
+ ],
+ [
+  "Debugging and Performance Profiling",
+  "M",
+  "Practical",
+  "How did you load-test your project, which tool and scenarios did you use, and what did the first results show?",
+  "load testing tool;realistic traffic mix;bottleneck identification",
+  "Tools such as k6, JMeter or Locust replay a realistic mix of requests at increasing concurrency while you watch latency percentiles and resource use. The first run usually exposes a bottleneck such as a slow query or small connection pool."
+ ],
+ [
+  "Debugging and Performance Profiling",
+  "E",
+  "Practical",
+  "Which debugging tools do you use for your backend, such as breakpoints, logs or API clients, and when do you pick each?",
+  "debugger;logs;API client",
+  "Breakpoints suit reproducible local logic bugs, logs and traces suit issues in deployed environments, and API clients like Postman or curl isolate whether a problem is in the backend or the caller."
+ ],
+ [
+  "Debugging and Performance Profiling",
+  "H",
+  "Trade-off",
+  "Which performance improvement in your project did you decide not to implement, and why was leaving it alone the right decision?",
+  "measure first;premature optimisation;complexity cost",
+  "Optimisation should be justified by measurements, since extra complexity has maintenance costs. If the current latency meets requirements or the code path is rarely used, leaving it alone is correct."
+ ]
+]

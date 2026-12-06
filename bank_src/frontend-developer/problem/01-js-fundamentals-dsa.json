@@ -1,0 +1,642 @@
+[
+[
+"Array and String Manipulation",
+"E",
+"Coding",
+"Write a function that reverses the order of words in the string \"  the sky  is blue \" and returns \"blue is sky the\" with single spaces and no leading or trailing space. What is your approach and complexity?",
+"split on whitespace regex;filter empties;reverse and join;O(n) time",
+"Use str.trim().split(/\\s+/).reverse().join(' '). Splitting on a whitespace regex collapses repeated spaces; time and space are O(n)."
+],
+[
+"Array and String Manipulation",
+"E",
+"Coding",
+"Implement isPalindrome(s) that ignores case and non-alphanumeric characters, so \"A man, a plan, a canal: Panama\" is true. Avoid building a reversed copy of the string.",
+"two pointers;skip non-alphanumerics;case normalization;O(1) extra space",
+"Move left and right pointers inward, skipping characters that fail /[a-z0-9]/i and comparing lowercase values. Runs in O(n) time with O(1) extra space."
+],
+[
+"Array and String Manipulation",
+"M",
+"Coding",
+"Flatten an arbitrarily nested array such as [1,[2,[3,[4]],5]] into [1,2,3,4,5] without using Array.prototype.flat and without recursion, so deep nesting cannot overflow the call stack.",
+"explicit stack;iterate from the end;preserve order;avoid recursion limit",
+"Push all items on a stack, pop one at a time, and if it is an array push its elements back, otherwise unshift/collect into the result (or reverse at the end). O(n) total elements, no call-stack growth."
+],
+[
+"Array and String Manipulation",
+"M",
+"Coding",
+"Rotate the array [1,2,3,4,5,6,7] to the right by k=3 in place using O(1) extra space. Explain why a naive approach with splice in a loop is slow.",
+"three reversals;k modulo length;in-place swap;O(n) time",
+"Compute k %= n, then reverse the whole array, reverse the first k elements, and reverse the remaining n-k, giving [5,6,7,1,2,3,4]. This is O(n) time and O(1) space, while repeated splice/unshift is O(n*k)."
+],
+[
+"Array and String Manipulation",
+"M",
+"Coding",
+"Write chunk(arr, size) so chunk([1,2,3,4,5], 2) returns [[1,2],[3,4],[5]]. How should it behave when size is 0, negative or not an integer?",
+"slice by step;remainder chunk;input validation;O(n)",
+"Loop i from 0 by size and push arr.slice(i, i+size); the last chunk holds the remainder. Guard against size < 1 or non-integers by throwing or returning [] to avoid an infinite loop."
+],
+[
+"Array and String Manipulation",
+"M",
+"Algorithmic Reasoning",
+"Given [\"flower\",\"flow\",\"flight\"], find the longest common prefix. Compare vertical scanning with sorting the array and comparing only the first and last strings.",
+"vertical scan;sort lexicographically;compare extremes;O(total chars)",
+"Vertical scanning compares column by column and stops at the first mismatch, O(S) for total characters. After sorting, the common prefix of all strings equals that of the lexicographically smallest and largest, though sorting costs O(n log n * m)."
+],
+[
+"Array and String Manipulation",
+"E",
+"Coding",
+"Remove duplicates from [3,1,3,2,1] while preserving first-occurrence order, then do the same for an array of objects [{id:1},{id:2},{id:1}] keyed on id.",
+"Set for primitives;Map keyed by id;preserve insertion order;O(n)",
+"Use [...new Set(arr)] for primitives. For objects, keep a Set of seen ids and filter, or build a Map by id and take its values; both are O(n) and keep the first occurrence."
+],
+[
+"Array and String Manipulation",
+"M",
+"Coding",
+"You have nums1 = [1,3,5,0,0,0] with m=3 valid items and nums2 = [2,4,6]. Merge nums2 into nums1 in place so nums1 is sorted. Which direction do you fill from and why?",
+"fill from the back;three pointers;no overwriting;O(m+n)",
+"Use pointers at the last valid element of each array and at the last slot of nums1, placing the larger value at the end and moving backward. Filling from the back avoids overwriting unread elements; O(m+n) time, O(1) space."
+],
+[
+"Array and String Manipulation",
+"H",
+"Algorithmic Reasoning",
+"Group the words [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"] into anagram groups. Compare a sorted-string key with a character-count key and state each complexity.",
+"canonical key;Map of arrays;sorted key O(k log k);count key O(k)",
+"Key each word by its sorted letters (O(k log k)) or by a 26-length count signature (O(k)) and push into a Map of arrays. Overall O(n*k log k) or O(n*k) for n words of length k."
+],
+[
+"Array and String Manipulation",
+"M",
+"Coding",
+"Implement basic run-length compression so \"aaabbc\" becomes \"a3b2c1\", but return the original string when the compressed form is not shorter. Show how you avoid O(n^2) string concatenation costs.",
+"run counting;compare lengths;array join;O(n)",
+"Walk the string counting consecutive equal characters, push char+count into an array, join at the end, and return whichever of original or compressed is shorter. Single pass O(n)."
+],
+[
+"Hash Maps and Counting",
+"E",
+"Coding",
+"Implement twoSum(nums, target) returning the indices of two numbers that add to the target, e.g. nums=[2,7,11,15], target=9 gives [0,1]. Why is a hash map better than nested loops?",
+"value to index map;complement lookup;one pass;O(n)",
+"Iterate once, checking whether target - nums[i] is already in a Map of value to index, then store the current value. O(n) time and O(n) space versus O(n^2) for brute force."
+],
+[
+"Hash Maps and Counting",
+"M",
+"Coding",
+"Return the index of the first non-repeating character in \"loveleetcode\". Can you do it in two passes, and what changes if the string contains Unicode surrogate pairs?",
+"frequency count;second pass lookup;for-of code points;O(n)",
+"Count occurrences in a Map, then scan again for the first char with count 1 (index 2 for 'v'). With surrogate pairs, iterate with for...of or Array.from so emoji count as single characters, tracking code-point indices separately."
+],
+[
+"Hash Maps and Counting",
+"M",
+"Algorithmic Reasoning",
+"Given nums = [1,2,3,-2,5] and k = 5, count contiguous subarrays whose sum equals k. Why does a prefix-sum map beat checking every subarray?",
+"prefix sums;map of sum frequencies;sum - k lookup;O(n)",
+"Maintain a running prefix sum and a Map of how often each prefix has occurred; add map[sum - k] to the answer at each step, seeding map[0]=1. This is O(n) versus O(n^2) enumeration and also handles negatives."
+],
+[
+"Hash Maps and Counting",
+"M",
+"Algorithmic Reasoning",
+"Find the majority element (appears more than n/2 times) in [2,2,1,1,1,2,2] using O(1) extra space. Explain the Boyer-Moore voting idea.",
+"Boyer-Moore voting;candidate and count;cancellation argument;O(1) space",
+"Keep a candidate and a counter: increment on a match, decrement otherwise, and replace the candidate when the counter hits zero. A true majority cannot be fully cancelled, so the survivor is correct (verify if a majority is not guaranteed); O(n) time."
+],
+[
+"Hash Maps and Counting",
+"E",
+"Coding",
+"An array of length n contains integers from 1 to n with some duplicates, e.g. [4,3,2,7,8,2,3,1]. Return all duplicated values. Give one solution with a Set and one with O(1) extra space.",
+"Set of seen;index marking by negation;in-place trick;O(n)",
+"With a Set, record seen values and collect repeats. For O(1) space, use each value as an index and negate nums[v-1]; seeing an already negative entry means v is a duplicate (result [2,3])."
+],
+[
+"Hash Maps and Counting",
+"M",
+"Algorithmic Reasoning",
+"Decide whether \"egg\" and \"add\" are isomorphic, but \"foo\" and \"bar\" are not. Why do you need two mappings, or one map plus a Set, instead of a single map?",
+"bijective mapping;two-way check;consistent substitution;O(n)",
+"Maintain a map from s chars to t chars and a reverse map (or Set of used targets), failing if either mapping conflicts. A single map would wrongly accept 'ab' to 'aa' because two sources map to the same target."
+],
+[
+"Hash Maps and Counting",
+"M",
+"Coding",
+"Build an LRUCache(capacity) with get(key) and put(key, value) both in O(1) using JavaScript's Map. How does Map's insertion ordering help?",
+"Map insertion order;delete and reinsert;evict oldest key;O(1)",
+"On get, delete and re-set the key to mark it recent; on put, do the same and, if size exceeds capacity, delete the first key from map.keys().next().value. Map iterates in insertion order so the first key is the least recently used."
+],
+[
+"Hash Maps and Counting",
+"M",
+"Coding",
+"From the list [\"i\",\"love\",\"js\",\"i\",\"love\",\"code\",\"i\"] return the top 2 most frequent words, breaking ties alphabetically. What is the complexity of sorting versus using a heap?",
+"frequency map;custom comparator;tie-break alphabetical;heap O(n log k)",
+"Count with a Map, then sort entries by count descending and word ascending and take 2, giving ['i','love']. Sorting is O(n log n); a size-k min-heap reduces it to O(n log k)."
+],
+[
+"Hash Maps and Counting",
+"H",
+"Algorithmic Reasoning",
+"Given an unsorted array like [100,4,200,1,3,2], find the length of the longest run of consecutive integers (answer 4) in O(n) time. Why is sorting not acceptable here?",
+"Set membership;start only at sequence starts;skip non-starts;O(n)",
+"Put all numbers in a Set and only expand from values x where x-1 is not in the Set, counting upward while x+1 exists. Each element is visited at most twice so it is O(n), whereas sorting is O(n log n)."
+],
+[
+"Hash Maps and Counting",
+"E",
+"Coding",
+"Write canConstruct(ransomNote, magazine) that returns true if the note's letters can be formed from the magazine, each letter used once. Test it with (\"aa\", \"aab\") and (\"aa\", \"ab\").",
+"character counts;decrement while consuming;early exit;O(n+m)",
+"Count magazine letters in a map or 26-slot array, then decrement for each note letter and return false if any count goes below zero. First case is true, second false; O(n+m) time."
+],
+[
+"Two Pointers and Sliding Window",
+"E",
+"Coding",
+"Move all zeros in [0,1,0,3,12] to the end while keeping the order of non-zero elements, in place and with the minimum number of writes. Describe the pointer roles.",
+"read and write pointer;stable order;in-place;O(n)",
+"Use a write index for the next non-zero slot; copy each non-zero element to it and advance, then fill the remaining positions with zeros. Single pass, O(n) time, O(1) space, giving [1,3,12,0,0]."
+],
+[
+"Two Pointers and Sliding Window",
+"M",
+"Algorithmic Reasoning",
+"Given heights [1,8,6,2,5,4,8,3,7], find two lines that hold the most water. Why does moving the pointer at the shorter line guarantee you do not miss the optimum?",
+"two pointers from ends;area = min height * width;move shorter side;O(n)",
+"Start with pointers at both ends and compute min(h[l],h[r])*(r-l), then move the pointer at the shorter line inward. Moving the taller one can only shrink width without raising the limiting height; the answer here is 49 in O(n)."
+],
+[
+"Two Pointers and Sliding Window",
+"M",
+"Algorithmic Reasoning",
+"Find the length of the longest substring without repeating characters in \"abcabcbb\" using a sliding window. What do you store in the map and how do you move the left edge?",
+"sliding window;last seen index map;move left to max(left, last+1);O(n)",
+"Keep a map of char to last index and, on a repeat inside the window, jump left to last+1; track the max window length. The result is 3 and the algorithm is O(n) time."
+],
+[
+"Two Pointers and Sliding Window",
+"M",
+"Algorithmic Reasoning",
+"Find all unique triplets in [-1,0,1,2,-1,-4] that sum to zero without returning duplicate triplets. Outline the sort plus two-pointer approach and its complexity.",
+"sort first;fix one element;two pointers inward;skip duplicates",
+"Sort, then for each index i skip duplicate values and run left/right pointers on the remainder, moving them by the sum sign and skipping equal neighbours. Result [[-1,-1,2],[-1,0,1]] in O(n^2) time."
+],
+[
+"Two Pointers and Sliding Window",
+"E",
+"Coding",
+"Given a sorted array that may contain negatives, such as [-4,-1,0,3,10], return the squares in sorted order in O(n) rather than O(n log n).",
+"two pointers at ends;largest square at an end;fill result from back;O(n)",
+"The largest square is at one of the two ends, so compare absolute values at the pointers and write the bigger square at the back of the result, moving that pointer inward. Output is [0,1,9,16,100] in O(n)."
+],
+[
+"Two Pointers and Sliding Window",
+"M",
+"Algorithmic Reasoning",
+"Find the minimal length of a contiguous subarray of positive numbers whose sum is at least 7 in [2,3,1,2,4,3]. Explain why the window can shrink greedily and why this fails with negatives.",
+"variable window;shrink while sum >= target;positives only;O(n)",
+"Expand right adding values and, while the sum is >= target, record the length and shrink from the left; the answer is 2 ([4,3]). Shrinking is safe only because all numbers are positive, so negatives need prefix sums with a deque instead."
+],
+[
+"Two Pointers and Sliding Window",
+"H",
+"Algorithmic Reasoning",
+"Find the smallest window in s=\"ADOBECODEBANC\" containing all characters of t=\"ABC\". Describe the need-count map, the 'formed' counter and the complexity.",
+"need map;formed counter;expand then contract;O(n+m)",
+"Count needed chars, expand right and track how many distinct requirements are satisfied, then contract from the left while still valid, recording the shortest window (\"BANC\"). Each pointer moves at most n steps, so O(n+m)."
+],
+[
+"Two Pointers and Sliding Window",
+"M",
+"Coding",
+"Compute the maximum sum of any 3 consecutive elements in [2,1,5,1,3,2]. Show how a fixed-size window turns an O(n*k) approach into O(n).",
+"fixed-size window;add entering subtract leaving;running sum;O(n)",
+"Sum the first 3 elements, then slide by adding the new element and subtracting the one leaving, tracking the max (9 from [5,1,3]). Each step is O(1), total O(n)."
+],
+[
+"Two Pointers and Sliding Window",
+"M",
+"Algorithmic Reasoning",
+"Find the longest substring with at most 2 distinct characters in \"eceba\". How does your window state change when a third distinct character arrives?",
+"frequency map in window;shrink on distinct > k;track max length;O(n)",
+"Maintain a count map for the window; when distinct keys exceed 2, advance the left pointer decrementing counts and deleting zeros until valid. The answer is 3 (\"ece\") in O(n)."
+],
+[
+"Two Pointers and Sliding Window",
+"E",
+"Algorithmic Reasoning",
+"Valid Palindrome II: return true if \"abca\" can become a palindrome by deleting at most one character. Explain how two pointers handle the single allowed mismatch.",
+"two pointers;one skip allowed;check both branches;O(n)",
+"Move pointers inward until a mismatch, then check whether the substring skipping the left char or skipping the right char is a palindrome. Each check is linear so total O(n); \"abca\" is true."
+],
+[
+"Recursion and Backtracking",
+"E",
+"Coding",
+"Write deepClone(value) for plain objects and arrays without JSON.stringify or structuredClone. Which inputs would a naive version break on, such as Dates or circular references?",
+"recursive copy;arrays versus objects;WeakMap for cycles;special types",
+"Recurse over arrays and own enumerable keys, copying primitives directly. A naive version loses Dates/Maps/functions and overflows on cycles; fix with a WeakMap of already-cloned references and explicit handling of Date, Map and Set."
+],
+[
+"Recursion and Backtracking",
+"M",
+"Algorithmic Reasoning",
+"Generate all subsets of [1,2,3] (the power set). Show a backtracking solution and the number of results for n elements.",
+"include or exclude choice;backtracking;2^n subsets;copy current path",
+"At each index either skip or include the element, recursing and pushing a copy of the current path when you reach the end (or at each node). There are 2^n subsets, so time is O(n*2^n)."
+],
+[
+"Recursion and Backtracking",
+"M",
+"Algorithmic Reasoning",
+"Return all permutations of [1,2,3]. Explain the used-array approach versus in-place swapping, and the total work for n elements.",
+"backtracking;used flags;swap approach;n! results",
+"Build permutations by choosing an unused element at each depth, marking and unmarking it, or by swapping elements into position. There are n! results with O(n*n!) total work including copying each result."
+],
+[
+"Recursion and Backtracking",
+"M",
+"Algorithmic Reasoning",
+"Generate all valid combinations of n=3 pairs of parentheses. State the two conditions that prune invalid branches.",
+"open count less than n;close count less than open;prune early;Catalan number",
+"Recurse while tracking opens and closes, adding '(' if opens < n and ')' if closes < opens, emitting when length is 2n. For n=3 this yields 5 strings, the Catalan number, without generating invalid ones."
+],
+[
+"Recursion and Backtracking",
+"M",
+"Coding",
+"Implement isEqual(a, b) performing deep equality of nested objects and arrays, e.g. {x:[1,{y:2}]} versus {x:[1,{y:2}]}. Which edge cases like NaN or key order must you decide on?",
+"recursive comparison;key count check;NaN handling;array versus object",
+"Return true on Object.is, false if types differ or either is null, compare array lengths or key counts, then recurse on each key. Object.is treats NaN as equal, and key order should be ignored for objects but respected for arrays."
+],
+[
+"Recursion and Backtracking",
+"H",
+"Algorithmic Reasoning",
+"Count the solutions to N-Queens for n=6 and describe how you check conflicts in O(1) per placement. What is the search space reduction versus brute force?",
+"row by row placement;column and diagonal sets;backtracking;pruning",
+"Place one queen per row, tracking used columns and both diagonal sets (row-col and row+col) so conflicts are O(1). It prunes most of the n^n placements; n=6 has 4 solutions."
+],
+[
+"Recursion and Backtracking",
+"E",
+"Coding",
+"Write deepSum(data) that sums every number found in arbitrarily nested arrays and objects such as {a:1,b:[2,{c:3}],d:\"x\"}. What does it return for the sample?",
+"recursion;type checks;ignore non-numbers;base case",
+"Return the value if it is a number, 0 for other primitives, and otherwise recurse over Object.values (arrays included) and add the results. The sample returns 6."
+],
+[
+"Recursion and Backtracking",
+"M",
+"Algorithmic Reasoning",
+"From candidates [2,3,6,7] and target 7, list all combinations that sum to the target, where each candidate can be reused. How do you avoid duplicate combinations in different orders?",
+"backtracking;start index to avoid reordering;reuse allowed;prune on overshoot",
+"Recurse with a start index so you only pick candidates at or after the current one, subtracting from the remaining target and pruning when it goes negative. Results are [2,2,3] and [7]."
+],
+[
+"Recursion and Backtracking",
+"M",
+"Coding",
+"Flatten {a:{b:1,c:{d:2}},e:3} into {\"a.b\":1,\"a.c.d\":2,\"e\":3}. How would you handle arrays and keys that already contain dots?",
+"recursive key path;prefix joining;array indices;key collision",
+"Recurse with a path prefix, assigning to the result when the value is a primitive and descending otherwise. Arrays can use indices as path segments, and dots in keys need escaping or a different separator to avoid ambiguity."
+],
+[
+"Recursion and Backtracking",
+"H",
+"Algorithmic Reasoning",
+"Implement exist(board, word) for finding \"ABCCED\" in a character grid by moving up, down, left or right without reusing a cell. How do you mark visited cells and what is the worst-case complexity?",
+"DFS backtracking;mark and unmark visited;bounds check;O(m*n*4^L)",
+"Start a DFS from each cell matching the first letter, temporarily mark the cell (for example set it to '#'), explore four neighbours, then restore it. Worst case is O(m*n*3^L) to O(m*n*4^L) for word length L."
+],
+[
+"Closures and Scope",
+"E",
+"Debugging",
+"What does this print and how do you make it print 0,1,2?\n\nfor (var i = 0; i < 3; i++) { setTimeout(() => console.log(i), 0); }",
+"var function scope;shared binding;let per-iteration binding;IIFE alternative",
+"It prints 3,3,3 because var is function-scoped and the callbacks run after the loop ends. Declaring with let creates a new binding per iteration (or wrap in an IIFE) to print 0,1,2."
+],
+[
+"Closures and Scope",
+"E",
+"Coding",
+"Implement makeCounter() returning an object with increment, decrement and value methods whose count cannot be changed from outside. Why does this state stay private?",
+"closure over local variable;encapsulation;returned methods;no direct access",
+"The count variable lives in the makeCounter scope and only the returned functions close over it, so callers cannot read or write it directly. Each call creates an independent counter."
+],
+[
+"Closures and Scope",
+"M",
+"Coding",
+"Write once(fn) so the wrapped function runs fn the first time and returns the cached result for every later call. What happens if fn throws on the first call?",
+"closure flag;cached result;this and arguments forwarding;error semantics",
+"Keep called and result in the closure, run fn.apply(this, args) on the first call and store the result. Decide on throw behaviour: either leave called false so it retries, or cache the failure; most utilities mark it called only after success."
+],
+[
+"Closures and Scope",
+"M",
+"Coding",
+"Implement memoize(fn) that works for multiple arguments, such as add(1,2) and add(2,1). How do you build the cache key and what are the risks of JSON.stringify keys?",
+"cache Map;key serialization;argument identity;memory growth",
+"Compute a key from the arguments (for example args.join('|') or JSON.stringify) and store results in a Map. Risks include collisions between different values with equal strings, loss of object identity, and unbounded cache growth that may need an LRU limit."
+],
+[
+"Closures and Scope",
+"M",
+"Coding",
+"Write curry(fn) so that curriedAdd(1)(2)(3) and curriedAdd(1,2)(3) both work for a 3-argument add function. How does it know when to call the original?",
+"fn.length;accumulating arguments;recursive return;partial application",
+"Return a function that collects arguments and, once args.length >= fn.length, calls fn with them; otherwise returns another collector. fn.length drives arity, so default and rest parameters break the detection."
+],
+[
+"Closures and Scope",
+"M",
+"Debugging",
+"Predict the output and explain the hoisting behaviour:\n\nconsole.log(typeof foo, typeof bar);\nvar foo = function(){};\nfunction bar(){}",
+"function declaration hoisting;var hoisting to undefined;temporal order;typeof",
+"It logs \"undefined function\". The var foo declaration is hoisted but its assignment is not, while function declaration bar is hoisted with its body."
+],
+[
+"Closures and Scope",
+"M",
+"Debugging",
+"Why does this throw a ReferenceError, and what is the temporal dead zone?\n\nlet x = 1;\n{ console.log(x); let x = 2; }",
+"TDZ;block scope shadowing;let hoisting;ReferenceError",
+"The inner let x is hoisted to the top of its block but uninitialised until the declaration runs, so reading x before it throws instead of seeing the outer x. That window is the temporal dead zone."
+],
+[
+"Closures and Scope",
+"M",
+"Coding",
+"Implement compose(...fns) and pipe(...fns) so pipe(trim, toUpper, exclaim)(\" hi \") returns \"HI!\". How does reduce vs reduceRight map to each?",
+"function composition;reduce;direction of application;single-argument functions",
+"pipe applies functions left to right using reduce((v,f)=>f(v), input) and compose applies right to left with reduceRight. Each function should take and return one value."
+],
+[
+"Closures and Scope",
+"M",
+"Debugging",
+"A click handler closes over a huge array and the handler is never removed, so memory keeps growing after the component is gone. Explain how the leak arises and how to fix it.\n\nfunction attach(el){ const big = new Array(1e6).fill(0); el.addEventListener('click', () => console.log(big.length)); }",
+"closure retains scope;listener keeps references;removeEventListener;AbortController",
+"The listener closure keeps big reachable for as long as the element holds the listener, so it cannot be collected. Remove the listener when done (removeEventListener or an AbortController signal) or avoid capturing the large data."
+],
+[
+"Closures and Scope",
+"H",
+"Coding",
+"Implement sum so that sum(1)(2)(3)() returns 6, and sum(5)() returns 5. How do you detect the terminating empty call?",
+"chained closures;accumulator;empty argument terminator;recursion returning function",
+"Return an inner function that adds its argument to a closed-over total, and when called with no argument return the total; otherwise return itself bound to the new total. Arguments.length distinguishes the empty call."
+],
+[
+"Array Method Implementations",
+"E",
+"Coding",
+"Write your own Array.prototype.myMap(callback, thisArg) that matches native map for dense arrays. What three arguments does the callback receive?",
+"callback(value,index,array);thisArg;new array result;does not mutate",
+"Loop over the indexes, calling callback.call(thisArg, this[i], i, this) and storing results in a new array of the same length. The original array is not mutated."
+],
+[
+"Array Method Implementations",
+"M",
+"Coding",
+"Implement Array.prototype.myReduce(fn, initial). How should it behave on an empty array without an initial value, and how does it treat sparse holes?",
+"accumulator;initial value handling;TypeError on empty;skip holes",
+"If no initial is given, use the first present element as the accumulator and start from the next; an empty array without initial throws TypeError. Native reduce skips holes in sparse arrays via an 'i in this' check."
+],
+[
+"Array Method Implementations",
+"E",
+"Coding",
+"Implement myFilter on Array.prototype and then use it to keep only even numbers from [1,2,3,4,5,6]. What does filter return when nothing matches?",
+"predicate callback;new array;truthiness;empty array result",
+"Iterate the elements and push those for which callback(value,index,array) is truthy into a new array. With no matches it returns [], and the sample returns [2,4,6]."
+],
+[
+"Array Method Implementations",
+"M",
+"Coding",
+"Write groupBy(list, keyFn) using reduce so groupBy([6.1,4.2,6.3], Math.floor) returns {4:[4.2],6:[6.1,6.3]}. What is a safer container than a plain object for the groups?",
+"reduce accumulator;computed key;Map or null prototype;push into bucket",
+"Reduce into an object, creating the array for each key if missing and pushing the item. Use a Map or Object.create(null) to avoid prototype key collisions like __proto__."
+],
+[
+"Array Method Implementations",
+"E",
+"Coding",
+"Implement zip(a, b) so zip([1,2,3],['a','b']) returns [[1,'a'],[2,'b']] and describe how you would extend it to any number of arrays.",
+"min length;index mapping;variadic arguments;transpose",
+"Map over the indexes up to the shorter length and pair elements. For N arrays, take Math.min of the lengths and build each tuple with arrays.map(a => a[i])."
+],
+[
+"Array Method Implementations",
+"M",
+"Coding",
+"Write partition(arr, predicate) returning [matching, nonMatching] in one pass. Why is this better than calling filter twice with the predicate and its negation?",
+"single pass;two buckets;predicate called once;order preserved",
+"Loop once, pushing each item into one of two arrays depending on the predicate result. It calls the predicate n times instead of 2n, which matters when it is expensive or has side effects."
+],
+[
+"Array Method Implementations",
+"M",
+"Coding",
+"Sort the array of users [{name:'Ann',age:30},{name:'Bob',age:25},{name:'Cy',age:30}] by age descending and then name ascending. Write the comparator.",
+"multi-key comparator;return negative zero positive;fallback on ties;stable sort",
+"Comparator: (a,b) => b.age - a.age || a.name.localeCompare(b.name). When the first key ties (difference 0) the || falls through to the next key; Array.sort is stable in modern engines."
+],
+[
+"Array Method Implementations",
+"M",
+"Coding",
+"Implement countBy(arr, fn) returning an object of frequencies, e.g. countBy(['one','two','three'], s => s.length) gives {3:2,5:1}. What goes wrong with keys like \"constructor\"?",
+"reduce;frequency object;key coercion to string;prototype pitfalls",
+"Reduce into an object, incrementing counts keyed by fn(item). A plain {} already has inherited properties such as constructor, so use Object.create(null) or a Map to avoid wrong counts and reading inherited values."
+],
+[
+"Array Method Implementations",
+"M",
+"Coding",
+"Write unzip so that unzip([[1,'a'],[2,'b'],[3,'c']]) returns [[1,2,3],['a','b','c']], and explain the matrix transpose idea behind it.",
+"transpose;map over columns;first row length;uneven rows",
+"Map over the indexes of the first row and collect the i-th element from every row. Rows of unequal length need a decision, such as using the longest row and filling with undefined."
+],
+[
+"Array Method Implementations",
+"H",
+"Coding",
+"Implement a chunked async map: mapLimit(items, limit, asyncFn) that runs at most 'limit' calls concurrently while keeping results in input order. Outline the worker-pool approach.",
+"concurrency limit;worker loop with shared index;result order by index;Promise.all",
+"Start up to limit workers that each pull the next index from a shared counter, await asyncFn(items[i]) and store the result at results[i]. Await Promise.all of the workers, so concurrency never exceeds limit and order is preserved."
+],
+[
+"Object Utilities and Immutability",
+"E",
+"Coding",
+"State is {user:{name:'Ann',address:{city:'Pune'}},theme:'dark'}. Produce a new state with city changed to 'Delhi' without mutating the original. Why does spreading only at the top level not suffice?",
+"nested spread;shallow copy;structural sharing;no mutation",
+"Copy each level on the path: {...s, user:{...s.user, address:{...s.user.address, city:'Delhi'}}}. A top-level spread is shallow, so nested objects would still be shared and mutated."
+],
+[
+"Object Utilities and Immutability",
+"M",
+"Coding",
+"Write deepFreeze(obj) so that nested objects and arrays become read-only. How does Object.freeze behave on nested properties, and what happens when assigning in strict mode?",
+"Object.freeze is shallow;recursive freeze;strict mode TypeError;skip already frozen",
+"Object.freeze only freezes the top level, so recurse over Object.getOwnPropertyNames and freeze any object values (guarding against cycles). In strict mode assigning to a frozen property throws a TypeError; in sloppy mode it fails silently."
+],
+[
+"Object Utilities and Immutability",
+"E",
+"Coding",
+"Implement pick(obj, keys) and omit(obj, keys) so pick({a:1,b:2,c:3},['a','c']) returns {a:1,c:3}. How do you treat keys that do not exist?",
+"key filtering;own properties;Object.fromEntries;missing keys",
+"pick builds a new object from keys present via hasOwnProperty, and omit filters entries whose keys are not in the list. Missing keys are skipped rather than set to undefined."
+],
+[
+"Object Utilities and Immutability",
+"M",
+"Coding",
+"Implement deepMerge(a, b) where plain objects merge recursively but arrays from b replace arrays from a. Show the result of merging {x:{y:1,z:[1]}} with {x:{z:[2],w:3}}.",
+"recursive merge;arrays replaced;plain object check;no mutation of inputs",
+"Recurse when both values are plain objects, otherwise take b's value. The result is {x:{y:1,z:[2],w:3}}; copy into a new object and guard against __proto__ keys to avoid prototype pollution."
+],
+[
+"Object Utilities and Immutability",
+"M",
+"Coding",
+"Write get(obj, path, default) supporting paths such as \"a.b[0].c\". What should it return when an intermediate value is null?",
+"path parsing;safe traversal;default value;optional chaining",
+"Convert the path to segments (replace brackets with dots and split), then walk the object returning the default as soon as a segment is null or undefined. The default applies only when the resolved value is undefined."
+],
+[
+"Object Utilities and Immutability",
+"M",
+"Coding",
+"Write set(obj, path, value) that creates missing intermediate objects, using an array when the next segment is a numeric index. How do you prevent writes to \"__proto__\"?",
+"path segments;create intermediates;numeric next key means array;prototype pollution guard",
+"Walk the segments, creating {} or [] for missing steps depending on whether the next key is an integer, then assign at the last key. Reject __proto__, constructor and prototype segments to prevent prototype pollution."
+],
+[
+"Object Utilities and Immutability",
+"H",
+"Algorithmic Reasoning",
+"Write diff(a, b) that returns the keys that were added, removed or changed between two flat objects {x:1,y:2} and {y:3,z:4}. How would you extend it to nested objects?",
+"key set comparison;added removed changed;strict equality;recursive extension",
+"Compare key sets for additions and removals and compare values with Object.is for changes; here x removed, y changed, z added. Nested objects require recursion and a path-prefixed result."
+],
+[
+"Object Utilities and Immutability",
+"E",
+"Coding",
+"Invert an object {a:'x',b:'y',c:'x'} so values become keys. What happens with duplicate values and how can you keep all original keys?",
+"Object.entries;swap pairs;collision overwrites;array grouping",
+"Mapping entries to [value, key] with Object.fromEntries makes later keys overwrite earlier ones, giving {x:'c',y:'b'}. To keep them all, collect keys into arrays per value."
+],
+[
+"Object Utilities and Immutability",
+"M",
+"Coding",
+"Implement shallowEqual(a, b) as used by React.memo style comparisons. Why is Object.is preferred over === inside it?",
+"key count check;Object.is semantics;NaN and -0;one level only",
+"Compare key counts and then Object.is for each shared own key's value. Object.is treats NaN as equal to NaN and distinguishes +0 from -0, and the check does not recurse into nested objects."
+],
+[
+"Object Utilities and Immutability",
+"M",
+"Debugging",
+"This reducer 'works' but React never re-renders. What is the bug and how do you fix it?\n\nfunction reducer(state, action){ state.items.push(action.item); return state; }",
+"mutation of state;same reference;shallow comparison;return new object",
+"It mutates and returns the same state object, so reference equality says nothing changed and no re-render happens. Return {...state, items:[...state.items, action.item]}."
+],
+[
+"Sorting and Searching",
+"E",
+"Coding",
+"Write an iterative binary search over the sorted array [1,3,5,7,9,11] returning the index of 7. Why use mid = low + Math.floor((high-low)/2)?",
+"low high pointers;halving range;termination condition;O(log n)",
+"Loop while low <= high, compare arr[mid] with the target and discard half each time; 7 is at index 3. The low + (high-low)/2 form avoids integer overflow in fixed-width languages, though JS numbers are safe for normal array sizes."
+],
+[
+"Sorting and Searching",
+"M",
+"Algorithmic Reasoning",
+"Given a sorted array with duplicates [5,7,7,8,8,10] find the first and last position of 8 in O(log n). How do the two binary searches differ?",
+"lower bound;upper bound;keep searching after a match;O(log n)",
+"Run one binary search biased left (when found, move high = mid-1) and one biased right (low = mid+1) to get positions 3 and 4. Each is O(log n)."
+],
+[
+"Sorting and Searching",
+"H",
+"Algorithmic Reasoning",
+"Search for target 0 in the rotated sorted array [4,5,6,7,0,1,2] in O(log n). How do you decide which half is sorted at each step?",
+"modified binary search;identify sorted half;range check;O(log n)",
+"At each mid, either arr[low..mid] or arr[mid..high] is sorted; check whether the target lies inside the sorted half and discard the other. Index of 0 is 4 in O(log n), assuming no duplicates."
+],
+[
+"Sorting and Searching",
+"E",
+"Debugging",
+"What does this return and why? How do you sort numbers correctly?\n\n[10, 9, 1, 100].sort()",
+"default string comparison;lexicographic order;numeric comparator;a - b",
+"It returns [1,10,100,9] because the default sort converts elements to strings and compares UTF-16 code units. Use sort((a,b) => a - b) for numeric order."
+],
+[
+"Sorting and Searching",
+"M",
+"Algorithmic Reasoning",
+"Merge overlapping intervals in [[1,3],[8,10],[2,6],[15,18]]. Explain the sort-then-sweep approach and the final result.",
+"sort by start;compare with last merged end;extend end with max;O(n log n)",
+"Sort by start, then for each interval either extend the last merged interval's end with max(end, cur.end) if it overlaps or push a new one. The result is [[1,6],[8,10],[15,18]]."
+],
+[
+"Sorting and Searching",
+"M",
+"Algorithmic Reasoning",
+"Find the 2nd largest distinct value in [5,1,9,9,3] without sorting the entire array. What is the complexity and how do you handle fewer than two distinct values?",
+"single pass;track two maxima;strictly less comparison;edge case undefined",
+"Track first and second largest in one pass, updating second only when a value is strictly between them; the answer is 5. Return undefined or throw when fewer than two distinct values exist; O(n) time, O(1) space."
+],
+[
+"Sorting and Searching",
+"M",
+"Algorithmic Reasoning",
+"A peak element is strictly greater than its neighbours. Find any peak index in [1,2,1,3,5,6,4] in O(log n). Why does binary search work when the array is not sorted?",
+"compare mid with mid+1;climb toward larger neighbour;boundary as minus infinity;O(log n)",
+"If arr[mid] < arr[mid+1], a peak must exist on the right, otherwise on the left including mid, since the ends are treated as negative infinity. Index 5 (or 1) is valid in O(log n)."
+],
+[
+"Sorting and Searching",
+"E",
+"Coding",
+"Compute the integer square root of 37 using binary search instead of Math.sqrt. What are your search bounds and the answer?",
+"binary search on answer;mid*mid compare;bounds 0 to x;floor result",
+"Search mid in [0,x], comparing mid*mid with x and recording the largest mid with mid*mid <= x; for 37 the answer is 6. O(log x) time."
+],
+[
+"Sorting and Searching",
+"M",
+"Coding",
+"Sort the array [\"b\",\"c\",\"a\",\"a\",\"b\",\"a\"] by descending frequency, ties alphabetical. Write the steps and note the time complexity.",
+"count map;sort by count then letter;rebuild or output;O(n log n)",
+"Count frequencies in a Map, sort the distinct keys by count descending then alphabetically, and expand them: a,a,a,b,b,c. The cost is O(n + u log u) for u distinct values."
+],
+[
+"Sorting and Searching",
+"M",
+"Algorithmic Reasoning",
+"Sort an array containing only 0, 1 and 2 (like [2,0,2,1,1,0]) in a single pass with O(1) space. Describe the Dutch national flag partitioning.",
+"three pointers;low mid high;swap rules;single pass",
+"Keep low and mid at the start and high at the end: swap 0s to low and advance both, leave 1s and advance mid, swap 2s to high and decrement high without advancing mid. One pass, O(n) time, O(1) space."
+]
+]

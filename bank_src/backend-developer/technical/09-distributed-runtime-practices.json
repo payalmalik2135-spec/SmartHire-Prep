@@ -1,0 +1,538 @@
+[
+[
+"Distributed Systems Fundamentals",
+"M",
+"Conceptual",
+"How does consistent hashing reduce key movement when a cache node is added, and what role do virtual nodes play?",
+"hash ring;minimal remapping;virtual nodes;load balance",
+"Keys and nodes are hashed onto a ring and each key goes to the next node clockwise, so adding a node only moves the keys in one arc (about 1/N of keys) instead of remapping nearly everything as modulo hashing does. Virtual nodes give each server many ring positions to even out load and spread a failed node's keys across many neighbours."
+],
+[
+"Distributed Systems Fundamentals",
+"M",
+"System Design",
+"How would you generate unique, roughly time-ordered 64-bit IDs across many servers without a central database sequence, as Snowflake does?",
+"timestamp bits;machine id;sequence counter;clock rollback",
+"Pack a millisecond timestamp, a worker or machine id and a per-millisecond sequence counter into 64 bits so IDs are unique per worker and sort by time. You must assign worker ids safely and handle clock moving backwards by waiting or refusing to issue IDs."
+],
+[
+"Distributed Systems Fundamentals",
+"H",
+"Conceptual",
+"Why can you not rely on wall-clock timestamps from different servers to decide which write happened last, and what alternatives exist?",
+"clock skew;NTP;logical clocks;vector clocks;last write wins",
+"Server clocks drift and NTP adjustments can even move them backwards, so last-write-wins by timestamp can silently drop newer data. Use logical or Lamport clocks, version vectors, a single sequencer or database-assigned versions, or hybrid logical clocks when ordering matters."
+],
+[
+"Distributed Systems Fundamentals",
+"H",
+"Conceptual",
+"In a Raft cluster of five nodes, how is a leader elected and why does a write need acknowledgement from a majority before it is committed?",
+"terms;majority quorum;leader election;log replication;split brain",
+"A node whose election timeout fires becomes a candidate, increments its term and wins if it gets votes from three of five nodes. Requiring a majority means any two quorums overlap, so a committed entry survives leader changes and two leaders cannot both commit in a partition."
+],
+[
+"Distributed Systems Fundamentals",
+"M",
+"Conceptual",
+"Why is two-phase commit considered a blocking protocol, and why do most microservice systems avoid it?",
+"prepare and commit phases;coordinator failure;locks held;availability",
+"After voting yes, participants hold locks until the coordinator decides, so if the coordinator crashes they are stuck waiting. It also couples services to one availability and latency path, so teams prefer sagas or the outbox pattern with idempotent steps."
+],
+[
+"Distributed Systems Fundamentals",
+"M",
+"Conceptual",
+"How does a Bloom filter work, and where would a backend use one given that it can return false positives but never false negatives?",
+"bit array;multiple hash functions;false positives;membership check",
+"An item is hashed by k functions and sets k bits in a bit array; a lookup says maybe present if all k bits are set and definitely absent otherwise. It is used to skip disk or database lookups for missing keys, such as protecting a cache or LSM-tree reads from non-existent keys, at the cost that deletions are not supported in the basic form."
+],
+[
+"Distributed Systems Fundamentals",
+"E",
+"Conceptual",
+"What is the difference between synchronous and asynchronous database replication, and what is the risk of each?",
+"sync replication;async replication;replication lag;data loss on failover",
+"Synchronous replication waits for a replica to confirm before acknowledging a commit, giving no data loss on failover but higher latency and lower availability if the replica is down. Asynchronous replication is faster but a failover can lose recent commits and replicas can serve stale reads."
+],
+[
+"Distributed Systems Fundamentals",
+"M",
+"Scenario",
+"Your service reads a user's profile from a replica right after the user updates it and sometimes sees old data. What are two ways to fix this without sending all reads to the primary?",
+"replication lag;read-your-writes;session pinning;LSN or version token",
+"Pin a user's reads to the primary for a short window after they write, or pass a version or log position token so the replica is used only when it has caught up. You can also route only critical reads to the primary and accept staleness elsewhere."
+],
+[
+"Distributed Systems Fundamentals",
+"H",
+"Architecture",
+"What is a fencing token and how does it make a lease-based distributed lock safe when a lock holder pauses for a long garbage collection?",
+"lease expiry;fencing token;monotonic counter;storage check",
+"The lock service returns an increasing number with every grant and the protected resource rejects any request carrying a lower number than one it has already seen. A paused client that wakes up after its lease expired then fails instead of corrupting data written by the new holder."
+],
+[
+"PostgreSQL Internals and Operations",
+"M",
+"Conceptual",
+"What is the write-ahead log in PostgreSQL, and why does it let the database be durable without flushing every data page on commit?",
+"WAL;sequential write;crash recovery;fsync",
+"Changes are first appended sequentially to the WAL and flushed at commit, while data pages are written lazily during checkpoints. After a crash the database replays the WAL from the last checkpoint to restore a consistent state; replicas and point-in-time recovery also use the WAL."
+],
+[
+"PostgreSQL Internals and Operations",
+"M",
+"Conceptual",
+"Why does PostgreSQL need VACUUM, and what problems appear if autovacuum falls behind on a heavily updated table?",
+"dead tuples;MVCC;table bloat;transaction id wraparound",
+"Updates and deletes leave old row versions that VACUUM reclaims once no transaction can see them. If it falls behind the table and indexes bloat, queries slow down, and in the extreme transaction id wraparound can force the database to stop accepting writes."
+],
+[
+"PostgreSQL Internals and Operations",
+"M",
+"Practical",
+"How would you set up backups so you can restore a production PostgreSQL database to exactly 14:32 yesterday, and how do you know the backups work?",
+"base backup;WAL archiving;point-in-time recovery;restore test",
+"Take periodic base backups and continuously archive WAL files, then restore a base backup and replay WAL up to the target timestamp. Backups are only trusted if you regularly perform test restores and measure the recovery time against your RTO and RPO."
+],
+[
+"PostgreSQL Internals and Operations",
+"M",
+"Optimization",
+"When would you partition a large table by range, and what benefits and pitfalls come with partitioning?",
+"range partitioning;partition pruning;retention by dropping partitions;partition key in queries",
+"Partitioning a time-series or log table by date lets queries that filter on the key scan only relevant partitions and lets you drop old data instantly by detaching a partition. Queries without the partition key scan everything, unique constraints must include the key, and too many partitions add planning overhead."
+],
+[
+"PostgreSQL Internals and Operations",
+"H",
+"Coding",
+"Several workers poll a jobs table. Write the SQL idea that lets each worker claim a different pending job without blocking on rows locked by others.",
+"SELECT FOR UPDATE SKIP LOCKED;transaction;status update;limit",
+"Inside a transaction run SELECT id FROM jobs WHERE status='pending' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED, then update that row to running. Workers skip rows locked by others instead of waiting, giving a simple queue with no duplicate claims, though you still need a timeout to recover jobs from crashed workers."
+],
+[
+"PostgreSQL Internals and Operations",
+"M",
+"Trade-off",
+"When is a JSONB column in PostgreSQL a good choice versus separate relational columns, and how do you index it?",
+"semi-structured data;GIN index;schema flexibility;constraints and joins",
+"JSONB suits sparse or evolving attributes that are mostly read together, and a GIN index supports containment queries. Fields you filter, join or constrain frequently belong in real columns because JSONB loses type checks, foreign keys and good planner statistics."
+],
+[
+"PostgreSQL Internals and Operations",
+"H",
+"Production Incident",
+"A long-running idle-in-transaction session in PostgreSQL is blamed for table bloat and for blocking a migration. How does one open transaction cause both?",
+"old snapshot;vacuum cannot remove dead tuples;lock queue;lock_timeout",
+"The open transaction holds an old snapshot so VACUUM cannot remove row versions newer than it, causing bloat, and its held locks make an ALTER TABLE wait, which then queues all later queries behind it. Fix by finding and ending the session, setting idle_in_transaction_session_timeout, and using lock_timeout on migrations."
+],
+[
+"PostgreSQL Internals and Operations",
+"E",
+"Conceptual",
+"What does a database connection string pool timeout error such as 'too many connections' tell you, and what should you check first?",
+"max_connections;connection leak;pool size;instance count",
+"The total connections opened by all app instances exceeded the database limit, so check pool size multiplied by instance count and look for leaked connections that are never returned. Fixes include correct release in finally blocks, smaller pools, or a proxy like PgBouncer."
+],
+[
+"Backend Coding Problems",
+"M",
+"Coding",
+"Implement an LRU cache with O(1) get and put. Which data structures would you combine and how does an eviction happen?",
+"hash map;doubly linked list;move to front;evict tail",
+"Use a hash map from key to a node in a doubly linked list ordered by recency. On get or put move the node to the head, and when capacity is exceeded remove the tail node and its map entry; all operations are O(1)."
+],
+[
+"Backend Coding Problems",
+"M",
+"Coding",
+"Write the logic of a token bucket rate limiter in a single process. What state do you store and how do you refill tokens without a background thread?",
+"tokens;last refill timestamp;lazy refill;capacity",
+"Store the token count and last refill time per key; on each request add elapsed_seconds * rate tokens capped at capacity, then allow the request and subtract one token if at least one is available. Lazy refill avoids timers and needs a lock or atomic update per key."
+],
+[
+"Backend Coding Problems",
+"M",
+"Algorithmic Reasoning",
+"Given a stream of request logs containing user ids, how would you find the top 10 most frequent users, and how does the approach change if the data does not fit in memory?",
+"hash map counting;min-heap of size k;external sort or sharding;approximate counting",
+"Count with a hash map and keep a min-heap of size 10 for O(n log k) time. If it does not fit in memory, partition by hash of the user id into files, count each partition separately and merge the top-k, or use a Count-Min sketch for approximate answers."
+],
+[
+"Backend Coding Problems",
+"M",
+"Algorithmic Reasoning",
+"A build or job system has tasks with dependencies. How do you compute a valid execution order and detect circular dependencies?",
+"directed graph;topological sort;in-degree or DFS;cycle detection",
+"Model tasks as a directed graph and run Kahn's algorithm with in-degree counts or a DFS; if not all nodes are output, a cycle exists. Complexity is O(V+E), and tasks with zero remaining dependencies can run in parallel."
+],
+[
+"Backend Coding Problems",
+"M",
+"Coding",
+"Given a list of booking intervals as start,end pairs, how would you merge overlapping ones, and what is the complexity?",
+"sort by start;sweep;merge condition;O(n log n)",
+"Sort the intervals by start, then walk through them extending the last merged interval's end when the next start is at or before it, otherwise starting a new interval. Time is O(n log n) dominated by sorting and extra space is O(n)."
+],
+[
+"Backend Coding Problems",
+"E",
+"Coding",
+"How would you remove duplicate events from a list while preserving the original order, and what would change if you needed to dedupe an unbounded stream?",
+"hash set;order preservation;memory growth;TTL or Bloom filter window",
+"Iterate once keeping a set of seen ids and append only unseen ones, O(n) time. For an unbounded stream keep seen ids only within a time window using a TTL cache or an approximate structure like a Bloom filter, accepting a bounded error."
+],
+[
+"Backend Coding Problems",
+"M",
+"Coding",
+"Write a retry helper with exponential backoff and jitter that only retries errors that are safe to retry. What parameters does it need?",
+"max attempts;base delay and cap;full jitter;retryable errors only",
+"Loop up to max_attempts, catching only transient errors such as timeouts or 503s, and sleep a random value between 0 and min(cap, base*2^attempt) before retrying. Non-idempotent operations should not be retried without an idempotency key, and the final error should be re-raised."
+],
+[
+"Backend Coding Problems",
+"H",
+"Algorithmic Reasoning",
+"Design a sliding window log rate limiter that allows 100 requests per minute per user. What is its time and memory cost and how would you reduce it?",
+"timestamp queue;evict old entries;O(n) memory per user;counter approximation",
+"Keep a queue of request timestamps per user, drop entries older than 60 seconds and allow the request if fewer than 100 remain. It is exact but needs up to 100 timestamps per user, so a sliding window counter using two fixed buckets reduces memory to constant per user."
+],
+[
+"Backend Coding Problems",
+"M",
+"Algorithmic Reasoning",
+"How would you check whether two very large files of user ids share any common ids when neither fits in memory?",
+"external partitioning;hash partition;per-bucket set;disk I/O",
+"Hash-partition both files into the same number of bucket files so equal ids land in the same bucket, then load each pair of buckets and check intersection using an in-memory set. Alternatively sort both files externally and merge them in one pass."
+],
+[
+"Debugging Backend Code",
+"M",
+"Debugging",
+"This handler returns wrong totals under concurrent requests: 'total = db.get(id).balance; total += amount; db.save(id, total)'. What is wrong and how do you fix it?",
+"read-modify-write;lost update;atomic update;row lock or version",
+"Two requests can read the same balance and both write back, losing one update. Use an atomic UPDATE balance = balance + :amount, a row lock with SELECT FOR UPDATE, or optimistic versioning."
+],
+[
+"Debugging Backend Code",
+"E",
+"Debugging",
+"A Python function has 'def add_item(item, items=[]): items.append(item); return items' and users see items from other requests. Why?",
+"mutable default argument;evaluated once;shared state;None default",
+"Default arguments are evaluated once at function definition, so the same list is reused across calls and requests. Use items=None and create a new list inside the function."
+],
+[
+"Debugging Backend Code",
+"M",
+"Debugging",
+"A Node.js endpoint does 'for (const id of ids) { await fetchUser(id); }' and takes 20 seconds for 200 ids. Why is it slow and how would you improve it safely?",
+"sequential awaits;Promise.all;concurrency limit;batching",
+"Each await waits for the previous call, so latency adds up. Run requests concurrently with Promise.all or a concurrency-limited pool, or better, fetch all ids in one batched query, avoiding overwhelming the downstream service."
+],
+[
+"Debugging Backend Code",
+"M",
+"Debugging",
+"After a deployment, a Java service logs 'Connection is not available, request timed out after 30000ms' on its database pool, though the database is healthy. What would you check?",
+"connection leak;transactions not closed;slow queries holding connections;pool metrics",
+"The pool is exhausted because connections are not returned or are held too long, for example leaked on exception paths, held during slow external calls inside a transaction, or a new slow query. Check active versus idle pool metrics, thread dumps and recently changed code, and ensure resources are closed with try-with-resources."
+],
+[
+"Debugging Backend Code",
+"H",
+"Debugging",
+"A cache stores user data under key 'user:' + id, but after deploying a new field some users get 500 errors deserializing cached objects. What happened and how do you roll out schema changes safely?",
+"stale cached format;serialization compatibility;versioned keys;tolerant reader",
+"Old entries in the cache were written in the previous format and the new code cannot deserialize them. Include a version in the key or value, make deserialization tolerant of missing fields, or flush or let the old keys expire during deployment."
+],
+[
+"Debugging Backend Code",
+"M",
+"Debugging",
+"A cron job intended to run daily at 02:30 local time skipped one day in March and ran twice one day in November. What is the most likely cause?",
+"daylight saving time;local time zone;UTC scheduling;nonexistent or repeated hour",
+"With a local time zone, 02:30 does not exist when clocks jump forward and occurs twice when they fall back. Schedule in UTC or use a scheduler that handles DST explicitly and make the job idempotent."
+],
+[
+"Debugging Backend Code",
+"H",
+"Debugging",
+"An endpoint builds SQL as \"SELECT * FROM orders WHERE status = '\" + status + \"' LIMIT \" + limit and works in tests but alerts fire in production. List the problems and fixes.",
+"string concatenation;SQL injection;parameterized query;validate limit",
+"Concatenating user input allows SQL injection through both status and limit. Use parameterized queries, whitelist status values, validate limit as a bounded integer and avoid SELECT * in production queries."
+],
+[
+"Data Modelling and Data Handling",
+"E",
+"Conceptual",
+"Why should you not store money as floating-point numbers, and what should you use instead?",
+"binary floating point error;integer minor units;decimal type;currency code",
+"Binary floats cannot represent many decimal fractions exactly, so 0.1 + 0.2 produces errors that accumulate. Store integer minor units such as cents or a fixed-precision DECIMAL together with a currency code, and define a rounding rule."
+],
+[
+"Data Modelling and Data Handling",
+"M",
+"Conceptual",
+"How should a backend store and transmit timestamps when users are in many time zones, and when do you store a local time instead?",
+"store UTC;ISO 8601;user time zone separate;future local events",
+"Store instants in UTC, transmit them as ISO 8601 with an offset, and convert to the user's zone only in presentation, keeping the IANA zone name in the profile. For future events like a 9:00 local meeting store the local time and zone so that DST rule changes do not shift it."
+],
+[
+"Data Modelling and Data Handling",
+"M",
+"Conceptual",
+"What problems appear when a backend handles text with Unicode, such as string length, case-insensitive comparison and database collation?",
+"UTF-8;code points versus bytes;normalization;collation",
+"A character may be several bytes or code points, so length limits and truncation can cut characters, and visually identical strings can differ unless normalized, for example to NFC. Use UTF-8 end to end, consistent collations and proper case folding for comparisons."
+],
+[
+"Data Modelling and Data Handling",
+"M",
+"Architecture",
+"Compare shared-schema, schema-per-tenant and database-per-tenant designs for a multi-tenant SaaS data model.",
+"tenant_id column;isolation;migration effort;noisy neighbour",
+"Shared schema with a tenant_id is cheapest and simplest to scale but needs strict query filtering or row-level security, whereas database-per-tenant gives the strongest isolation and per-tenant backup at higher operational cost. Schema-per-tenant sits between and makes migrations across many tenants harder."
+],
+[
+"Data Modelling and Data Handling",
+"M",
+"Problem Solving",
+"How would you model an order status that moves through created, paid, shipped, delivered and cancelled so invalid transitions cannot occur?",
+"state machine;allowed transitions;guard in one place;transition history",
+"Define explicit allowed transitions and enforce them in one domain service or with a conditional update such as UPDATE ... WHERE status = 'paid'. Record every transition with time and actor in a history table to support audits and debugging."
+],
+[
+"Data Modelling and Data Handling",
+"H",
+"Case Study",
+"A user requests deletion of their account under GDPR, but their data exists in the primary database, search index, cache, backups and analytics tables. How would you design the deletion process?",
+"data inventory;async deletion pipeline;anonymization;backup expiry",
+"Maintain a data map and run an idempotent deletion workflow that removes or anonymizes data in each store and tracks completion. Backups are handled by retention expiry with a record of the deletion so it is re-applied on restore, and legally required records such as invoices are retained with minimal data."
+],
+[
+"Data Modelling and Data Handling",
+"M",
+"Trade-off",
+"What are the trade-offs between storing an audit trail in a separate history table, using temporal tables, and event sourcing for tracking changes to a record?",
+"history table;temporal table;event sourcing;query complexity",
+"A history table written by triggers or application code is simple and queryable, temporal features give point-in-time queries built in, and event sourcing makes the log the source of truth at the cost of complexity. Choose based on whether you need only an audit or full replay ability."
+],
+[
+"Data Modelling and Data Handling",
+"E",
+"Conceptual",
+"What is the difference between a primary key, a unique constraint and a foreign key, and why enforce them in the database instead of only in application code?",
+"primary key;unique constraint;foreign key;integrity under concurrency",
+"A primary key uniquely identifies a row, a unique constraint prevents duplicates in other columns and a foreign key ensures referenced rows exist. The database enforces them atomically under concurrency and for every client, while application checks can race and be bypassed."
+],
+[
+"Concurrency and Language Runtimes",
+"M",
+"Conceptual",
+"What is the Python Global Interpreter Lock, and how does it affect CPU-bound versus IO-bound backend workloads?",
+"GIL;threads;multiprocessing;asyncio",
+"The GIL lets only one thread execute Python bytecode at a time, so threads do not speed up CPU-bound work but still help with IO since the lock is released while waiting. For CPU-bound tasks use multiple processes or native extensions, and for many connections use asyncio or threads."
+],
+[
+"Concurrency and Language Runtimes",
+"M",
+"Conceptual",
+"How do goroutines and channels in Go differ from OS threads, and how can a goroutine leak happen?",
+"lightweight scheduling;channels;blocked goroutine;context cancellation",
+"Goroutines are cheap, multiplexed onto a few OS threads by the Go scheduler, and communicate via channels. A leak occurs when a goroutine blocks forever on a channel nobody reads or writes, so pass a context and select on its Done channel to let it exit."
+],
+[
+"Concurrency and Language Runtimes",
+"H",
+"Conceptual",
+"In Java, what does the volatile keyword guarantee, and why is it not enough to make count++ thread-safe?",
+"visibility;happens-before;atomicity;AtomicInteger",
+"Volatile guarantees that writes are visible to other threads and prevents certain reordering, but count++ is a read-modify-write of several steps that is not atomic. Use AtomicInteger, synchronized or a lock."
+],
+[
+"Concurrency and Language Runtimes",
+"M",
+"Problem Solving",
+"Why can a lazily initialized singleton be unsafe in a multi-threaded server, and what are safer ways to create shared resources?",
+"check-then-act race;double initialization;eager initialization;lock or once",
+"Two threads can both see it as null and create two instances, or one can see a partially built object. Initialize eagerly at startup, or use language mechanisms such as a lock, sync.Once or an initialization holder."
+],
+[
+"Concurrency and Language Runtimes",
+"H",
+"Scenario",
+"A request handler spawns background tasks that use the request's database session, and occasionally crashes after the response was already returned. What is the cause and how should such work be structured?",
+"request lifecycle;closed session;task queue;own resources",
+"The request scope ended and its session or connection was closed or reused while the task still ran. Hand the work to a queue or give the task its own resources, passing only ids and data instead of request-scoped objects."
+],
+[
+"Concurrency and Language Runtimes",
+"M",
+"Conceptual",
+"How does cancellation work in async backend code, and why should a server stop work for a client that disconnected or a request whose deadline expired?",
+"cancellation token or context;wasted resources;cleanup;timeouts",
+"Propagate a cancellation signal such as a context or token that tasks check or are interrupted by, so abandoned requests release connections and CPU. Without it a slow downstream causes pile-ups of work whose results nobody uses."
+],
+[
+"Concurrency and Language Runtimes",
+"H",
+"Optimization",
+"What causes long garbage collection pauses in a JVM service, and what steps would you take to bring p99 latency down?",
+"heap size;allocation rate;GC choice;heap dump",
+"Large live sets, high allocation rates or an undersized heap trigger long full collections. Examine GC logs, reduce allocations, size the heap properly and consider a low-pause collector such as G1 or ZGC."
+],
+[
+"Resilience and Performance Engineering",
+"M",
+"Architecture",
+"What does graceful degradation mean for a product page whose recommendation service is down, and how would you implement it?",
+"fallbacks;timeouts;circuit breaker;feature criticality",
+"Core functionality continues while non-essential features fail softly, such as showing cached or generic recommendations. Implement short timeouts, circuit breakers and defaults, and classify dependencies as critical or optional."
+],
+[
+"Resilience and Performance Engineering",
+"M",
+"Conceptual",
+"What is chaos engineering, and how would you run a first experiment safely?",
+"steady state hypothesis;small blast radius;automated abort;observability",
+"State a hypothesis about steady-state metrics, inject a failure such as killing an instance or adding latency to a small slice of traffic, and observe whether the system holds. Start in staging or low-risk production with an abort switch and learn from the findings."
+],
+[
+"Resilience and Performance Engineering",
+"M",
+"Problem Solving",
+"Your service handles 500 requests per second on 4 instances, each at 60 percent CPU, and marketing expects double traffic. How would you do capacity planning?",
+"load testing;headroom;bottleneck identification;autoscaling",
+"Measure per-instance throughput at acceptable latency using load tests, include headroom for failure of one instance, and check downstream limits such as the database and connection pools. Doubling traffic likely needs about twice the instances, but the first bottleneck is often the database."
+],
+[
+"Resilience and Performance Engineering",
+"E",
+"Conceptual",
+"What is a cold start in serverless functions, and what can you do to reduce its impact?",
+"initialization time;provisioned concurrency;smaller package;connection reuse",
+"A new function instance must start its runtime and run initialization code before handling the first request, adding latency. Reduce it with smaller packages, lazy initialization, provisioned concurrency, and reuse of connections across invocations."
+],
+[
+"Resilience and Performance Engineering",
+"M",
+"Optimization",
+"An endpoint returns a 200 MB CSV export and the server runs out of memory. How would you redesign it?",
+"streaming response;cursor or chunked reads;backpressure;async export job",
+"Stream rows from a database cursor straight to the response in chunks instead of building the file in memory, respecting backpressure. For very large exports create an asynchronous job that writes to object storage and gives the user a link."
+],
+[
+"Resilience and Performance Engineering",
+"H",
+"Optimization",
+"What is request coalescing (single flight), and how does it help when many concurrent requests need the same expensive result?",
+"duplicate work;in-flight map;shared result;error propagation",
+"The first request for a key starts the computation and later requests for the same key wait for that result instead of repeating it, reducing load on the database or downstream service. Handle failure so waiters do not all fail permanently and bound the wait time."
+],
+[
+"Resilience and Performance Engineering",
+"M",
+"Trade-off",
+"What are the trade-offs of batching writes or API calls, for example bulk inserts versus single inserts, and how large should a batch be?",
+"round trips;latency versus throughput;partial failure;batch size limits",
+"Batching cuts network round trips and per-statement overhead, raising throughput, but increases latency for individual items and complicates partial failures. Pick a size that balances memory, transaction time and lock duration by measuring, often hundreds to a few thousand rows."
+],
+[
+"Testing and Code Quality",
+"E",
+"Conceptual",
+"What is the difference between a mock, a stub and a fake in tests, and when would you prefer a fake?",
+"test doubles;behaviour verification;in-memory fake;brittleness",
+"A stub returns canned answers, a mock also verifies interactions, and a fake is a working lightweight implementation such as an in-memory repository. Fakes make tests less brittle than heavily mocked ones because they test behaviour rather than call sequences."
+],
+[
+"Testing and Code Quality",
+"M",
+"Conceptual",
+"What is property-based testing and what kind of backend logic benefits most from it?",
+"generated inputs;invariants;shrinking;edge cases",
+"The framework generates many random inputs and checks that stated properties hold, then shrinks failing cases to a minimal example. It suits parsers, serialization round trips, pricing and sorting logic where invariants like decode(encode(x)) == x are clear."
+],
+[
+"Testing and Code Quality",
+"M",
+"Practical",
+"How do you manage test data for integration tests so tests stay independent and repeatable?",
+"isolation;transaction rollback or cleanup;factories;no shared state",
+"Create the data each test needs through factories or builders and isolate tests by rolling back a transaction, truncating tables or using unique tenants or schemas. Avoid shared fixtures and ordering dependencies so tests can run in parallel."
+],
+[
+"Testing and Code Quality",
+"M",
+"Conceptual",
+"Why can 100 percent line coverage still miss bugs, and what does mutation testing add?",
+"coverage measures execution;assertions quality;mutants;test strength",
+"Coverage only shows lines were executed, not that results were asserted correctly or edge cases tested. Mutation testing makes small code changes and checks whether tests fail, revealing weak tests."
+],
+[
+"Testing and Code Quality",
+"M",
+"Practical",
+"What should you look for when reviewing a pull request that adds a new database query to a hot endpoint?",
+"index usage;N+1;transaction scope;tests and rollout",
+"Check the query plan and indexes, row counts at production scale, that it does not run in a loop, that error handling and transactions are correct, and that metrics and tests exist. Consider rollout risk through feature flags and migration locks."
+],
+[
+"Delivery and Operations Practices",
+"M",
+"Production Incident",
+"What should a good blameless postmortem contain, and how do you make sure its action items actually reduce future incidents?",
+"timeline;root and contributing causes;action items with owners;blameless",
+"It includes impact, a timeline, detection and mitigation, contributing causes and what went well, focusing on system and process gaps rather than people. Action items need owners, deadlines and tracking, prioritizing prevention and faster detection."
+],
+[
+"Delivery and Operations Practices",
+"E",
+"Practical",
+"What is a runbook, and what should one contain for a service that pages the on-call engineer?",
+"alert meaning;diagnosis steps;mitigation;escalation",
+"A runbook explains what an alert means, how to check impact, concrete diagnosis commands and dashboards, known mitigations such as rollback or scaling, and who to escalate to. It should be kept up to date after incidents."
+],
+[
+"Delivery and Operations Practices",
+"M",
+"Security",
+"How would you rotate a database password used by many running services without downtime?",
+"dual credentials;secret manager;rolling reload;revoke old",
+"Create a second credential or user, store the new secret in a secret manager, roll services to pick it up and only then revoke the old credential. Automated rotation with dynamic short-lived credentials removes much of the manual risk."
+],
+[
+"Delivery and Operations Practices",
+"E",
+"Conceptual",
+"What does semantic versioning communicate for a shared library used by other backend services, and how do you handle a breaking change?",
+"major minor patch;breaking change;deprecation;changelog",
+"Major versions signal breaking changes, minor versions add backward compatible features and patches fix bugs. For a breaking change deprecate first, document migration steps and bump the major version."
+],
+[
+"Delivery and Operations Practices",
+"M",
+"Practical",
+"Why pin dependency versions with a lock file, and how do you keep dependencies updated without breaking production?",
+"reproducible builds;lock file;automated update PRs;test before merge",
+"A lock file makes builds reproducible and protects against surprise upgrades or malicious new releases. Use automated update tools to open small pull requests that pass tests and security scans before merging."
+],
+[
+"Delivery and Operations Practices",
+"M",
+"Scenario",
+"Application logs are filling the disk and costing a lot to store. How would you decide log levels, sampling and retention?",
+"log levels;sampling;retention tiers;cost and compliance",
+"Reduce noise by using appropriate levels, sampling high-volume debug and success logs, and dropping unneeded fields. Keep recent logs hot, archive older ones to cheap storage and set retention by compliance and debugging needs."
+],
+[
+"Delivery and Operations Practices",
+"H",
+"Architecture",
+"How would you design a safe schema or contract change process across 20 services owned by different teams using a shared event stream?",
+"schema registry;compatibility checks;consumer-driven tests;deprecation window",
+"Enforce compatibility rules in a schema registry in CI, add fields as optional, and avoid removing or repurposing fields until consumers have migrated. Use contract tests and deprecation windows with clear ownership of rollout."
+]
+]

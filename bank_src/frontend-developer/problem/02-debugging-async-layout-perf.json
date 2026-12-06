@@ -1,0 +1,362 @@
+[
+ [
+  "Type Coercion Puzzles",
+  "E",
+  "Problem Solving",
+  "Predict the results of [] + [], [] + {} and 1 + '2' - 1 in JavaScript. Walk through the conversion steps that produce each value.",
+  "ToPrimitive;string concatenation;numeric subtraction",
+  "[] + [] is '' because both arrays become empty strings; [] + {} is '[object Object]'; 1 + '2' is '12' via concatenation and '12' - 1 is 11 because minus forces numeric conversion."
+ ],
+ [
+  "Type Coercion Puzzles",
+  "E",
+  "Debugging",
+  "This check wrongly rejects a valid quantity: if (!qty) { showError(); } when the user enters 0. Why does it fail, and how would you rewrite the guard?",
+  "falsy values;nullish check;explicit comparison",
+  "0 is falsy so !qty is true; test qty === undefined || qty === null (or qty == null) or use Number.isNaN for invalid numbers instead of relying on truthiness."
+ ],
+ [
+  "Type Coercion Puzzles",
+  "M",
+  "Problem Solving",
+  "Explain why 0.1 + 0.2 === 0.3 is false and implement a safe money-sum helper for prices like 19.99 and 5.01 that returns exact cents.",
+  "IEEE 754 doubles;epsilon comparison;integer cents",
+  "Binary doubles cannot represent 0.1 or 0.2 exactly, giving 0.30000000000000004; work in integer cents (Math.round(x*100)) and divide at display time, or compare with a tolerance."
+ ],
+ [
+  "Type Coercion Puzzles",
+  "M",
+  "Problem Solving",
+  "What do [1,2,3].map(parseInt) and ['10','10','10'].map(Number) return, and why does the first produce surprising output?",
+  "callback arguments;radix parameter;NaN",
+  "map passes (value, index, array) so parseInt gets the index as radix, giving [1, NaN, NaN]; Number ignores extra arguments and returns [10,10,10]."
+ ],
+ [
+  "Type Coercion Puzzles",
+  "M",
+  "Problem Solving",
+  "Evaluate [] == ![], null == 0, null >= 0 and undefined == null. Explain the abstract equality rules that make these results appear inconsistent.",
+  "abstract equality;relational operators;null and undefined",
+  "[] == ![] is true (false becomes 0, [] becomes ''->0); null == 0 is false because null only loosely equals undefined; null >= 0 is true since relational comparison converts null to 0; undefined == null is true."
+ ],
+ [
+  "Type Coercion Puzzles",
+  "H",
+  "Problem Solving",
+  "Given const o = { valueOf(){return 42}, toString(){return 'hi'} }, what do `${o}`, o + '', o * 2 and String(o) return? What changes with Symbol.toPrimitive?",
+  "valueOf versus toString;hint argument;Symbol.toPrimitive",
+  "Template literal and String(o) use the string hint so 'hi'; o + '' uses the default hint so valueOf gives '42'; o * 2 is 84; defining [Symbol.toPrimitive](hint) overrides all of them."
+ ],
+ [
+  "Async Output Puzzles",
+  "M",
+  "Problem Solving",
+  "Predict the exact output order and explain it:\nconsole.log('a');\nsetTimeout(()=>console.log('b'),0);\nPromise.resolve().then(()=>console.log('c')).then(()=>console.log('d'));\nqueueMicrotask(()=>console.log('e'));\nconsole.log('f');",
+  "microtask queue;macrotask;FIFO ordering",
+  "Output is a f c e d b: sync code first, then microtasks in enqueue order (c, e, then d which was queued after c ran), then the timer callback b."
+ ],
+ [
+  "Async Output Puzzles",
+  "M",
+  "Problem Solving",
+  "What does this log and why?\nasync function one(){ console.log(1); await two(); console.log(2); }\nasync function two(){ console.log(3); }\none(); Promise.resolve().then(()=>console.log(4)); console.log(5);",
+  "async function sync prefix;await continuation;microtask order",
+  "Prints 1 3 5 2 4: the body runs synchronously until await, the continuation is queued as a microtask before the then callback, so 2 precedes 4."
+ ],
+ [
+  "Async Output Puzzles",
+  "H",
+  "Problem Solving",
+  "Why does this loop print 'done' only after about 3 seconds instead of 1, and how would you restructure it?\nconst ids=[1,2,3];\nfor (const id of ids) { await delay(1000); log(id); }\nlog('done');",
+  "sequential await;Promise.all;independent tasks",
+  "Each await pauses the loop so delays add up to 3s; starting all promises first with Promise.all(ids.map(id => delay(1000).then(() => log(id)))) overlaps them for about 1s, if order of side effects does not matter."
+ ],
+ [
+  "Async Output Puzzles",
+  "M",
+  "Problem Solving",
+  "What happens here and what is the output?\nnew Promise((res,rej)=>{ res('ok'); rej(new Error('x')); console.log('after'); }).then(console.log).catch(()=>console.log('caught'));",
+  "promise settles once;executor runs synchronously;ignored rejection",
+  "Prints 'after' then 'ok': the executor runs synchronously, the first settle call wins, and the later reject is ignored so catch never runs."
+ ],
+ [
+  "Async Output Puzzles",
+  "H",
+  "Problem Solving",
+  "Predict the output and explain the extra ticks:\nPromise.resolve().then(()=>{ console.log(1); return Promise.resolve(2); }).then(console.log);\nPromise.resolve().then(()=>console.log(3)).then(()=>console.log(4)).then(()=>console.log(5));",
+  "returning a promise from then;thenable adoption;extra microtask ticks",
+  "Output is 1 3 4 5 2: returning a promise from a then handler costs additional microtask ticks to adopt its state, so the second chain advances first and 2 prints last."
+ ],
+ [
+  "Async Output Puzzles",
+  "E",
+  "Debugging",
+  "This function should return the user's name but the caller gets undefined:\nfunction getName(){ fetch('/api/me').then(r=>r.json()).then(u=>{ return u.name; }); }\nconst n = getName();\nFix it.",
+  "missing return;promise chaining;async await",
+  "getName never returns the promise chain and the value is asynchronous; return the chain (or make it async and await), then have callers await getName()."
+ ],
+ [
+  "Async Output Puzzles",
+  "H",
+  "Problem Solving",
+  "Why does the second try/catch miss the error, and how do you handle it?\ntry { setTimeout(()=>{ throw new Error('boom'); }, 0); } catch(e){ console.log('caught'); }",
+  "call stack unwinding;async error handling;global handlers",
+  "The callback runs later from the event loop when the try block has already exited, so nothing catches it; put try/catch inside the callback, use promises or async/await, or listen for window error events."
+ ],
+ [
+  "Debugging Broken Snippets",
+  "E",
+  "Debugging",
+  "A button list logs the same index for every button:\nfor (var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ console.log(i); }); }\nExplain the bug and fix it without changing the loop to forEach.",
+  "var function scope;closure capture;let block binding",
+  "var i is shared and equals btns.length after the loop; use let i so each iteration gets its own binding, or wrap the handler in an IIFE or bind i."
+ ],
+ [
+  "Debugging Broken Snippets",
+  "M",
+  "Debugging",
+  "Users report the page counter never updates after the first click:\nconst Counter = () => { let n = 0; return <button onClick={()=>{ n++; }}>{n}</button>; }\nWhat is wrong and what is the fix?",
+  "local variable not state;re-render trigger;useState",
+  "A plain local variable resets on each render and changing it does not schedule a re-render; store the count with useState and call the setter, e.g. setN(n => n + 1)."
+ ],
+ [
+  "Debugging Broken Snippets",
+  "M",
+  "Debugging",
+  "This Array method call mutates the original unexpectedly:\nconst sorted = items.sort((a,b)=>a.price-b.price);\nShow how this causes a bug with React state and give two safe alternatives.",
+  "in-place sort;state mutation;toSorted or copy",
+  "sort mutates and returns the same array, so state references stay equal and the UI may not update; use [...items].sort(...) or items.toSorted(...)."
+ ],
+ [
+  "Debugging Broken Snippets",
+  "M",
+  "Debugging",
+  "Why does this throw 'Cannot read properties of undefined (reading name)' for some users?\nconst city = user.profile.address.city; const first = users.find(u=>u.id===id).name;\nList defensive fixes and when each is appropriate.",
+  "optional chaining;nullish coalescing;validate API data",
+  "Intermediate values may be missing and find can return undefined; use user?.profile?.address?.city and users.find(...)?.name with defaults, but validate or type the API data instead of silencing real bugs."
+ ],
+ [
+  "Debugging Broken Snippets",
+  "M",
+  "Debugging",
+  "A debounced search handler created inside a component fires on every keystroke:\nfunction Search(){ const onChange = debounce(e => query(e.target.value), 300); return <input onChange={onChange}/>; }\nWhy is debounce ineffective?",
+  "new function each render;stable reference;useMemo or useRef",
+  "Each render creates a new debounced function with its own timer so earlier timers are never cancelled; create it once with useMemo/useRef (or useCallback) and clean it up on unmount."
+ ],
+ [
+  "Debugging Broken Snippets",
+  "H",
+  "Debugging",
+  "Find the bug in this event listener cleanup:\nuseEffect(()=>{ window.addEventListener('resize', ()=>setW(innerWidth)); return ()=>window.removeEventListener('resize', ()=>setW(innerWidth)); },[]);",
+  "function identity;listener leak;effect cleanup",
+  "removeEventListener needs the same function reference, but each arrow is a new function so the listener is never removed and leaks; store the handler in a const and pass it to both calls."
+ ],
+ [
+  "Debugging Broken Snippets",
+  "H",
+  "Debugging",
+  "This loop crashes the tab with a large input:\nfunction sumTo(n){ return n === 0 ? 0 : n + sumTo(n-1); }\nsumTo(200000)\nExplain the failure and give two fixes.",
+  "call stack limit;iteration;closed-form formula",
+  "Each call adds a stack frame so deep recursion throws RangeError; use a loop or the formula n*(n+1)/2, or a trampoline since JavaScript engines do not guarantee tail-call optimization."
+ ],
+ [
+  "CSS Layout Debugging",
+  "E",
+  "Debugging",
+  "A child with height: 100% inside a parent with only min-height: 400px does not fill the parent. Why, and how would you make it fill?",
+  "percentage height resolution;min-height;flex or grid stretch",
+  "Percentage heights need a parent with a definite height, and min-height does not count; make the parent a flex or grid container so the child stretches, or give the parent an explicit height."
+ ],
+ [
+  "CSS Layout Debugging",
+  "M",
+  "Debugging",
+  "Three inline-block cards with 33.33% width each wrap onto two lines despite totalling 100%. What causes it and what are three fixes?",
+  "whitespace between inline elements;flex;font-size zero",
+  "Whitespace between inline-block elements adds a few pixels so the total exceeds 100%; use display:flex or grid, remove the whitespace, or calc widths accounting for the gap."
+ ],
+ [
+  "CSS Layout Debugging",
+  "M",
+  "Debugging",
+  "A modal overlay uses position: fixed; inset: 0 but scrolls with the page and is offset inside one wrapper. Which ancestor property causes it?",
+  "containing block;transform on ancestor;fixed positioning",
+  "An ancestor with transform, filter, perspective or contain makes itself the containing block for fixed descendants; remove that property or render the modal in a portal at the body level."
+ ],
+ [
+  "CSS Layout Debugging",
+  "M",
+  "Debugging",
+  "In a flex row, the text inside a card with flex: 1 is not truncated with ellipsis even though overflow: hidden; text-overflow: ellipsis; white-space: nowrap is set. What is missing?",
+  "min-width auto;flex item shrink;ellipsis requirements",
+  "Flex items default to min-width: auto so they will not shrink below their content; add min-width: 0 (or overflow hidden on the flex item itself) so the text can truncate."
+ ],
+ [
+  "CSS Layout Debugging",
+  "H",
+  "Problem Solving",
+  "Build a holy-grail layout in CSS Grid: fixed 240px sidebar, fluid main area, header and footer spanning both, where the footer stays at the viewport bottom on short content. Write the key CSS.",
+  "grid-template-columns;grid-template-rows;min-height 100dvh",
+  "Use body {display:grid; min-height:100dvh; grid-template: 'h h' auto 'n m' 1fr 'f f' auto / 240px 1fr} and assign grid-area names, so the 1fr row absorbs spare height."
+ ],
+ [
+  "CSS Layout Debugging",
+  "H",
+  "Debugging",
+  "A sticky sidebar with position: sticky; top: 0 never sticks inside a two-column grid. The sidebar fills the full row height. What is the fix?",
+  "sticky containing block;align-self;stretch",
+  "The item is as tall as its container so it has no room to move; set align-self: start so it sizes to content and can stick within the grid area, and check no ancestor has overflow other than visible."
+ ],
+ [
+  "DOM and Rendering Performance",
+  "E",
+  "Optimization",
+  "This loop reads offsetHeight and writes style.height for 1000 elements and is very slow:\nfor (const el of els){ el.style.height = el.offsetHeight*2 + 'px'; }\nWhy, and how do you fix it?",
+  "layout thrashing;batch reads then writes;forced reflow",
+  "Interleaving reads and writes forces a synchronous layout each iteration; read all heights first into an array, then write them all, or use requestAnimationFrame to batch."
+ ],
+ [
+  "DOM and Rendering Performance",
+  "M",
+  "Optimization",
+  "You append 5000 list items with ul.innerHTML += '<li>..</li>' inside a loop. Explain why this is slow and show a faster approach.",
+  "repeated parsing;DocumentFragment;single DOM write",
+  "+= re-serializes and re-parses the whole list each iteration and destroys existing nodes; build the HTML string or a DocumentFragment once and insert it in a single operation."
+ ],
+ [
+  "DOM and Rendering Performance",
+  "M",
+  "Optimization",
+  "A scroll listener computes element positions with getBoundingClientRect on every event and the page stutters. Give two improvements.",
+  "passive listener;requestAnimationFrame throttling;IntersectionObserver",
+  "Throttle work to once per frame with requestAnimationFrame and mark the listener passive, or replace position polling with IntersectionObserver that reports visibility asynchronously."
+ ],
+ [
+  "DOM and Rendering Performance",
+  "M",
+  "Optimization",
+  "One click handler is attached to each of 2000 table rows via a loop. Propose a better design and write the handler that finds the clicked row's id.",
+  "event delegation;event.target.closest;dataset",
+  "Attach a single listener on the table body and use e.target.closest('tr[data-id]') to find the row and read dataset.id, which also works for rows added later and uses less memory."
+ ],
+ [
+  "DOM and Rendering Performance",
+  "H",
+  "Optimization",
+  "Chrome DevTools shows a 400ms long task when rendering 50,000 search results. Compare windowing, chunking with requestIdleCallback and pagination for fixing it.",
+  "virtualization;time slicing;trade-offs",
+  "Windowing renders only visible rows and keeps DOM small (best for scrolling lists); chunked rendering keeps the main thread responsive but still grows the DOM; pagination avoids the cost but changes the UX."
+ ],
+ [
+  "DOM and Rendering Performance",
+  "H",
+  "Optimization",
+  "A bundle report shows moment.js with all locales and lodash in full ship in the main chunk. List concrete steps to cut the initial JavaScript with expected effects.",
+  "tree shaking;code splitting;lighter dependencies",
+  "Switch to modular imports or date-fns/dayjs, import specific lodash functions or native methods, lazy-load rare routes and libraries with dynamic import, and verify results with a bundle analyzer."
+ ],
+ [
+  "Trees Graphs and Stacks",
+  "E",
+  "Algorithmic Reasoning",
+  "Check whether the string '{[()]}' is balanced but '([)]' is not. Which data structure do you use, and what is the time and space complexity?",
+  "stack;matching brackets;O(n)",
+  "Push opening brackets and on each closing bracket pop and compare to the matching opener; return true only if the stack is empty at the end, O(n) time and O(n) space."
+ ],
+ [
+  "Trees Graphs and Stacks",
+  "M",
+  "Coding",
+  "Given a DOM-like tree {tag:'div',children:[...]}, write getDepth(node) returning the maximum nesting depth, and show how to do it without recursion.",
+  "tree traversal;DFS;explicit stack or BFS levels",
+  "Recursive version returns 1 + max of children depths; iteratively use a stack of [node, depth] pairs or BFS level counting, O(n) time."
+ ],
+ [
+  "Trees Graphs and Stacks",
+  "M",
+  "Coding",
+  "Write a function that finds all elements matching a selector-like predicate in a DOM subtree in document order, like a tiny querySelectorAll, using depth-first traversal.",
+  "pre-order DFS;children iteration;predicate callback",
+  "Visit the node, test the predicate, then recurse over children in order (or use an explicit stack pushing children reversed); O(n) over subtree size."
+ ],
+ [
+  "Trees Graphs and Stacks",
+  "M",
+  "Algorithmic Reasoning",
+  "Build a level-order traversal of a binary tree returning [[3],[9,20],[15,7]] for the tree 3,(9),(20,(15),(7)). Which structure drives it and what is the complexity?",
+  "BFS;queue;level size",
+  "Use a queue and process level by level by capturing the queue length at the start of each level; O(n) time, O(width) space, and use an index pointer rather than shift for O(1) dequeues."
+ ],
+ [
+  "Trees Graphs and Stacks",
+  "H",
+  "Algorithmic Reasoning",
+  "Given courses 4 and prerequisites [[1,0],[2,0],[3,1],[3,2]], decide whether all courses can be completed and output one valid order. Explain cycle detection.",
+  "topological sort;in-degree;Kahn algorithm",
+  "Build the graph, queue nodes with in-degree 0, pop and decrement neighbors; if all nodes are output there is no cycle (for example 0,1,2,3), else a cycle exists; O(V+E)."
+ ],
+ [
+  "Trees Graphs and Stacks",
+  "M",
+  "Coding",
+  "Count the islands in a grid of '1' land and '0' water such as [['1','1','0'],['0','1','0'],['0','0','1']] (answer 2). Implement it and mention how to avoid a separate visited array.",
+  "flood fill;DFS BFS;in-place marking",
+  "Scan cells and on each unvisited land cell flood fill its neighbors, marking visited by overwriting with '0'; O(rows*cols) time, with DFS depth worst case O(rows*cols) so BFS or an explicit stack is safer."
+ ],
+ [
+  "Trees Graphs and Stacks",
+  "H",
+  "Algorithmic Reasoning",
+  "Implement a min stack with push, pop, top and getMin all in O(1), and explain what extra state you store and why a single min variable is not enough.",
+  "auxiliary stack;constant time;pop invalidates min",
+  "Keep a second stack (or store pairs) tracking the minimum at each depth so popping restores the previous minimum; a single variable cannot recover the old minimum after popping."
+ ],
+ [
+  "Browser Utility Implementations",
+  "M",
+  "Coding",
+  "Implement throttle(fn, wait) so fn runs at most once per wait ms with the first call executing immediately and the last trailing call not lost. Describe the state you keep.",
+  "timestamps;trailing call;timer handle",
+  "Track last run time and a pending timer: run immediately if enough time passed, otherwise schedule one trailing call with the latest arguments; clear timers on cancel."
+ ],
+ [
+  "Browser Utility Implementations",
+  "M",
+  "Coding",
+  "Write a tiny pub/sub store createStore(initial) with getState, setState(partial) and subscribe(listener) that returns an unsubscribe function, and explain how to avoid iterating a changing listener list.",
+  "observer pattern;unsubscribe closure;listener snapshot",
+  "Keep state and a Set of listeners; setState merges and notifies a copy of the listener set so unsubscribes during notification do not break iteration; subscribe returns () => listeners.delete(fn)."
+ ],
+ [
+  "Browser Utility Implementations",
+  "M",
+  "Coding",
+  "Write sleep(ms) and then a timeout(promise, ms) wrapper that rejects if the promise is not settled in time. How do you avoid leaving a timer running?",
+  "Promise.race;setTimeout clearTimeout;rejection with error",
+  "timeout returns Promise.race([promise, new Promise((_, rej) => id = setTimeout(() => rej(new Error('timeout')), ms))]) and clears the timer in finally so it does not keep running."
+ ],
+ [
+  "Browser Utility Implementations",
+  "H",
+  "Coding",
+  "Implement a fetch wrapper that de-duplicates identical in-flight GET requests so ten simultaneous calls to the same URL trigger one network request. How do you clean up the cache?",
+  "in-flight promise map;shared promise;cleanup on settle",
+  "Store the pending promise in a Map keyed by URL, return it for repeat calls, and delete the entry in finally; clone the response per consumer since a body can be read once."
+ ],
+ [
+  "Browser Utility Implementations",
+  "M",
+  "Coding",
+  "Write a function parseQuery('?a=1&b=two&a=3&c=%20x') returning {a:['1','3'], b:'two', c:' x'}. Which built-in could replace most of it?",
+  "URLSearchParams;percent decoding;repeated keys",
+  "Iterate URLSearchParams entries, decoding is automatic, and collect repeated keys into arrays; new URLSearchParams(str) handles '+' and percent-encoding so manual splitting is unnecessary."
+ ],
+ [
+  "Browser Utility Implementations",
+  "H",
+  "Coding",
+  "Implement promisify(fn) for a Node-style callback API fn(arg, cb) where cb(err, result), keeping this context and rejecting on err. What breaks with multi-argument callbacks?",
+  "wrapper returning promise;error-first callback;this binding",
+  "Return (...args) => new Promise((res, rej) => fn.call(this, ...args, (err, val) => err ? rej(err) : res(val))); callbacks with several result values lose extras unless you resolve with an array."
+ ]
+]

@@ -1,0 +1,634 @@
+[
+[
+"Tech: CSS",
+"M",
+"Conceptual",
+"How does a transformed parent create a new stacking context, and what does that do to the z-index of its children?",
+"stacking context;transform;z-index scope",
+"A transform (other than none) makes the element a stacking context, so its children's z-index values only compete inside it and can never rise above siblings of the parent that sit higher in the outer context."
+],
+[
+"Tech: CSS",
+"E",
+"Conceptual",
+"What is the practical difference between rem, em and px for font sizing, and which would you pick to respect user browser settings?",
+"rem vs em;px;user font preferences",
+"rem scales from the root font size and em from the parent, while px is fixed; rem (or em) respects a user's larger default font size, so it is the better accessible choice."
+],
+[
+"Tech: CSS",
+"M",
+"Conceptual",
+"How do CSS custom properties differ from Sass variables, and where does that difference matter at runtime?",
+"custom properties;Sass compile time;cascade and inheritance",
+"Sass variables are replaced at compile time, whereas custom properties live in the cascade, inherit, and can be changed by JavaScript or media queries at runtime, which makes theming such as dark mode possible."
+],
+[
+"Tech: CSS",
+"H",
+"Conceptual",
+"When would you choose container queries over media queries, and what must you declare on the parent for them to work?",
+"container queries;container-type;component-level responsiveness",
+"Container queries let a component adapt to the width of its container instead of the viewport, which suits reusable cards in different layouts; the parent needs container-type (for example inline-size) set."
+],
+[
+"Tech: CSS",
+"M",
+"Conceptual",
+"Two rules target one link: '.card a:hover' and 'nav .link'. How is the winner chosen, and how do cascade layers change the answer?",
+"specificity;source order;cascade layers",
+"The higher specificity wins and equal specificity falls back to source order; with @layer, a rule in a later layer beats an earlier layer regardless of specificity (for normal declarations)."
+],
+[
+"Tech: CSS",
+"E",
+"Conceptual",
+"What does box-sizing: border-box change about how an element's width is calculated?",
+"box model;border-box;padding and border",
+"With border-box the declared width includes padding and border, so the content box shrinks to fit, which makes sizing columns with padding far more predictable than the default content-box."
+],
+[
+"Tech: JS",
+"M",
+"Conceptual",
+"What is a closure, and how can one cause a memory leak in a long-lived event handler?",
+"closure;retained scope;listener cleanup",
+"A closure keeps access to its enclosing scope's variables; if a handler that closes over large objects stays attached to a long-lived element and is never removed, those objects cannot be garbage collected."
+],
+[
+"Tech: JS",
+"M",
+"Conceptual",
+"How does the value of 'this' differ between a regular function and an arrow function when you pass a class method as a callback?",
+"this binding;arrow functions;bind",
+"A regular function gets 'this' from how it is called, so a detached method loses its instance; an arrow function captures 'this' lexically, so it keeps the instance unless you bind the method."
+],
+[
+"Tech: JS",
+"E",
+"Conceptual",
+"What is the difference between == and ===, and which coercion surprise would you warn a junior colleague about?",
+"loose vs strict equality;type coercion;falsy values",
+"=== compares without coercion while == coerces types; for example 0 == '' and null == undefined are true, and '0' == false is true, so === is the safer default."
+],
+[
+"Tech: JS",
+"M",
+"Practical",
+"How do Promise.all, Promise.allSettled and Promise.race differ, and which would you use for a dashboard that loads six independent widgets?",
+"Promise.all;allSettled;race",
+"all rejects on the first failure, allSettled waits for everything and reports each outcome, and race settles with the first result; allSettled suits independent widgets so one failure does not blank the page."
+],
+[
+"Tech: JS",
+"E",
+"Conceptual",
+"What is event delegation, and how does event.target differ from event.currentTarget?",
+"event delegation;bubbling;target vs currentTarget",
+"Delegation attaches one listener to a parent and relies on bubbling to handle child events; target is the element actually clicked, while currentTarget is the element the listener is attached to."
+],
+[
+"Tech: JS",
+"H",
+"Conceptual",
+"How does prototypal inheritance work in JavaScript, and what does the class keyword really do under the hood?",
+"prototype chain;class syntax;Object.create",
+"Objects delegate failed property lookups up the prototype chain; class is syntactic sugar over constructor functions and prototypes, adding stricter semantics such as required new and non-enumerable methods."
+],
+[
+"Tech: React",
+"E",
+"Conceptual",
+"What does the dependency array of useEffect control, and what bug appears if an effect reads a value that you left out of it?",
+"dependency array;stale closure;effect re-run",
+"The array decides when the effect re-runs; omitting a value it reads leaves a stale closure so the effect uses an old value, which the exhaustive-deps lint rule is designed to catch."
+],
+[
+"Tech: React",
+"M",
+"Trade-off",
+"When does useMemo genuinely help, and when is it premature optimisation that makes code worse?",
+"useMemo;referential equality;measurement",
+"It helps for genuinely expensive computations or to keep a stable reference passed to memoised children; for cheap work it adds comparison cost and noise, so profile first."
+],
+[
+"Tech: React",
+"H",
+"Conceptual",
+"How does React's reconciliation decide whether to update or remount a component, and how do element type and key influence that?",
+"reconciliation;element type;key",
+"If the element type and key at a position match the previous render, React updates the instance and keeps state; a different type or key unmounts and remounts it, which resets its state."
+],
+[
+"Tech: React",
+"E",
+"Conceptual",
+"What is the difference between controlled and uncontrolled inputs, and when would you deliberately choose an uncontrolled one?",
+"controlled input;uncontrolled input;refs",
+"A controlled input's value is held in React state and updated on change, while an uncontrolled one keeps its value in the DOM and is read through a ref; uncontrolled suits simple forms or file inputs where per-keystroke state is unnecessary."
+],
+[
+"Tech: React",
+"M",
+"Conceptual",
+"How do error boundaries work in React, and which kinds of errors do they not catch?",
+"error boundary;render errors;async errors",
+"An error boundary catches errors thrown while rendering, in lifecycle methods and constructors of its children and shows a fallback UI; it does not catch event handler, asynchronous or server-side rendering errors, or errors in itself."
+],
+[
+"Tech: Accessibility",
+"M",
+"Conceptual",
+"What are aria-live regions for, and when would you choose polite over assertive?",
+"aria-live;polite vs assertive;status messages",
+"They make screen readers announce dynamic content changes; polite waits until the user is idle and fits status messages, while assertive interrupts and should be reserved for urgent errors."
+],
+[
+"Tech: Accessibility",
+"E",
+"Practical",
+"Why should you never remove the default focus outline with outline: none, and what should you do if the design dislikes it?",
+"focus indicator;keyboard users;focus-visible",
+"Keyboard users rely on the focus indicator to know where they are; replace it with a clear custom style, ideally with :focus-visible, rather than removing it."
+],
+[
+"Tech: Performance",
+"M",
+"Conceptual",
+"Describe the critical rendering path and how a render-blocking script in the head affects it.",
+"critical rendering path;DOM and CSSOM;render blocking",
+"The browser builds the DOM and CSSOM, combines them into a render tree, then lays out and paints; a synchronous script in the head pauses HTML parsing and delays first paint until it is fetched and run."
+],
+[
+"Tech: Performance",
+"E",
+"Conceptual",
+"What is the difference between the async and defer attributes on a script tag?",
+"async;defer;execution order",
+"Both download without blocking parsing; async runs as soon as it arrives in any order, while defer waits until parsing finishes and preserves document order."
+],
+[
+"Tech: Performance",
+"H",
+"Conceptual",
+"How does HTTP validation caching with ETag and Cache-Control: no-cache differ from max-age?",
+"ETag;no-cache;max-age;304",
+"max-age lets the browser reuse a response without asking the server until it expires, whereas no-cache means it must revalidate with the ETag each time and gets a cheap 304 if nothing changed."
+],
+[
+"Tech: Performance",
+"M",
+"Optimization",
+"What does list virtualisation do for a table with 10,000 rows, and which features does it complicate?",
+"virtualisation;DOM size;scroll and accessibility",
+"It renders only the rows near the viewport, keeping the DOM small and scrolling fast, but it complicates find-in-page, variable row heights, keyboard navigation and screen reader row counts."
+],
+[
+"Tech: Security",
+"M",
+"Security",
+"What is CORS, and why does the browser send a preflight OPTIONS request before a PUT with a JSON body?",
+"CORS;preflight;non-simple request",
+"CORS is the browser mechanism that lets servers permit cross-origin reads; PUT and a JSON content type are not simple requests, so the browser first asks via OPTIONS whether the method and headers are allowed."
+],
+[
+"Tech: Security",
+"H",
+"Security",
+"How does a Content Security Policy limit XSS damage, and why is 'unsafe-inline' discouraged?",
+"CSP;script-src;nonces",
+"CSP restricts which sources scripts may load from so injected scripts are blocked; 'unsafe-inline' re-allows inline script and defeats most of that protection, so nonces or hashes are preferred."
+],
+[
+"Tech: TypeScript",
+"M",
+"Conceptual",
+"What is the difference between an interface and a type alias in TypeScript, and when does declaration merging matter?",
+"interface;type alias;declaration merging",
+"Interfaces can be extended and merged by redeclaring them, which is useful for augmenting library types, while type aliases can express unions and mapped types but cannot be merged."
+],
+[
+"Tech: TypeScript",
+"E",
+"Conceptual",
+"How does the unknown type differ from any, and why prefer unknown for data coming from fetch?",
+"unknown;any;type narrowing",
+"any disables type checking, whereas unknown forces you to narrow the value (for example with a type guard or schema validation) before use, so it keeps unsafe data from spreading silently."
+],
+[
+"Tech: TypeScript",
+"M",
+"Coding",
+"How would you type a function that returns the first element of any array while preserving the element type?",
+"generics;type inference;undefined handling",
+"Use a generic such as function first<T>(items: T[]): T | undefined so the return type follows the array's element type and the empty-array case is honest."
+],
+[
+"Intro & Motivation",
+"E",
+"Conceptual",
+"Give us a two-minute walk through your background and the thread that leads you to this frontend role.",
+"background;motivation;role fit",
+"A strong answer is a concise story linking education and projects to frontend work and to what this team builds, rather than a recitation of the resume."
+],
+[
+"Growth & Feedback",
+"M",
+"Conceptual",
+"Tell us about a time you had to learn a tool entirely on your own to finish a deliverable.",
+"self-learning;resourcefulness;outcome",
+"A good answer names the tool, how the candidate structured learning (docs, small experiments, asking questions), and the concrete result delivered."
+],
+[
+"Intro & Motivation",
+"E",
+"Conceptual",
+"What kind of engineering culture helps you do your best work, and what would make you struggle?",
+"team culture;self-awareness;fit",
+"A good answer is specific (for example code review, clear ownership, room to ask questions) and honest about environments that would not suit them without sounding rigid."
+],
+[
+"Teamwork",
+"M",
+"Conceptual",
+"A stakeholder says 'make it pop' with no further detail. How do you turn that comment into work you can deliver?",
+"clarifying questions;feedback;iteration",
+"Ask what outcome they want, show two or three quick visual options, agree on concrete changes and confirm before building, instead of guessing."
+],
+[
+"Teamwork",
+"M",
+"Conceptual",
+"Describe a disagreement over implementation with a teammate and how you reached a decision.",
+"conflict resolution;listening;evidence",
+"A strong answer shows listening, comparing options against shared criteria or a small prototype, and committing to the outcome without resentment."
+],
+[
+"Growth & Feedback",
+"E",
+"Conceptual",
+"How do you keep up with the fast-moving frontend ecosystem without chasing every trend?",
+"learning habits;filtering;fundamentals",
+"Good answers mention a few trusted sources, building small experiments, and prioritising fundamentals and tools relevant to the work over novelty."
+],
+[
+"Work Style",
+"M",
+"Conceptual",
+"If you joined a codebase with no documentation, what would you do in your first week?",
+"onboarding;exploration;documentation",
+"Run the app, trace one feature end to end, ask targeted questions, and write down what is learned as notes or a README improvement."
+],
+[
+"Work Style",
+"E",
+"Conceptual",
+"How do you manage your time when college deadlines and a project overlap?",
+"time management;prioritisation;communication",
+"Break work into dated tasks, rank by deadline and impact, protect focused blocks and warn stakeholders early if something has to slip."
+],
+[
+"Growth & Feedback",
+"E",
+"Conceptual",
+"What is your biggest weakness as a developer today, and what are you doing about it?",
+"self-awareness;real weakness;improvement plan",
+"An honest, real weakness with concrete steps already taken and progress shown is stronger than a disguised strength."
+],
+[
+"Work Style",
+"M",
+"Conceptual",
+"How would you react if a bug you shipped reached real users?",
+"ownership;incident response;learning",
+"Acknowledge it, help triage and fix or roll back quickly, communicate clearly, then add a test or check so the same bug cannot recur without blaming others."
+],
+[
+"Intro & Motivation",
+"M",
+"Conceptual",
+"Why should we hire you over a candidate with more years of experience?",
+"self-presentation;strengths;evidence",
+"Give evidence such as projects, learning speed and fundamentals, link them to the team's needs, and stay respectful rather than disparaging others."
+],
+[
+"Teamwork",
+"H",
+"Conceptual",
+"How do you give constructive code review feedback to someone more senior than you?",
+"code review;respect;questions over demands",
+"Phrase comments as specific, evidence-backed questions or suggestions about the code, not the person, and separate blocking issues from preferences."
+],
+[
+"Project: Architecture",
+"M",
+"Project Discussion",
+"How did you decide between a single-page app and server-rendered pages for your project, and what trade-off bit you later?",
+"SPA vs SSR;SEO and load time;trade-off",
+"A good answer states the factors considered (SEO, first load, interactivity), the choice made, and one honest downside experienced afterwards."
+],
+[
+"Project: Architecture",
+"M",
+"Project Discussion",
+"How did you structure routing in your project, and how did you protect pages that need a logged-in user?",
+"routing;route guards;redirects",
+"Explain the route layout, the guard or wrapper that checks auth state, and how redirects and the return-to URL were handled."
+],
+[
+"Project: Architecture",
+"M",
+"Project Discussion",
+"Which third-party library in your project would you remove today, and what would you replace it with?",
+"dependency cost;alternatives;maintenance",
+"A strong answer names a specific library, its cost (size, complexity, maintenance) and a lighter native or alternative solution."
+],
+[
+"Project: Architecture",
+"H",
+"Project Discussion",
+"Describe a component in your project that grew too large and the signals that told you to split it.",
+"component size;separation of concerns;refactoring",
+"Mention symptoms such as many props, mixed data fetching and presentation, hard testing, and how it was divided into smaller focused pieces."
+],
+[
+"Project: State",
+"M",
+"Project Discussion",
+"Did your project use context, a store library or only local state, and what re-render problem did you meet?",
+"state management;re-renders;context",
+"Describe the chosen approach, the unnecessary re-render encountered (for example a context value changing), and how it was fixed by splitting or memoising."
+],
+[
+"Project: State",
+"M",
+"Project Discussion",
+"How did your project handle form state and validation, and where did the validation rules live?",
+"forms;validation;single source of truth",
+"Explain the form approach, whether rules were shared with the backend, when errors were displayed and how that affected user experience."
+],
+[
+"Project: State",
+"E",
+"Project Discussion",
+"How did your project persist state across page reloads, and which data should never be persisted on the client?",
+"localStorage;persistence;sensitive data",
+"Explain what was stored and where (such as localStorage or cookies), and that secrets, tokens in script-readable storage and personal data should be avoided."
+],
+[
+"Project: API",
+"E",
+"Project Discussion",
+"How did your project show loading, empty and error states when an endpoint failed?",
+"loading states;error handling;user feedback",
+"Describe distinct UI for each state, a retry option and clear messages instead of a blank screen or an endless spinner."
+],
+[
+"Project: API",
+"M",
+"Project Discussion",
+"How did your project's client handle authentication tokens and their expiry?",
+"tokens;refresh;401 handling",
+"Explain where tokens were kept, how requests attached them, and what happened on a 401 such as refresh or redirect to login."
+],
+[
+"Project: API",
+"H",
+"Project Discussion",
+"Did your project cache API responses on the client, and how did you decide when cached data was stale?",
+"caching;staleness;invalidation",
+"Describe the caching mechanism, the rule for expiry or invalidation after mutations, and the user-visible consequence of stale data."
+],
+[
+"Project: UX",
+"E",
+"Project Discussion",
+"Which responsive breakpoints did you choose in your project, and what drove those numbers?",
+"breakpoints;content-driven design;devices",
+"A good answer says breakpoints were chosen where the layout broke, not just at device widths, and names how they were tested."
+],
+[
+"Project: UX",
+"M",
+"Project Discussion",
+"How did you approach mobile-first layout in your project, and what broke when you reached desktop?",
+"mobile-first;min-width queries;layout",
+"Explain starting with the small layout and enhancing with min-width queries, plus one concrete desktop issue such as stretched content and its fix."
+],
+[
+"Project: UX",
+"M",
+"Project Discussion",
+"What did a demo or usability test of your project teach you that changed a design decision?",
+"user feedback;iteration;design change",
+"Name a specific observation from a real user, the change made and how the result improved."
+],
+[
+"Project: Tooling",
+"E",
+"Project Discussion",
+"Which linting, formatting and pre-commit checks did you set up in your project, and what did they catch?",
+"ESLint;Prettier;pre-commit hooks",
+"Mention the tools configured, how they run automatically, and a real class of issue they prevented."
+],
+[
+"Project: Deployment",
+"M",
+"Project Discussion",
+"How did you set up continuous integration for your project, and what does a failing pipeline block?",
+"CI pipeline;automated checks;merge gating",
+"Describe the steps (install, lint, test, build), when they run, and that failing checks block merging or deployment."
+],
+[
+"Project: Tooling",
+"E",
+"Project Discussion",
+"How did you document your project for the next developer, and what would they still struggle with?",
+"README;onboarding;honest gaps",
+"Cover setup steps, structure and conventions, and candidly name the missing documentation such as architecture decisions or environment details."
+],
+[
+"Project: Performance",
+"M",
+"Project Discussion",
+"How did you use React DevTools or the browser profiler to diagnose a slow interaction in your project?",
+"profiler;flame chart;re-render cause",
+"Describe recording an interaction, identifying the expensive component or long task, and the fix with before and after numbers."
+],
+[
+"Project: UX",
+"M",
+"Project Discussion",
+"What was the hardest CSS layout problem in your project, and how did you finally solve it?",
+"layout debugging;flexbox or grid;root cause",
+"A strong answer describes the symptom, how DevTools helped find the cause, and the final layout technique used."
+],
+[
+"Project: Architecture",
+"H",
+"Project Discussion",
+"Which part of your project's code are you least proud of, and how would you refactor it now?",
+"self-critique;refactoring;technical debt",
+"An honest answer names the code, why it happened (time, knowledge), and a specific, incremental refactor plan."
+],
+[
+"Problem: Strings",
+"E",
+"Problem Solving",
+"Write a function to check whether two strings are anagrams. Compare a sorting approach with a counting approach and their complexity.",
+"anagram;sorting;frequency map",
+"Sort both and compare in O(n log n), or count characters in a map in O(n) time with O(k) space; normalise case and handle differing lengths first."
+],
+[
+"Problem: Arrays",
+"M",
+"Algorithmic Reasoning",
+"Given an integer array and a target, return the indices of two numbers adding up to the target. How does a one-pass hash map do it?",
+"hash map;complement;O(n)",
+"For each number check whether target minus it is already in the map, return both indices if so, otherwise store the number; O(n) time and O(n) space."
+],
+[
+"Problem: Strings",
+"H",
+"Algorithmic Reasoning",
+"Find the length of the longest substring without repeating characters. Describe the sliding window approach.",
+"sliding window;last seen index;O(n)",
+"Keep a left pointer and a map of last seen indexes, moving left past the previous occurrence when a repeat appears and tracking the max window; O(n) time."
+],
+[
+"Problem: Arrays",
+"E",
+"Coding",
+"Remove duplicate objects from an array based on their id property while keeping the first occurrence. What is the complexity?",
+"Set of ids;filter;O(n)",
+"Iterate once, track seen ids in a Set and keep an item only if its id is unseen; O(n) time, O(n) space."
+],
+[
+"Problem: JS",
+"M",
+"Coding",
+"Implement throttle so a function runs at most once every 200ms. How do you treat the trailing call?",
+"throttle;timestamp or timer;trailing call",
+"Record the last run time and ignore calls inside the window, optionally scheduling one trailing call with the latest arguments so the final input is not lost."
+],
+[
+"Problem: JS",
+"H",
+"Coding",
+"Outline a polyfill for Function.prototype.bind. What must it handle beyond fixing 'this'?",
+"bind;partial application;new operator",
+"It returns a function that calls the original with the bound this and prepended arguments plus later arguments, and should behave correctly when called with new by ignoring the bound this."
+],
+[
+"Problem: JS",
+"M",
+"Coding",
+"Implement a small event emitter with on, off and emit. Which data structure would you store listeners in?",
+"event emitter;map of arrays;unsubscribe",
+"Use an object or Map from event name to a list or Set of handlers; emit loops over a copy of the handlers and off removes by reference."
+],
+[
+"Problem: JS",
+"E",
+"Coding",
+"Write a function that sums all numbers in a nested object such as {a:1,b:{c:2,d:{e:3}}}.",
+"recursion;type checks;base case",
+"Loop over values, add numbers and recurse into objects, returning the total; guard against null and arrays as needed. Result for the example is 6."
+],
+[
+"Problem: Async",
+"M",
+"Coding",
+"Write a sleep helper with promises and use it to poll an endpoint every second until status is 'done', giving up after 10 tries.",
+"promise sleep;polling loop;max attempts",
+"Create sleep(ms) with new Promise(r => setTimeout(r, ms)) and loop with await, fetching each time, returning on done and throwing after the tenth attempt."
+],
+[
+"Problem: Async",
+"H",
+"Coding",
+"How would you implement Promise.all yourself? Cover result ordering and rejection.",
+"Promise.all;index preservation;first rejection",
+"Return a new promise, store each result at its input index, count completions to resolve when all finish, and reject immediately on the first rejection; an empty input resolves with an empty array."
+],
+[
+"Problem: Strings",
+"E",
+"Coding",
+"Count word frequencies in a sentence and return the three most common words. What is the complexity?",
+"frequency map;sorting;normalisation",
+"Lowercase and split, count in a Map in O(n), then sort entries by count in O(m log m) for m unique words and take three."
+],
+[
+"Problem: Arrays",
+"H",
+"Algorithmic Reasoning",
+"Given a sorted array rotated at an unknown pivot, such as [6,7,1,2,3,4,5], how do you find the index of 3 in O(log n)?",
+"modified binary search;sorted half;rotation",
+"Binary search where at each step you determine which half is sorted and check whether the target lies in it, narrowing accordingly; O(log n)."
+],
+[
+"Problem: Arrays",
+"H",
+"Algorithmic Reasoning",
+"Convert a flat array of rows with id and parentId into a nested tree. Which structure makes it O(n)?",
+"hash map by id;parent linking;roots",
+"Build a map from id to node, then in one pass attach each node to its parent's children array, collecting nodes with no parent as roots; O(n)."
+],
+[
+"Problem: DOM",
+"E",
+"Coding",
+"Write a DOM snippet that adds an 'active' class to the clicked list item and removes it from siblings using a single listener.",
+"event delegation;classList;siblings",
+"Attach one click listener to the ul, read event.target.closest('li'), remove 'active' from the current one with classList and add it to the clicked item."
+],
+[
+"Problem: DOM",
+"M",
+"Practical",
+"How would you implement infinite scroll with IntersectionObserver, and what pitfalls should you watch for?",
+"IntersectionObserver;sentinel element;duplicate loads",
+"Observe a sentinel at the list end and fetch the next page when it intersects; guard against duplicate in-flight requests, unobserve at the end and keep footer content reachable."
+],
+[
+"Problem: Strings",
+"E",
+"Coding",
+"Reverse the order of words in a sentence, for example 'hello big world' to 'world big hello'. Which edge cases matter?",
+"split and reverse;whitespace;empty input",
+"Split on whitespace, reverse the array and join with a single space; handle leading, trailing and repeated spaces and empty strings."
+],
+[
+"Problem: Strings",
+"E",
+"Algorithmic Reasoning",
+"Check whether a string is a palindrome ignoring case and punctuation using two pointers.",
+"two pointers;normalisation;O(n)",
+"Move pointers from both ends skipping non-alphanumerics and compare lowercased characters; O(n) time and O(1) extra space."
+],
+[
+"Problem: JS",
+"M",
+"Coding",
+"Implement a curry function so add(1)(2)(3) and add(1,2)(3) both return 6.",
+"currying;function length;accumulating arguments",
+"Return a function that collects arguments and calls the original once their count reaches fn.length, otherwise returns another collector."
+],
+[
+"Problem: Arrays",
+"M",
+"Algorithmic Reasoning",
+"Merge overlapping intervals in [[1,3],[2,6],[8,10]]. State the steps and complexity.",
+"sort by start;merge pass;O(n log n)",
+"Sort by start, then walk through merging an interval into the last one when its start is at or before the last end; the example gives [[1,6],[8,10]] in O(n log n)."
+],
+[
+"Problem: Arrays",
+"E",
+"Coding",
+"Write chunk(array, n) that splits an array into groups of size n, such as chunk([1,2,3,4,5],2). Which edge cases do you handle?",
+"slice loop;remainder group;invalid size",
+"Loop in steps of n pushing array.slice(i, i+n), so the last group holds the remainder; reject n less than 1 and handle an empty array."
+]
+]

@@ -1,0 +1,626 @@
+[
+[
+"TypeScript Type System",
+"E",
+"Conceptual",
+"How does TypeScript's structural typing differ from nominal typing, and what surprise can it cause when two unrelated types share the same shape?",
+"structural compatibility;shape not name;branded types",
+"TypeScript checks assignability by comparing members, not declared names, so a UserId and an OrderId that are both plain strings or same-shaped objects are interchangeable. You can add a brand property (e.g. string & { __brand: 'UserId' }) when you need nominal-like safety."
+],
+[
+"TypeScript Type System",
+"E",
+"Conceptual",
+"When should you type an incoming value as unknown instead of any?",
+"unknown vs any;type safety;narrowing before use",
+"unknown forces you to narrow the value (typeof, instanceof, schema validation) before using it, while any switches type checking off entirely. Use unknown for data from JSON, network or catch clauses and validate it at the boundary."
+],
+[
+"TypeScript Type System",
+"E",
+"Trade-off",
+"Interface or type alias: which do you pick for describing an object shape, and what can only one of them do?",
+"interface extends and merging;type unions and mapped types;consistency",
+"Both describe object shapes, but only interfaces support declaration merging and are reported more readably, while only type aliases can express unions, tuples, mapped and conditional types. Pick one convention per codebase, commonly interface for public object contracts and type for unions and computed types."
+],
+[
+"TypeScript Type System",
+"M",
+"Debugging",
+"const user: { name: string } | null = getUser(); console.log(user.name); fails to compile. Explain why and give three narrowing techniques that fix it.",
+"strictNullChecks;control flow narrowing;truthiness, optional chaining, type guard",
+"With strictNullChecks the null branch of the union makes property access unsafe. Narrow with an if (user) check, an early return or throw, optional chaining (user?.name), or a user-defined type guard before accessing the property."
+],
+[
+"TypeScript Type System",
+"M",
+"Problem Solving",
+"Model a data-fetching state with idle, loading, success (with data) and error (with message) so that illegal combinations such as loading plus data cannot be represented.",
+"discriminated union;literal tag;exhaustive handling",
+"Use a union of objects with a literal status tag, e.g. { status: 'idle' } | { status: 'loading' } | { status: 'success'; data: T } | { status: 'error'; message: string }. Switching on status narrows each branch so data or message is only reachable where it exists."
+],
+[
+"TypeScript Type System",
+"M",
+"Trade-off",
+"What do strictNullChecks and noImplicitAny buy you, and how would you migrate a large JavaScript codebase to strict TypeScript gradually?",
+"incremental adoption;allowJs and checkJs;per-file strictness",
+"Enable allowJs/checkJs, rename files to .ts folder by folder, and turn on strict flags one at a time or use a separate stricter tsconfig for migrated directories. Track remaining errors in CI and block regressions so strictness only ratchets upward."
+],
+[
+"TypeScript Type System",
+"H",
+"Conceptual",
+"TypeScript lets you assign a string[] to a (string | number)[] variable and then push a number into it. Why is this allowed and what is the underlying variance issue?",
+"array covariance;unsound by design;readonly arrays",
+"TypeScript treats array and method parameters bivariantly for pragmatism, so mutable arrays are effectively covariant, which is unsound because the original string[] now holds a number. Using ReadonlyArray or immutable data avoids the problem since reads are safe under covariance."
+],
+[
+"TypeScript Type System",
+"M",
+"Conceptual",
+"How do a type assertion with as, the satisfies operator and a user-defined type guard (x is T) differ in what they promise the compiler?",
+"assertion overrides checker;satisfies validates without widening;type predicate runtime check",
+"as tells the compiler to trust you with no runtime check, satisfies verifies a value matches a type while keeping its narrower inferred type, and a type guard returns a boolean whose true branch narrows the type based on a real runtime check. Prefer guards and satisfies over assertions."
+],
+[
+"TypeScript Type System",
+"H",
+"Conceptual",
+"What is the never type, and how do you use it to make a switch over a union fail to compile when a new variant is added?",
+"never as bottom type;exhaustiveness check;assertNever helper",
+"never is the empty type; after all union members are handled, the remaining value has type never. Assigning it in the default branch to a never parameter (assertNever(x)) causes a compile error when a new variant is added but not handled."
+],
+[
+"TypeScript Type System",
+"M",
+"Practical",
+"Which tsconfig options matter most for a modern bundler-based frontend project (target, module, moduleResolution, isolatedModules, noEmit), and why?",
+"bundler does emit;isolatedModules for transpilers;moduleResolution bundler",
+"With Vite, esbuild or SWC doing the transpile, tsc is used only for type checking, so noEmit is set. isolatedModules ensures each file can be transpiled independently, and moduleResolution 'bundler' mirrors how bundlers resolve imports and package exports."
+],
+[
+"TypeScript Generics and Utility Types",
+"E",
+"Practical",
+"Which built-in utility types would you combine to create a draft type where every field of User is optional except id, which stays required?",
+"Partial;Omit;Pick and intersection",
+"Partial<Omit<User, 'id'>> & Pick<User, 'id'> makes everything optional except id. Utility types are mapped types, so the result stays in sync when User changes."
+],
+[
+"TypeScript Generics and Utility Types",
+"M",
+"Coding",
+"Write a type-safe function pluck(items, key) that returns an array of the values at key for an array of objects, and explain the generic constraint.",
+"K extends keyof T;indexed access type;generic inference",
+"function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] { return items.map(i => i[key]); } The constraint restricts key to real property names and the return type T[K][] gives the precise element type per key."
+],
+[
+"TypeScript Generics and Utility Types",
+"M",
+"Trade-off",
+"Why do many teams prefer string literal unions or as const objects over TypeScript enums?",
+"enum runtime code;tree-shaking and erasable syntax;const assertion",
+"Enums emit runtime objects, numeric enums are loosely typed, and they conflict with erasable-syntax or isolated transpilation modes. A union of literals or an as const object plus keyof typeof gives the same safety with zero extra runtime output."
+],
+[
+"TypeScript Generics and Utility Types",
+"H",
+"Coding",
+"Write a type Unwrap<T> that resolves to the value type of a Promise and leaves non-promises unchanged, and explain what infer does.",
+"conditional types;infer keyword;recursive unwrapping",
+"type Unwrap<T> = T extends Promise<infer U> ? Unwrap<U> : T; infer declares a type variable captured by pattern matching within the extends clause. The built-in Awaited<T> does this including thenables."
+],
+[
+"TypeScript Generics and Utility Types",
+"H",
+"Coding",
+"Write mapped types that (a) make every property of T nullable and (b) remove the readonly modifier from every property.",
+"mapped types;modifiers with minus prefix;keyof iteration",
+"type Nullable<T> = { [K in keyof T]: T[K] | null }; type Mutable<T> = { -readonly [K in keyof T]: T[K] }. The - prefix removes a modifier and + adds one, and the same trick with -? removes optionality."
+],
+[
+"TypeScript Generics and Utility Types",
+"M",
+"Practical",
+"How would you type an event emitter so that on('user:created', handler) infers the handler's payload from a map of event names to payloads?",
+"generic over event map;keyof constraint;indexed access for payload",
+"Define interface Events { 'user:created': { id: string } } and write on<K extends keyof Events>(name: K, fn: (payload: Events[K]) => void). The generic K links the event name to its payload type so wrong handlers fail to compile."
+],
+[
+"TypeScript Generics and Utility Types",
+"M",
+"Debugging",
+"function len<T>(x: T) { return x.length } fails to compile. Why, and how do you fix it without using any?",
+"unconstrained generic;extends constraint;minimal structural bound",
+"An unconstrained T could be any type, so .length is not guaranteed to exist. Constrain it: function len<T extends { length: number }>(x: T) { return x.length }."
+],
+[
+"TypeScript Generics and Utility Types",
+"H",
+"Practical",
+"How would you use Parameters and ReturnType to write a withLogging wrapper that preserves the exact signature of any function it wraps?",
+"Parameters and ReturnType;generic function constraint;rest tuple spread",
+"function withLogging<F extends (...args: any[]) => any>(fn: F) { return (...args: Parameters<F>): ReturnType<F> => { console.log(args); return fn(...args); }; } The wrapper keeps the same parameter tuple and return type without manual overloads."
+],
+[
+"JavaScript Modules and Language Features",
+"E",
+"Conceptual",
+"What are the key differences between ES modules and CommonJS in how they load and export values?",
+"static vs dynamic;live bindings;async loading",
+"ESM imports are statically analyzable, load asynchronously and export live bindings, while CommonJS require is a synchronous runtime call that exports a copied value object. Static structure is what enables tree shaking."
+],
+[
+"JavaScript Modules and Language Features",
+"M",
+"Conceptual",
+"What must be true of your code and libraries for a bundler to tree-shake unused exports effectively?",
+"ESM static exports;sideEffects flag;no top-level side effects",
+"Code must use ES module syntax so imports and exports are statically known, and packages should mark themselves side-effect free (package.json sideEffects) with no top-level work that cannot be proven pure. Importing from barrel files of CommonJS or side-effectful modules defeats it."
+],
+[
+"JavaScript Modules and Language Features",
+"M",
+"Practical",
+"How does dynamic import() work and how would you use it to lazy-load a heavy charting library only when a user opens a report tab?",
+"import returns promise;code splitting;load on interaction",
+"import('chart-lib') returns a promise for the module namespace and tells the bundler to emit a separate chunk loaded on demand. Trigger it on tab selection or hover, show a loading state, and handle load failure."
+],
+[
+"JavaScript Modules and Language Features",
+"M",
+"Debugging",
+"Two modules import each other and one of them sees undefined for an imported function at startup. Why does this happen and how do you resolve it?",
+"circular dependency;evaluation order and TDZ;extract shared module",
+"Circular imports mean one module evaluates before the other has finished initializing, so its binding is uninitialized (or undefined in CommonJS) when first used. Break the cycle by moving shared code into a third module or deferring access until call time."
+],
+[
+"JavaScript Modules and Language Features",
+"M",
+"Conceptual",
+"Why can using || for default values cause bugs where ?? would not, and what does optional chaining short-circuit?",
+"falsy vs nullish;0 and empty string;short-circuit evaluation",
+"|| replaces any falsy value including 0, '' and false, whereas ?? only replaces null or undefined. Optional chaining (a?.b.c()) short-circuits the whole chain to undefined if a is nullish."
+],
+[
+"JavaScript Modules and Language Features",
+"M",
+"Trade-off",
+"When would you choose a Map over a plain object, and what problem does WeakMap solve?",
+"arbitrary keys;insertion order and size;weak references and private data",
+"Map accepts any key type, preserves insertion order, has a size property and avoids prototype key collisions. WeakMap holds keys weakly so cached or private metadata attached to objects does not prevent their garbage collection."
+],
+[
+"JavaScript Modules and Language Features",
+"M",
+"Practical",
+"Compare spread copies, structuredClone and JSON.parse(JSON.stringify()) for copying state objects, including what each loses.",
+"shallow vs deep;Date and undefined loss;structuredClone limits",
+"Spread is a shallow copy, JSON round-tripping deep copies but drops undefined, functions and converts Dates to strings, and structuredClone deep copies Dates, Maps, Sets and cycles but throws on functions and DOM nodes. For immutable updates usually copy only the path that changed."
+],
+[
+"JavaScript Modules and Language Features",
+"H",
+"Coding",
+"Write an async generator that pages through an API returning { items, nextCursor } and show how a consumer iterates it with for await.",
+"async generator;cursor pagination;lazy consumption and early exit",
+"async function* pages(url){ let c; do { const r = await (await fetch(url + (c ? '?cursor=' + c : ''))).json(); yield* r.items; c = r.nextCursor; } while (c); } Consumers use for await (const item of pages(u)) and can break early, which stops further requests."
+],
+[
+"React Hooks",
+"E",
+"Debugging",
+"A handler calls setCount(count + 1) three times but the counter only increases by one. Explain why and show the fix.",
+"state snapshot per render;functional updater;batching",
+"Each call reads the same count value from the current render's closure, so all three set the same next value. Use the updater form setCount(c => c + 1) so each update builds on the previous queued state."
+],
+[
+"React Hooks",
+"M",
+"Debugging",
+"useEffect(() => { const id = setInterval(() => setCount(count + 1), 1000); return () => clearInterval(id); }, []); stalls at 1. Explain the bug and two fixes.",
+"stale closure;dependency array;functional update or ref",
+"The effect captured count from the first render and never re-runs, so it always sets 1. Use setCount(c => c + 1) or include count in dependencies so the interval is recreated, or keep the latest value in a ref."
+],
+[
+"React Hooks",
+"M",
+"Conceptual",
+"When does the function returned from useEffect run, and give two realistic cleanups you would put in it.",
+"cleanup before re-run and unmount;subscriptions and timers;event listener removal",
+"The cleanup runs before the effect re-executes due to changed dependencies and when the component unmounts. Typical cleanups are removing event listeners, clearing timers, closing sockets and aborting in-flight requests."
+],
+[
+"React Hooks",
+"M",
+"Conceptual",
+"What is the difference between useEffect and useLayoutEffect, and when is the second justified?",
+"after paint vs before paint;measuring layout;blocking render",
+"useEffect runs after the browser paints, whereas useLayoutEffect runs synchronously after DOM mutations but before paint. Use it for measuring or adjusting layout to prevent flicker, accepting that it blocks painting."
+],
+[
+"React Hooks",
+"M",
+"Conceptual",
+"Besides holding a DOM node, what is useRef used for and why does changing ref.current not trigger a re-render?",
+"mutable container;persists across renders;no render subscription",
+"A ref is a mutable box that persists across renders, useful for timer ids, previous values, latest callbacks and instance flags. React does not track writes to ref.current, so it never schedules a render."
+],
+[
+"React Hooks",
+"M",
+"Trade-off",
+"When do useMemo and useCallback help, and when are they just overhead?",
+"referential equality;expensive computation;memo-ized children",
+"They help when the value is expensive to compute or must keep a stable identity for memoized children or dependency arrays. Otherwise they add comparison and memory cost with no benefit, so measure first."
+],
+[
+"React Hooks",
+"H",
+"Coding",
+"Write a useDebouncedValue(value, delay) custom hook and explain why the cleanup matters.",
+"useState and useEffect;setTimeout cleanup;stale timer cancellation",
+"function useDebouncedValue(v, d){ const [x, setX] = useState(v); useEffect(() => { const t = setTimeout(() => setX(v), d); return () => clearTimeout(t); }, [v, d]); return x; } The cleanup cancels the previous timer on each change so only the last value after a quiet period is committed."
+],
+[
+"React Hooks",
+"E",
+"Conceptual",
+"Why must hooks be called unconditionally at the top level of a component rather than inside loops or if statements?",
+"call order identity;hook slots;lint rule",
+"React matches hook state to calls by their order on every render, so changing the number or order of calls between renders mixes up state. The rule lets React associate each call with the right slot."
+],
+[
+"React Hooks",
+"H",
+"Trade-off",
+"When would you move from useState to useReducer, and what does it improve for complex state transitions?",
+"related state fields;pure reducer testability;stable dispatch",
+"useReducer fits when next state depends on several related fields or many event types, centralizing transitions in a pure testable function. dispatch has a stable identity, which avoids dependency churn in effects and memoized children."
+],
+[
+"React Hooks",
+"M",
+"Problem Solving",
+"A search box fetches results in useEffect as the query changes, and older slow responses sometimes overwrite newer ones. How do you prevent the race?",
+"race condition;abort or ignore flag;cleanup function",
+"Mark the effect run as stale in its cleanup (let ignore = false; return () => { ignore = true }) or abort the request, and only set state if the response is still current. Libraries like TanStack Query handle this automatically."
+],
+[
+"React Hooks",
+"H",
+"Conceptual",
+"What problem does useSyncExternalStore solve that useEffect plus useState subscriptions do not, and who typically uses it?",
+"tearing in concurrent rendering;external store subscription;getSnapshot consistency",
+"It lets components read an external mutable store consistently during concurrent rendering, avoiding tearing where different parts of the UI show different versions. State libraries such as Redux and Zustand use it internally."
+],
+[
+"React Hooks",
+"H",
+"Practical",
+"How do forwardRef and useImperativeHandle let a child expose a limited API such as focus() or reset() to its parent, and why use them sparingly?",
+"ref forwarding;imperative handle;declarative preference",
+"The parent passes a ref, and the child exposes a chosen object via useImperativeHandle instead of the raw DOM node. It is an escape hatch, so prefer props and state for most communication."
+],
+[
+"React Rendering and Reconciliation",
+"E",
+"Debugging",
+"A list of editable inputs uses array index as the key and rows get mixed up when an item is deleted from the middle. Why, and what should the key be?",
+"stable identity;state tied to key;unique id",
+"React ties component state and DOM nodes to keys, so with index keys the remaining rows shift positions and inherit the wrong state. Use a stable unique id from the data, not the index."
+],
+[
+"React Rendering and Reconciliation",
+"M",
+"Conceptual",
+"What triggers a React component to re-render, and why do children re-render when a parent does even if their props did not change?",
+"state or context change;parent render recurses;no automatic bailout",
+"A component renders when its state changes, its context value changes or its parent renders. Children re-run by default because React re-renders the subtree unless the child is wrapped in memo with unchanged props."
+],
+[
+"React Rendering and Reconciliation",
+"M",
+"Debugging",
+"A child wrapped in React.memo still re-renders every time. List the likely causes related to props.",
+"referential equality;inline objects and functions;children prop",
+"Props like inline objects, arrays, arrow functions or JSX children are recreated each parent render, so shallow comparison fails. Stabilize them with useMemo/useCallback, hoist constants, or restructure so the changing part lives lower."
+],
+[
+"React Rendering and Reconciliation",
+"H",
+"Conceptual",
+"Describe the heuristics React's reconciliation algorithm uses to diff two element trees efficiently.",
+"different type replaces subtree;keys for siblings;O(n) heuristic",
+"React assumes elements of different types produce different trees and remounts them, and uses keys to match children across renders. These heuristics reduce a generic O(n^3) tree diff to roughly O(n)."
+],
+[
+"React Rendering and Reconciliation",
+"M",
+"Trade-off",
+"A context provider holding a large object causes every consumer to re-render when any field changes. How would you mitigate this?",
+"context value identity;split contexts;selector-based store",
+"Split state into several contexts by update frequency, memoize the value, separate state and dispatch contexts, or move to a store with selector subscriptions. Context has no built-in selection, so every consumer re-renders on any change."
+],
+[
+"React Rendering and Reconciliation",
+"H",
+"Conceptual",
+"How do useTransition and useDeferredValue keep typing responsive while a heavy list re-renders, and how do they differ?",
+"urgent vs non-urgent updates;interruptible rendering;deferred value vs wrapped setState",
+"Both mark work as low priority so React can interrupt it for urgent updates like keystrokes. useTransition wraps the state update you control, while useDeferredValue defers a value you receive, such as a prop."
+],
+[
+"React Rendering and Reconciliation",
+"M",
+"Conceptual",
+"Why does React Strict Mode run render functions and effects twice in development, and what does it expose?",
+"double invoke;impure renders;missing cleanup",
+"Strict Mode intentionally double-invokes renders and re-mounts effects to surface impure rendering and missing cleanup. If your component behaves differently on the second run, it has a side effect that should be fixed."
+],
+[
+"React Rendering and Reconciliation",
+"H",
+"Conceptual",
+"What changed with automatic batching in React 18, and when would you opt out with flushSync?",
+"batching across async code;single render;flushSync for DOM reads",
+"React 18 batches state updates from timeouts, promises and native handlers into one render, not just React events. flushSync forces a synchronous flush for the rare case where you must read updated DOM immediately."
+],
+[
+"React Rendering and Reconciliation",
+"M",
+"Optimization",
+"A table renders 10,000 rows and scrolling is janky. Describe how you would fix it.",
+"windowing or virtualization;render only visible rows;stable keys and memoized rows",
+"Use list virtualization (react-window, TanStack Virtual) to mount only visible rows plus overscan, memoize row components and paginate or filter at the data layer if possible. This reduces DOM nodes and render cost from O(n) to O(visible)."
+],
+[
+"React Component Patterns",
+"E",
+"Conceptual",
+"What is the difference between controlled and uncontrolled form components in React, and when is each preferable?",
+"state source of truth;ref reads value;validation and sync needs",
+"A controlled input's value is driven by React state through value and onChange, while an uncontrolled one keeps its own DOM state read via refs or FormData. Controlled suits live validation and dependent fields, uncontrolled suits simple forms and performance."
+],
+[
+"React Component Patterns",
+"M",
+"Problem Solving",
+"Props are drilled through five layers to reach a deeply nested component. What options do you have besides context?",
+"component composition;children and slots;state colocation",
+"Pass already-built elements as children or slot props so intermediate layers do not need the data, move state closer to where it is used, or use context or a store when truly global. Composition often removes the need for any shared state."
+],
+[
+"React Component Patterns",
+"M",
+"Architecture",
+"How would you build a Tabs component using the compound components pattern, and what flexibility does it give consumers?",
+"shared context;Tabs.List Tabs.Panel;declarative composition",
+"A parent Tabs owns active state and shares it via context with child parts like Tabs.List, Tabs.Tab and Tabs.Panel. Consumers control layout and markup order freely without a rigid config prop."
+],
+[
+"React Component Patterns",
+"M",
+"Trade-off",
+"Compare higher-order components, render props and custom hooks for sharing logic between components.",
+"logic reuse;wrapper hell;hooks composition",
+"HOCs and render props wrap components and can lead to nested wrappers and prop name collisions, while custom hooks share stateful logic directly with clear return values. Hooks are the default now, with HOCs used mainly for cross-cutting wrapping."
+],
+[
+"React Component Patterns",
+"M",
+"Conceptual",
+"What can an error boundary catch, and what errors does it not catch?",
+"render errors;event handlers and async excluded;fallback UI",
+"Error boundaries catch errors thrown during rendering, lifecycle methods and constructors of descendants. They do not catch errors in event handlers, async code, SSR or the boundary itself, so those need try/catch or global handlers."
+],
+[
+"React Component Patterns",
+"M",
+"Trade-off",
+"What does 'lift state up' mean, and when is it better to colocate state instead?",
+"shared parent owner;minimal scope;re-render cost",
+"Lifting state moves it to the nearest common ancestor when siblings need it. Otherwise keep state as close as possible to the component using it, which limits re-renders and complexity."
+],
+[
+"React Component Patterns",
+"M",
+"Practical",
+"When would you use a React portal, and does an event bubbling from a portal still reach React ancestors?",
+"render outside DOM parent;modals tooltips overflow;synthetic event bubbling",
+"Portals render children into another DOM node, useful for modals, tooltips and menus that must escape overflow or z-index contexts. Events still bubble through the React tree to ancestors, not the DOM tree."
+],
+[
+"React Component Patterns",
+"M",
+"Practical",
+"How do React.lazy and Suspense work together to code-split a route, and what should the fallback and error handling look like?",
+"lazy dynamic import;Suspense fallback;error boundary for chunk failure",
+"React.lazy wraps a dynamic import, and Suspense shows a fallback until the chunk resolves. Wrap it in an error boundary to handle failed chunk loads with a retry option."
+],
+[
+"React Server Rendering and Hydration",
+"M",
+"Trade-off",
+"Compare CSR, SSR, SSG and ISR in terms of time to first content, freshness, server cost and SEO.",
+"render location;build time vs request time;revalidation",
+"CSR ships a shell and renders in the browser (slow first content, weaker SEO), SSR renders per request (fresh, higher server cost), SSG pre-renders at build time (fast but stale) and ISR re-generates static pages in the background on a schedule or trigger. Choose per route based on data volatility and personalization."
+],
+[
+"React Server Rendering and Hydration",
+"M",
+"Debugging",
+"React logs a hydration mismatch warning after SSR. Name common causes and how you would fix them.",
+"server and client output differ;Date and Math.random;browser-only APIs",
+"Mismatches arise when markup differs between server and first client render, e.g. using Date.now, random values, window or localStorage, or invalid HTML nesting. Render such values only after mount in an effect, or pass them from the server."
+],
+[
+"React Server Rendering and Hydration",
+"M",
+"Conceptual",
+"How do React Server Components differ from client components in what they can do and what ships to the browser?",
+"no client JS for server components;no hooks or state;server-only data access",
+"Server components run only on the server, can read data directly and send no component JavaScript to the client, but cannot use state, effects or browser APIs. Client components handle interactivity and are hydrated."
+],
+[
+"React Server Rendering and Hydration",
+"M",
+"Conceptual",
+"What does the 'use client' directive do, and why should the client boundary be pushed as low in the tree as possible?",
+"module boundary;transitive client bundle;server components as children",
+"It marks a module and everything it imports as part of the client bundle. Keeping the boundary at small interactive leaves leaves most of the tree server-rendered and keeps the shipped JavaScript small."
+],
+[
+"React Server Rendering and Hydration",
+"H",
+"Conceptual",
+"How does streaming SSR with Suspense improve perceived performance compared with renderToString?",
+"out of order streaming;shell first;selective hydration",
+"The server flushes the shell immediately and streams suspended sections as their data resolves, and the client hydrates parts independently as they arrive. Users see content sooner and slow data no longer blocks the whole page."
+],
+[
+"React Server Rendering and Hydration",
+"M",
+"Problem Solving",
+"You inherit a client-rendered SPA that must rank in search and share rich link previews. What are your options?",
+"pre-rendering;SSR framework;meta tags and structured data",
+"Options include migrating to an SSR/SSG framework, adding a pre-render service for crawlers, or pre-rendering critical routes at build time, plus unique titles, meta and Open Graph tags per route. Verify rendered HTML with a crawler fetch."
+],
+[
+"React Server Rendering and Hydration",
+"H",
+"System Design",
+"Design the rendering strategy for an e-commerce product page that needs SEO, fast loads and a personalised price and cart state.",
+"static shell plus dynamic islands;cache at CDN;client-fetch personalization",
+"Statically generate or ISR the product content and cache it at the CDN, then fetch personalised price and cart data on the client or via streamed server components. This keeps the cacheable part shared while dynamic parts avoid leaking user data into cached HTML."
+],
+[
+"React Server Rendering and Hydration",
+"H",
+"Security",
+"What security considerations apply to server actions or form handlers that mutate data on behalf of a logged-in user?",
+"authentication and authorization checks;CSRF protection;input validation",
+"Treat them as public endpoints: authenticate and authorize each call, validate and sanitize inputs on the server, and protect against CSRF (same-site cookies, origin checks, tokens). Never trust client-side checks."
+],
+[
+"Forms and Validation in React",
+"M",
+"Optimization",
+"A large controlled form re-renders on every keystroke and feels slow. What techniques would you apply?",
+"uncontrolled inputs;isolate state per field;form library",
+"Reduce the render scope by using uncontrolled inputs with refs (as react-hook-form does), splitting fields into memoized components with local state, and debouncing expensive validation. Avoid storing every keystroke in a top-level state object."
+],
+[
+"Forms and Validation in React",
+"E",
+"Conceptual",
+"When should form validation errors appear: on change, on blur or on submit, and why?",
+"user experience;premature errors;validate on blur then change",
+"Showing errors on every keystroke is noisy, so validate on blur or submit first, then re-validate on change once a field has been touched. Always validate again on the server."
+],
+[
+"Forms and Validation in React",
+"M",
+"Practical",
+"How would you implement a file upload with a progress bar and cancel button in the browser?",
+"XMLHttpRequest progress or streams;AbortController;FormData",
+"fetch lacks upload progress events, so use XMLHttpRequest's upload.onprogress or a library, send FormData, and allow cancellation via xhr.abort or an aborted request. Also validate type and size client-side and server-side."
+],
+[
+"Forms and Validation in React",
+"M",
+"Architecture",
+"How would you build a multi-step checkout wizard whose state survives a page refresh and supports the back button?",
+"URL as step state;persisted draft;per-step validation",
+"Reflect the current step in the URL, keep the draft in a single store persisted to sessionStorage or the server, and validate each step before advancing. Avoid persisting sensitive card data."
+],
+[
+"Forms and Validation in React",
+"M",
+"Problem Solving",
+"How would you implement a username field that checks availability against an API as the user types, without spamming the server or showing stale results?",
+"debounce;cancel stale requests;pending state",
+"Debounce input, cancel or ignore out-of-date requests with AbortController, show a pending indicator and only apply the response matching the latest value. The server must still enforce uniqueness at submit."
+],
+[
+"Forms and Validation in React",
+"E",
+"Problem Solving",
+"Users double-click the Submit button and two orders are created. What fixes would you apply on the frontend and backend?",
+"disable while pending;idempotency key;server-side dedupe",
+"Disable the button and guard the handler with a pending flag, and send an idempotency key so the backend returns the same result for repeats. Frontend guards alone are insufficient."
+],
+[
+"JavaScript Coding Challenges",
+"M",
+"Coding",
+"Implement flatten(arr, depth) that flattens a nested array to a given depth without using Array.prototype.flat, and state its complexity.",
+"recursion or stack;depth parameter;O(n) elements visited",
+"function flatten(a, d = 1) { return a.reduce((acc, x) => Array.isArray(x) && d > 0 ? acc.concat(flatten(x, d - 1)) : acc.concat(x), []); } Every element is visited once, so time is O(n) over total elements (plus copying cost from concat), with recursion depth bounded by nesting."
+],
+[
+"JavaScript Coding Challenges",
+"M",
+"Coding",
+"Write deepEqual(a, b) for plain objects, arrays and primitives, and list the edge cases you need to handle.",
+"recursive comparison;NaN and null;key count and arrays",
+"Compare primitives with Object.is, return false if either is null or types differ, compare array-ness and key counts, then recurse for each key. Edge cases include NaN, null, Dates, cycles and differing key counts."
+],
+[
+"JavaScript Coding Challenges",
+"M",
+"Coding",
+"Implement a minimal EventEmitter class with on, off, once and emit methods.",
+"listener map;once wrapper;remove during emit",
+"Store a Map from event name to a list of handlers, on adds one, off removes it, emit calls a copy of the list, and once registers a wrapper that removes itself before calling the handler. Copying the list avoids bugs when handlers unsubscribe during emit."
+],
+[
+"JavaScript Coding Challenges",
+"H",
+"Coding",
+"Implement an LRU cache with O(1) get and put using a Map, and explain why Map works.",
+"insertion order;delete and reinsert;capacity eviction",
+"Map iterates in insertion order, so on get delete and re-set the key to mark it most recent, and on put evict map.keys().next().value when over capacity. Operations are O(1) average."
+],
+[
+"JavaScript Coding Challenges",
+"M",
+"Coding",
+"Implement curry(fn) so that curried(1)(2)(3) and curried(1, 2)(3) both equal fn(1, 2, 3).",
+"fn.length arity;accumulate arguments;recursion",
+"function curry(fn){ return function c(...a){ return a.length >= fn.length ? fn.apply(this, a) : (...b) => c.apply(this, a.concat(b)); }; } It collects arguments until the original arity is reached then calls fn. It does not work with variadic or default-parameter functions since length is unreliable."
+],
+[
+"JavaScript Coding Challenges",
+"H",
+"Coding",
+"Write a deepClone function that handles nested objects, arrays, Dates and circular references.",
+"WeakMap for visited;type checks;prototype and special objects",
+"Keep a WeakMap from original to clone, return the existing clone if seen, and handle Date, Array and plain objects explicitly, recursing for each own property. The WeakMap prevents infinite recursion on cycles."
+],
+[
+"JavaScript Coding Challenges",
+"E",
+"Coding",
+"Write groupBy(items, keyFn) that returns an object mapping each key to the array of items with that key.",
+"reduce accumulator;key function;default array creation",
+"function groupBy(items, fn){ return items.reduce((acc, x) => { (acc[fn(x)] ||= []).push(x); return acc; }, {}); } It runs in O(n); use Object.create(null) or a Map if keys could clash with prototype names."
+],
+[
+"JavaScript Coding Challenges",
+"M",
+"Algorithmic Reasoning",
+"Given a string, return the length of the longest substring without repeating characters and justify the complexity.",
+"sliding window;last seen index map;O(n) time",
+"Keep a Map of each character's last index and a window start pointer; on a repeat inside the window, move start past the previous index and track the max window length. Each character is processed once so time is O(n) with O(k) space for k distinct characters."
+],
+[
+"JavaScript Coding Challenges",
+"M",
+"Coding",
+"Write a polyfill for Array.prototype.reduce that handles a missing initial value and empty arrays correctly.",
+"initial value handling;TypeError on empty;sparse index skipping",
+"Without an initial value use the first existing element as accumulator and start from the next index, and throw a TypeError if the array is empty and no initial value is given. Loop by index and skip holes via the in operator to match native behavior."
+]
+]

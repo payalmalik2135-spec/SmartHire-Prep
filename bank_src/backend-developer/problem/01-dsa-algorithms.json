@@ -1,0 +1,642 @@
+[
+[
+"Arrays and Hashing",
+"E",
+"Coding",
+"Given an unsorted integer array nums and a target, return the indices of the two numbers that add up to the target, for example nums=[2,7,11,15], target=9 gives [0,1]. Aim for better than O(n^2).",
+"hash map;complement lookup;single pass",
+"Iterate once, storing value->index in a hash map and checking whether target-x is already present before inserting x. This is O(n) time and O(n) space, versus O(n^2) for brute force."
+],
+[
+"Arrays and Hashing",
+"E",
+"Algorithmic Reasoning",
+"In an array of integers, return the value whose second occurrence appears earliest, e.g. [2,1,3,5,3,2] returns 3. How would you do it and what are the time and space costs?",
+"hash set;early exit;time-space trade-off",
+"Scan left to right with a set of seen values and return the first value already in the set. O(n) time and O(n) space; a sort-based alternative loses the original order information."
+],
+[
+"Arrays and Hashing",
+"M",
+"Coding",
+"Group the words [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"] into anagram groups. Describe the key you would use and the complexity for n words of length at most k.",
+"hash map of canonical keys;sorted string key;character count key",
+"Use a canonical key per word: the sorted letters (O(k log k)) or a 26-length count tuple (O(k)). Append each word to a dict keyed by it, giving O(n*k log k) or O(n*k) time overall."
+],
+[
+"Arrays and Hashing",
+"M",
+"Algorithmic Reasoning",
+"Find the length of the longest run of consecutive integers (in any order) in [100,4,200,1,3,2] in O(n) time. Explain why the approach is linear despite the nested loop.",
+"hash set;sequence start detection;amortized analysis",
+"Put all numbers in a set and only start counting from numbers x where x-1 is absent, then extend while x+1 exists. Each element is visited at most twice, so it is O(n); the answer here is 4 (1,2,3,4)."
+],
+[
+"Arrays and Hashing",
+"M",
+"Problem Solving",
+"Count the contiguous subarrays whose sum equals k for an array that may contain negative numbers, e.g. nums=[1,2,3], k=3 gives 2. Why does a sliding window fail here?",
+"prefix sums;hash map of counts;negative numbers break windows",
+"Track running prefix sum and a map of prefix-sum frequencies; for each position add count[prefix-k] to the answer. Sliding windows need monotonic sums, which negatives violate; this is O(n) time and O(n) space."
+],
+[
+"Arrays and Hashing",
+"H",
+"Optimization",
+"Return an array where output[i] is the product of all elements except nums[i], without using division and in O(n) time with O(1) extra space beyond the output. Input [1,2,3,4] gives [24,12,8,6].",
+"prefix products;suffix products;output array reuse",
+"Fill output with prefix products left to right, then sweep right to left multiplying by a running suffix product held in one variable. This handles zeros correctly and is O(n) time, O(1) extra space."
+],
+[
+"Arrays and Hashing",
+"M",
+"Algorithmic Reasoning",
+"Return the k most frequent elements of an array of n integers in better than O(n log n). Describe a bucket-based approach.",
+"frequency map;bucket sort by count;O(n) time",
+"Count frequencies in a hash map, then place each value in a bucket indexed by its count (max count is n) and read buckets from highest to lowest until k items are collected. This is O(n) time; a size-k heap gives O(n log k)."
+],
+[
+"Arrays and Hashing",
+"H",
+"Algorithmic Reasoning",
+"Find the smallest missing positive integer in an unsorted array such as [3,4,-1,1] (answer 2) in O(n) time and O(1) extra space.",
+"in-place cyclic placement;index as hash;bounds 1..n",
+"The answer lies in 1..n+1, so swap each value v in 1..n into index v-1 until it sits correctly or is out of range or duplicate. Then the first index i with nums[i]!=i+1 gives i+1; each swap places one element, so it is O(n)."
+],
+[
+"Sliding Window",
+"E",
+"Coding",
+"Compute the maximum sum of any contiguous subarray of fixed size k in [2,1,5,1,3,2] with k=3. Show how you avoid recomputing each window sum.",
+"fixed window;rolling sum;O(n)",
+"Compute the first window sum, then slide by adding the entering element and subtracting the leaving one, tracking the maximum. This gives 9 (5+1+3) in O(n) time and O(1) space."
+],
+[
+"Sliding Window",
+"M",
+"Coding",
+"Find the length of the longest substring without repeating characters in \"abcabcbb\" (answer 3). Describe the window invariant and the complexity.",
+"two pointers;last-seen index map;window invariant",
+"Keep a map of each character's last index and move the left pointer to max(left, last+1) when a repeat is found. The window always holds unique characters; time O(n), space O(min(n, alphabet))."
+],
+[
+"Sliding Window",
+"M",
+"Problem Solving",
+"Given positive integers [2,3,1,2,4,3] and target 7, find the minimal length of a contiguous subarray with sum at least 7 (answer 2). Why is a shrinking window valid here?",
+"variable window;positive values;shrink while condition holds",
+"Expand right adding values, and while the sum is >= target record the length and shrink from the left. Because all values are positive, shrinking monotonically reduces the sum, so each index moves once: O(n)."
+],
+[
+"Sliding Window",
+"H",
+"Algorithmic Reasoning",
+"Find the minimum window of s=\"ADOBECODEBANC\" that contains all characters of t=\"ABC\" (answer \"BANC\"). Describe the data structures and the amortized cost.",
+"character need counts;formed counter;expand then contract",
+"Keep a count map of needed characters and a counter of how many are satisfied; expand right until all are met, then contract left while still valid, recording the best window. Each pointer moves at most n times: O(|s|+|t|)."
+],
+[
+"Sliding Window",
+"M",
+"Coding",
+"Find the longest substring of s that contains at most k distinct characters, for example s=\"eceba\", k=2 gives 3 (\"ece\"). Outline the algorithm.",
+"variable window;frequency map;distinct count",
+"Maintain a frequency map for the window; when distinct characters exceed k, advance the left pointer decrementing counts and deleting zeros. Record the maximum window length; O(n) time, O(k) space."
+],
+[
+"Sliding Window",
+"H",
+"Optimization",
+"Compute the maximum of every window of size 3 in [1,3,-1,-3,5,3,6,7] (result [3,3,5,5,6,7]) in O(n). Explain the data structure and the invariant.",
+"monotonic deque;store indices;evict out-of-window",
+"Keep a deque of indices whose values are decreasing; pop from the back while the new value is larger, pop from the front when its index leaves the window, and the front is the max. Each index is pushed and popped once, so O(n)."
+],
+[
+"Sliding Window",
+"M",
+"Problem Solving",
+"Design a hit counter that reports the number of requests in the last 300 seconds, with hit(timestamp) and count(timestamp) calls arriving in nondecreasing time. Compare a queue with a fixed bucket array.",
+"queue of timestamps;eviction on read;fixed 300 buckets",
+"A deque of timestamps evicts entries older than t-300 on each call (amortized O(1), memory proportional to hits). A 300-slot circular array of (second,count) pairs gives O(300) worst case count and bounded memory under heavy traffic."
+],
+[
+"Sliding Window",
+"M",
+"Algorithmic Reasoning",
+"Given s=\"AABABBA\" and k=1 replacement, find the longest substring that can become all one repeated letter (answer 4). Why can the window keep a stale maxFreq value?",
+"window validity;max frequency;replacements <= k",
+"A window is valid when length - maxFreq <= k; slide right and shrink by one step when invalid. maxFreq never needs to decrease because only a larger maxFreq can produce a longer answer, giving O(n) time and O(26) space."
+],
+[
+"Binary Search",
+"E",
+"Coding",
+"Implement lower_bound: given a sorted array and a value x, return the first index whose element is >= x (or n if none). State the loop invariant you use.",
+"half-open interval;loop invariant;boundary handling",
+"Use lo=0, hi=n and while lo<hi set mid=lo+(hi-lo)//2; if a[mid]<x then lo=mid+1 else hi=mid. The invariant is that the answer lies in [lo,hi]; this takes O(log n) and handles duplicates by returning the leftmost."
+],
+[
+"Binary Search",
+"M",
+"Problem Solving",
+"Search for a target in a rotated sorted array without duplicates, e.g. [4,5,6,7,0,1,2] with target 0 returns index 4, in O(log n). Explain how you decide which half to discard.",
+"rotated array;identify sorted half;range check",
+"At each mid, one half is sorted: compare a[lo] with a[mid] to find it, then check whether the target lies within that sorted half's range to choose the side. This is O(log n) time and O(1) space."
+],
+[
+"Binary Search",
+"M",
+"Optimization",
+"Packages with weights [1,2,3,4,5,6,7,8,9,10] must be shipped in order within 5 days. Find the minimum ship capacity (answer 15) and explain the search space and feasibility check.",
+"binary search on the answer;monotonic feasibility;greedy check",
+"Binary search capacity between max(weight)=10 and sum=55; a capacity is feasible if greedily packing in order needs at most 5 days. Feasibility is monotonic, so total cost is O(n log(sum))."
+],
+[
+"Binary Search",
+"M",
+"Algorithmic Reasoning",
+"Find any peak element (greater than both neighbours) in an array of distinct integers in O(log n), such as [1,2,1,3,5,6,4]. Why does comparing a[mid] with a[mid+1] work?",
+"uphill direction;boundary as negative infinity;discard half",
+"If a[mid]<a[mid+1], a peak must exist to the right because values rise and the array edge is treated as minus infinity; otherwise a peak exists at mid or left. Halving gives O(log n)."
+],
+[
+"Binary Search",
+"H",
+"Algorithmic Reasoning",
+"Find the median of two sorted arrays of sizes m and n in O(log(min(m,n))). Describe the partition idea and the conditions that make a partition correct.",
+"partition of smaller array;max-left <= min-right;sentinel infinities",
+"Binary search a cut i in the shorter array and derive j so the left parts hold half the elements; the cut is right when maxLeftA<=minRightB and maxLeftB<=minRightA. The median comes from those boundary values, using infinity sentinels at the edges."
+],
+[
+"Binary Search",
+"M",
+"Coding",
+"Compute floor(sqrt(n)) for n up to 2^31-1 without using a library sqrt. Show how to avoid overflow in the comparison.",
+"binary search on answer;overflow-safe comparison;integer arithmetic",
+"Search x in [0,n] for the largest x with x*x<=n, comparing mid <= n // mid instead of mid*mid <= n to avoid overflow in fixed-width integers. O(log n) time, O(1) space."
+],
+[
+"Binary Search",
+"E",
+"Debugging",
+"This search can hang. Find and fix the bug: lo,hi=0,len(a); while lo<hi: mid=(lo+hi)//2; if a[mid]<x: lo=mid; else: hi=mid; return lo.",
+"infinite loop;progress guarantee;off-by-one",
+"When hi=lo+1 and a[lo]<x, mid equals lo and lo=mid never advances, looping forever. Fix with lo=mid+1 so the interval strictly shrinks each iteration."
+],
+[
+"Binary Search",
+"M",
+"Practical",
+"A regression was introduced somewhere in 1,000,000 ordered commits and a test can tell whether a given commit is good or bad. What is the maximum number of test runs needed to find the first bad commit, and why?",
+"bisection;monotonic predicate;log2 bound",
+"Because commits after the first bad one are all bad, the predicate is monotonic and bisection halves the range each test, needing ceil(log2(1,000,000)) = 20 runs. This is the idea behind git bisect."
+],
+[
+"Linked Lists",
+"E",
+"Coding",
+"Reverse a singly linked list 1->2->3->4 iteratively. Name the pointers you maintain and the complexity.",
+"prev/curr/next pointers;in-place reversal;O(n) time O(1) space",
+"Walk the list saving next, pointing curr.next to prev, then advancing prev and curr; return prev. One pass, O(n) time and O(1) extra space."
+],
+[
+"Linked Lists",
+"E",
+"Algorithmic Reasoning",
+"How can you detect whether a singly linked list has a cycle using O(1) extra memory?",
+"Floyd tortoise and hare;fast and slow pointers;O(1) space",
+"Advance one pointer by one node and another by two; if they ever meet there is a cycle, and if the fast pointer reaches null there is none. O(n) time and O(1) space."
+],
+[
+"Linked Lists",
+"M",
+"Algorithmic Reasoning",
+"After Floyd's algorithm finds that two pointers meet inside a cycle, how do you find the node where the cycle begins, and why does it work?",
+"cycle entry;reset pointer to head;distance equation",
+"Reset one pointer to the head and keep the other at the meeting point, then move both one step at a time; they meet at the cycle entry. This follows because the distance from head to entry equals the distance from the meeting point to the entry modulo the cycle length."
+],
+[
+"Linked Lists",
+"M",
+"Coding",
+"Merge two sorted linked lists 1->3->5 and 2->4->6 into one sorted list by relinking nodes. What makes the code simpler and what is the complexity?",
+"dummy head node;node relinking;O(n+m)",
+"Use a dummy head and a tail pointer, repeatedly attaching the smaller of the two current nodes, then appending the remaining list. O(n+m) time and O(1) extra space with no new nodes allocated."
+],
+[
+"Linked Lists",
+"M",
+"Problem Solving",
+"Remove the n-th node from the end of a singly linked list in a single pass. Explain the two-pointer gap technique and an edge case.",
+"two pointers with gap;dummy node;remove head edge case",
+"Advance a lead pointer n steps ahead of a trailing pointer starting at a dummy node, then move both until lead reaches the end; trailing.next is the node to remove. The dummy node handles removing the head; O(L) time, O(1) space."
+],
+[
+"Linked Lists",
+"M",
+"Problem Solving",
+"Check whether a singly linked list is a palindrome in O(n) time and O(1) extra space, e.g. 1->2->2->1.",
+"find middle;reverse second half;compare and restore",
+"Locate the middle with slow/fast pointers, reverse the second half in place, compare it with the first half, and optionally reverse it back to restore the list. O(n) time, O(1) space."
+],
+[
+"Linked Lists",
+"H",
+"Coding",
+"Reverse the nodes of a linked list k at a time (1->2->3->4->5 with k=3 gives 3->2->1->4->5), leaving a final group shorter than k unchanged. Describe the approach.",
+"group reversal;check k nodes exist;reconnect group boundaries",
+"For each group first verify k nodes remain, reverse those k nodes in place, and connect the previous group's tail to the new head and the group's old head to the next group. O(n) time, O(1) extra space iteratively."
+],
+[
+"Linked Lists",
+"H",
+"Optimization",
+"Deep-copy a linked list where each node has next and an arbitrary random pointer, using O(1) extra space beyond the copy. Describe the interleaving technique.",
+"interleave copies;set random pointers;separate lists",
+"Insert each copy right after its original, set copy.random = original.random.next, then unweave the two lists restoring the original. Three passes, O(n) time and O(1) extra space, avoiding a hash map."
+],
+[
+"Stacks and Queues",
+"E",
+"Coding",
+"Check whether a string of brackets is balanced: \"([{}])\" is valid while \"([)]\" is not. Describe the algorithm and edge cases.",
+"stack;matching pairs;empty-stack edge case",
+"Push opening brackets and on each closing bracket pop and verify it matches; the string is valid only if the stack is empty at the end. Handle a closing bracket on an empty stack as invalid; O(n) time and space."
+],
+[
+"Stacks and Queues",
+"M",
+"Coding",
+"Design a stack that supports push, pop, top and getMin all in O(1). Explain the extra storage.",
+"auxiliary min stack;store min with each entry;O(1) operations",
+"Keep a second stack (or pairs) recording the minimum at each depth, so push stores min(value, current min) and pop removes both. Every operation is O(1) at the cost of O(n) extra space."
+],
+[
+"Stacks and Queues",
+"M",
+"Algorithmic Reasoning",
+"For each element of [2,1,2,4,3] find the next greater element to its right in a circular array sense is not needed; use a linear array and output -1 if none ([4,2,4,-1,-1]). Give an O(n) method.",
+"monotonic stack;indices on stack;amortized O(n)",
+"Iterate with a stack of indices holding a decreasing sequence of values; when the current value exceeds the value at the stack top, pop and set that answer to the current value. Each index is pushed and popped once: O(n)."
+],
+[
+"Stacks and Queues",
+"M",
+"Coding",
+"Evaluate the reverse Polish notation expression [\"2\",\"1\",\"+\",\"3\",\"*\"] (result 9). How do you handle operand order for subtraction and division?",
+"operand stack;operand order;integer division semantics",
+"Push numbers; on an operator pop b then a and push a op b, so the first popped is the right operand. Be careful with truncation toward zero for division; O(n) time and O(n) space."
+],
+[
+"Stacks and Queues",
+"M",
+"Architecture",
+"Implement a FIFO queue using only two stacks and explain why push and pop are amortized O(1).",
+"two stacks;lazy transfer;amortized analysis",
+"Push onto an input stack; on pop, if the output stack is empty move all elements from input to output (reversing order) and pop from output. Each element moves at most once, so the amortized cost per operation is O(1)."
+],
+[
+"Stacks and Queues",
+"H",
+"Algorithmic Reasoning",
+"Find the largest rectangle area in the histogram heights [2,1,5,6,2,3] (answer 10). Explain the stack-based O(n) solution.",
+"monotonic increasing stack;width from boundaries;sentinel bar",
+"Keep a stack of indices with increasing heights; when a shorter bar arrives pop and compute area using the popped height and width between the new top and the current index. A sentinel zero bar flushes the stack; O(n)."
+],
+[
+"Stacks and Queues",
+"M",
+"Coding",
+"Decode the string \"3[a2[c]]\" into \"accaccacc\". Explain how a stack handles nesting.",
+"stack of counts and strings;nested repetition;parsing digits",
+"Maintain a stack of (previous string, repeat count); on '[' push the current string and count, and on ']' pop and set current = previous + current*count. Multi-digit counts are accumulated while reading digits; O(output length)."
+],
+[
+"Stacks and Queues",
+"M",
+"Practical",
+"Simplify the Unix path \"/a/./b/../../c/\" to its canonical form (answer \"/c\"). Describe the algorithm and edge cases.",
+"split on slash;stack of components;dot and double dot",
+"Split on '/', skip empty and '.', pop for '..' if the stack is non-empty, otherwise push the name, then join with '/' prefixed by '/'. Going above root stays at root; O(n)."
+],
+[
+"Binary Trees",
+"E",
+"Coding",
+"Compute the maximum depth of a binary tree. Give both a recursive and an iterative formulation and discuss stack depth risk.",
+"recursion;BFS level counting;worst-case skewed tree",
+"Recursively return 1+max(depth(left),depth(right)), or count levels in a BFS using a queue. O(n) time; recursion depth equals the height, which is O(n) for a skewed tree, so use iteration if depth may be large."
+],
+[
+"Binary Trees",
+"M",
+"Debugging",
+"A validator checks a BST by only verifying node.left.val < node.val < node.right.val at each node. Show why it is wrong and give the correct approach.",
+"global bounds;inorder property;counterexample",
+"Tree 5 with right child 7 whose left child is 3 passes local checks but violates the BST rule. Pass (low, high) bounds down the recursion, or verify that an inorder traversal is strictly increasing; O(n) time."
+],
+[
+"Binary Trees",
+"M",
+"Algorithmic Reasoning",
+"Find the lowest common ancestor of two nodes in a general binary tree (not a BST), and explain how the solution changes for a BST.",
+"post-order recursion;return found node;BST value comparison",
+"In a general tree recurse: if the node is p or q return it, and if both subtrees return non-null the current node is the LCA, else return the non-null side; O(n). In a BST walk down comparing values to p and q, taking O(h)."
+],
+[
+"Binary Trees",
+"M",
+"Coding",
+"Return the level-order traversal of a binary tree as a list of lists, such as [[3],[9,20],[15,7]]. How do you separate levels?",
+"BFS;queue;level size snapshot",
+"Use a queue and for each level process exactly the number of nodes in the queue at the start of that level, collecting their values and enqueuing children. O(n) time and O(width) space."
+],
+[
+"Binary Trees",
+"H",
+"Architecture",
+"Design a serialization format and algorithm to convert a binary tree to a string and back, handling null children. Compare preorder with null markers and level-order.",
+"preorder with null markers;unique reconstruction;deserialization with iterator",
+"Serialize preorder emitting a sentinel such as '#' for nulls; deserialize by consuming tokens recursively, which reconstructs the tree uniquely. Level-order with nulls also works; both are O(n)."
+],
+[
+"Binary Trees",
+"H",
+"Algorithmic Reasoning",
+"Compute the maximum path sum in a binary tree where a path may start and end at any nodes and node values can be negative. Explain what each recursive call returns versus what it records.",
+"post-order DP;gain vs best-path split;clamp negatives to zero",
+"Each call returns the best downward gain from the node (value + max(0, best child gain)) while updating a global answer with value + left gain + right gain. O(n) time, O(h) space."
+],
+[
+"Binary Trees",
+"M",
+"Problem Solving",
+"Find the k-th smallest element in a BST. How would you adapt the structure if the tree is modified often and k-th queries are frequent?",
+"inorder traversal;early stop;subtree size augmentation",
+"An iterative inorder traversal stops after k visits, taking O(h+k). For frequent queries store subtree sizes in each node so the k-th element is found in O(h) by comparing k with left size, updating sizes on insert and delete."
+],
+[
+"Binary Trees",
+"M",
+"Algorithmic Reasoning",
+"Rebuild a binary tree from preorder [3,9,20,15,7] and inorder [9,3,15,20,7]. Describe the algorithm and how to make it O(n).",
+"root from preorder;split inorder;value-to-index map",
+"The first preorder element is the root; locate it in inorder to split left and right subtrees and recurse on the matching preorder slices. A hash map of value->inorder index avoids linear searches, giving O(n) time (distinct values assumed)."
+],
+[
+"Graph Algorithms",
+"M",
+"Coding",
+"Count the islands in a grid of '1' (land) and '0' (water) where connectivity is 4-directional. Describe the traversal, visited handling and complexity.",
+"DFS or BFS flood fill;visited marking;O(rows*cols)",
+"Scan every cell; on an unvisited land cell increment the count and flood-fill its component, marking cells visited (or sinking them). O(R*C) time; use BFS or an explicit stack to avoid recursion depth issues on big grids."
+],
+[
+"Graph Algorithms",
+"M",
+"Problem Solving",
+"Find the shortest path length from the top-left to the bottom-right of a grid with walls, moving in 4 directions with unit cost. Which algorithm and why?",
+"BFS;queue with distance;visited on enqueue",
+"BFS explores in order of distance, so the first time you reach the target is the shortest path; mark cells visited when enqueued to avoid duplicates. O(R*C) time and space."
+],
+[
+"Graph Algorithms",
+"M",
+"Algorithmic Reasoning",
+"Given n courses and prerequisite pairs, decide whether all courses can be finished. Explain two ways to detect the impossible case.",
+"directed graph;Kahn topological sort;cycle detection",
+"Build a directed graph and run Kahn's algorithm with in-degrees; if fewer than n courses are processed there is a cycle. DFS with a three-color (unvisited, visiting, done) state also detects back edges; both are O(V+E)."
+],
+[
+"Graph Algorithms",
+"M",
+"Conceptual",
+"Why does Dijkstra's algorithm fail on graphs with negative edge weights, and what would you use instead? Include complexities.",
+"greedy finalization;negative edges;Bellman-Ford",
+"Dijkstra finalizes the closest unvisited node assuming later paths cannot be shorter, which a negative edge can violate. Use Bellman-Ford in O(VE) (which also detects negative cycles); Dijkstra with a heap is O((V+E) log V)."
+],
+[
+"Graph Algorithms",
+"H",
+"Algorithmic Reasoning",
+"Find the cheapest price from src to dst with at most K stops given flight edges (u,v,price). Why is plain Dijkstra insufficient, and what do you do instead?",
+"state includes stops;Bellman-Ford limited rounds;BFS by layers",
+"The cheapest path may use more stops than allowed, so the state must include the stop count. Run K+1 rounds of Bellman-Ford relaxation using a copy of the previous distances, in O(K*E), or Dijkstra over (node, stops) states."
+],
+[
+"Graph Algorithms",
+"M",
+"Optimization",
+"Given 1e5 nodes and a stream of undirected edges, report the number of connected components after each edge. Describe the structure and optimizations.",
+"union-find;path compression;union by rank",
+"Use disjoint-set union: each successful union of different roots decrements the component count. With path compression and union by size each operation is nearly constant (inverse Ackermann amortized)."
+],
+[
+"Graph Algorithms",
+"H",
+"Algorithmic Reasoning",
+"Compute the shortest transformation length from \"hit\" to \"cog\" changing one letter at a time through the dictionary [hot,dot,dog,lot,log,cog] (answer 5). How do you build neighbours efficiently?",
+"BFS on implicit graph;wildcard buckets;shortest path",
+"Treat words as nodes and run BFS; generate neighbours via wildcard patterns like h*t mapped to word lists, avoiding comparing all pairs. Cost is O(N*L^2) for N words of length L; bidirectional BFS can speed it further."
+],
+[
+"Graph Algorithms",
+"M",
+"Problem Solving",
+"In a grid where 2 is a rotten orange, 1 fresh and 0 empty, rot spreads to 4-neighbours each minute. Compute the minutes until no fresh orange remains, or -1 if impossible.",
+"multi-source BFS;level-by-level time;unreachable detection",
+"Enqueue all initially rotten oranges together and BFS by minute, counting fresh oranges as they rot. If any fresh remain at the end return -1; O(R*C)."
+],
+[
+"Heaps and Priority Queues",
+"E",
+"Optimization",
+"You must keep the 100 largest values from a stream of 10 million numbers using minimal memory. Which structure do you use and what is the cost?",
+"min-heap of size k;compare with root;O(n log k)",
+"Maintain a min-heap of size 100; for each new value, if it is larger than the root replace the root and sift down. O(n log k) time and O(k) memory, and the heap holds the top 100 at the end."
+],
+[
+"Heaps and Priority Queues",
+"M",
+"Coding",
+"Merge k sorted linked lists (or arrays) with N total elements into one sorted list. Explain the heap approach and complexity versus pairwise merging.",
+"k-way merge;min-heap of heads;O(N log k)",
+"Push each list's head into a min-heap, repeatedly pop the smallest and push its successor. This costs O(N log k) time and O(k) heap space; merging lists one after another can degrade to O(N*k)."
+],
+[
+"Heaps and Priority Queues",
+"M",
+"Algorithmic Reasoning",
+"Design a structure supporting addNum(x) and findMedian() over a stream. Describe the heaps used and the costs.",
+"two heaps;balance sizes;O(log n) insert O(1) median",
+"Keep a max-heap for the lower half and a min-heap for the upper half, rebalancing so sizes differ by at most one. Insert is O(log n) and the median is read from one or both tops in O(1)."
+],
+[
+"Heaps and Priority Queues",
+"M",
+"Problem Solving",
+"A CPU must run tasks [A,A,A,B,B,B] with at least n=2 idle-or-other slots between identical tasks. What is the minimum time (answer 8) and how do you compute it?",
+"greedy scheduling;max frequency formula;idle slots",
+"With max frequency f and count m of tasks having that frequency, time is max(len(tasks), (f-1)*(n+1)+m) = (3-1)*3+2 = 8. A heap simulation of the most frequent tasks gives the same result."
+],
+[
+"Heaps and Priority Queues",
+"H",
+"Problem Solving",
+"Given meeting intervals [[0,30],[5,10],[15,20]], find the minimum number of rooms required (answer 2). Describe a heap-based and a sweep-based approach.",
+"sort by start;min-heap of end times;sweep line",
+"Sort by start and keep a min-heap of end times: if the earliest end <= the new start reuse that room (pop), then push the new end; heap size is the answer. Sweeping sorted starts and ends separately also works; O(n log n)."
+],
+[
+"Heaps and Priority Queues",
+"M",
+"Optimization",
+"Return the k closest points to the origin from n points. Compare a heap with quickselect and state complexities.",
+"max-heap of size k;quickselect;squared distance",
+"A max-heap of size k on squared distance (no sqrt needed) gives O(n log k); quickselect gives O(n) average but O(n^2) worst case and mutates the array. Choose the heap for streams or small k."
+],
+[
+"Heaps and Priority Queues",
+"M",
+"Coding",
+"Rearrange the string \"aab\" so that no two adjacent characters are equal (\"aba\"), or report impossibility. Describe the greedy heap algorithm and the feasibility condition.",
+"max-heap by frequency;alternate top two;feasibility max count <= (n+1)/2",
+"Repeatedly take the two most frequent characters from a max-heap, append them, decrement and re-push. It is impossible when the highest frequency exceeds ceil(n/2); runs in O(n log A)."
+],
+[
+"Heaps and Priority Queues",
+"H",
+"Algorithmic Reasoning",
+"Given k sorted lists, find the smallest range that includes at least one number from each list, e.g. [[4,10,15,24,26],[0,9,12,20],[5,18,22,30]] gives [20,24]. Outline the heap method.",
+"min-heap of one element per list;track current max;advance minimum",
+"Keep one pointer per list in a min-heap and track the current maximum; the range is [heap min, max]. Repeatedly pop the min, update the best range, and push the next element from that list until a list is exhausted; O(N log k)."
+],
+[
+"Dynamic Programming",
+"E",
+"Algorithmic Reasoning",
+"Count the distinct ways to climb n stairs taking 1 or 2 steps at a time. Show the recurrence and how to reduce space to O(1).",
+"recurrence;Fibonacci pattern;rolling variables",
+"ways(n)=ways(n-1)+ways(n-2) with base cases 1 and 2, which is the Fibonacci sequence. Keep only the last two values for O(n) time and O(1) space."
+],
+[
+"Dynamic Programming",
+"M",
+"Problem Solving",
+"Maximize the money robbed from houses in a line [2,7,9,3,1] without robbing two adjacent houses (answer 12). Give the recurrence and the space-optimized form.",
+"state definition;take or skip recurrence;O(1) space",
+"dp[i]=max(dp[i-1], dp[i-2]+nums[i]); only the previous two values are needed, so time is O(n) and space O(1). Here robbing 2+9+1 yields 12."
+],
+[
+"Dynamic Programming",
+"M",
+"Algorithmic Reasoning",
+"Find the fewest coins from denominations [1,2,5] to make 11 (answer 3), and explain how you detect that an amount such as 3 with coins [2] is impossible.",
+"unbounded knapsack;dp over amounts;infinity sentinel",
+"dp[a]=min(dp[a-c]+1) over coins c, with dp[0]=0 and infinity elsewhere; if dp[amount] stays infinity return -1. O(amount*coins) time and O(amount) space; greedy fails for some coin systems."
+],
+[
+"Dynamic Programming",
+"M",
+"Optimization",
+"Find the length of the longest strictly increasing subsequence in [10,9,2,5,3,7,101,18] (answer 4). Present both the O(n^2) DP and the O(n log n) method.",
+"dp over ending index;tails array;binary search replacement",
+"O(n^2): dp[i]=1+max(dp[j]) for j<i with a[j]<a[i]. O(n log n): keep a tails array where tails[k] is the smallest tail of an increasing subsequence of length k+1, and binary-search the position for each element; the array length is the answer."
+],
+[
+"Dynamic Programming",
+"M",
+"Algorithmic Reasoning",
+"Compute the minimum edit distance (insert, delete, replace) between \"horse\" and \"ros\" (answer 3). Define the DP table and its complexity.",
+"2D dp table;transitions;space optimization to two rows",
+"dp[i][j] is the cost to convert the first i characters of a into the first j of b: equal chars copy dp[i-1][j-1], else 1+min(insert, delete, replace). O(mn) time and O(min(m,n)) space with rolling rows."
+],
+[
+"Dynamic Programming",
+"M",
+"Coding",
+"Solve the 0/1 knapsack with weights [1,3,4,5], values [1,4,5,7] and capacity 7. Explain why the 1D version must iterate capacity downward.",
+"0/1 knapsack;1D dp;reverse iteration",
+"Use dp[w]=max(dp[w], dp[w-wt]+val) and loop w from capacity down to wt so each item is used at most once; iterating upward would reuse an item (unbounded). Answer 9 (weights 3+4); O(nW) time, O(W) space."
+],
+[
+"Dynamic Programming",
+"M",
+"Problem Solving",
+"Decide whether [1,5,11,5] can be split into two subsets with equal sums (answer true). Reduce it to a known DP and give the complexity.",
+"subset sum;target is half total;boolean dp",
+"If the total is odd answer false; otherwise check whether some subset sums to total/2 using boolean dp[s] iterated downward per number. O(n*sum) time and O(sum) space; here 11 equals 1+5+5."
+],
+[
+"Dynamic Programming",
+"H",
+"Algorithmic Reasoning",
+"Implement regular expression matching supporting '.' and '*' (star means zero or more of the preceding element) for patterns like s=\"aab\", p=\"c*a*b\" (true). Define the DP states and transitions.",
+"2D dp;star as zero or more;transition cases",
+"dp[i][j] means s[:i] matches p[:j]. For '*' at p[j-1], either skip the pair (dp[i][j-2]) or, if the preceding element matches s[i-1], consume a character (dp[i-1][j]); otherwise match directly. O(mn) time and space."
+],
+[
+"Greedy and Intervals",
+"M",
+"Coding",
+"Merge overlapping intervals [[1,3],[2,6],[8,10],[15,18]] into [[1,6],[8,10],[15,18]]. What is the key step and complexity?",
+"sort by start;extend last interval;O(n log n)",
+"Sort by start, then for each interval either extend the last merged interval's end when start <= last end or append a new one. Sorting dominates: O(n log n) time and O(n) output."
+],
+[
+"Greedy and Intervals",
+"M",
+"Problem Solving",
+"Insert a new interval [4,8] into the sorted, non-overlapping list [[1,2],[3,5],[6,7],[8,10],[12,16]] and merge as needed. Can this be done in O(n)?",
+"three-phase scan;no sorting needed;overlap condition",
+"Add all intervals ending before the new one starts, merge all that overlap by taking min start and max end, then append the rest. Because the list is sorted this is a single O(n) pass, giving [[1,2],[3,10],[12,16]]."
+],
+[
+"Greedy and Intervals",
+"M",
+"Algorithmic Reasoning",
+"What is the minimum number of intervals to remove from [[1,2],[2,3],[3,4],[1,3]] so the rest do not overlap (answer 1)? Explain the greedy rule and why it is optimal.",
+"sort by end time;earliest finishing first;exchange argument",
+"Sort by end time and keep an interval whenever its start >= the last kept end; removals equal n minus kept count. Choosing the earliest finishing interval leaves the most room for the rest, shown by an exchange argument; O(n log n)."
+],
+[
+"Greedy and Intervals",
+"M",
+"Coding",
+"Determine whether you can reach the last index of [2,3,1,1,4] (true) where each value is the maximum jump length from that position. Give a greedy O(n) solution.",
+"furthest reachable;single pass;fail when index exceeds reach",
+"Track the furthest reachable index while scanning; if the current index exceeds it, return false, otherwise update it with i+nums[i]. O(n) time and O(1) space."
+],
+[
+"Greedy and Intervals",
+"E",
+"Optimization",
+"Given daily prices [7,1,5,3,6,4], find the maximum profit from one buy followed by one sell (answer 5). Explain the single-pass method.",
+"track minimum so far;max difference;O(n)",
+"Scan once keeping the lowest price seen so far and updating best = max(best, price - min_price). O(n) time and O(1) space; return 0 when prices only fall."
+],
+[
+"Greedy and Intervals",
+"M",
+"Problem Solving",
+"Gas stations in a circle have gas [1,2,3,4,5] and costs [3,4,5,1,2]. Find the starting index that lets you complete the loop (answer 3) or -1. Explain the O(n) greedy.",
+"total gas versus cost;reset start on deficit;circular route",
+"If total gas < total cost return -1. Otherwise scan keeping the running tank and, whenever it goes negative, set start to the next index and reset the tank; the final start works. O(n) time, O(1) space."
+],
+[
+"Greedy and Intervals",
+"H",
+"Algorithmic Reasoning",
+"Children in a line have ratings [1,0,2]; each gets at least one candy and a higher-rated neighbour must get more than the lower one. Find the minimum candies (answer 5) and the approach.",
+"two-pass greedy;left and right constraints;take the max",
+"Pass left to right giving candy[i]=candy[i-1]+1 when rating rises, then right to left taking max with candy[i+1]+1 when rating exceeds the right neighbour. Sum the array; O(n) time and O(n) space (O(1) with a slope technique)."
+],
+[
+"Greedy and Intervals",
+"M",
+"Algorithmic Reasoning",
+"Partition the string \"ababcbacadefegdehijhklij\" into as many parts as possible so each letter appears in at most one part (answer sizes [9,7,8]). Describe the greedy.",
+"last occurrence map;extend partition end;single scan",
+"Record each letter's last index, then scan: extend the current part's end to the max last index of letters seen, and cut when i equals that end. O(n) time and O(1) space for a fixed alphabet."
+]
+]

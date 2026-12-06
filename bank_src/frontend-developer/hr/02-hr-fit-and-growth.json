@@ -1,0 +1,626 @@
+[
+ [
+  "Resume Walkthrough",
+  "E",
+  "Conceptual",
+  "Walk me through the most recent entry on your resume and tell me what you would want me to remember about it.",
+  "role scope;key outcome;relevance to this job",
+  "A strong answer states the role, the team and product in one line, names one or two concrete outcomes, and ties them to what this job needs. It stays concise and invites follow-up questions."
+ ],
+ [
+  "Resume Walkthrough",
+  "E",
+  "Practical",
+  "Which line on your resume are you proudest of, and how would you back it up if I asked for details?",
+  "evidence;specific numbers;personal contribution",
+  "Pick a line you can explain end to end, describing the problem, your specific actions, the measurable result and what you would do differently. Being able to give detail is what makes the claim credible."
+ ],
+ [
+  "Resume Walkthrough",
+  "M",
+  "Project Discussion",
+  "Your resume lists React, Vue and Angular. Which are you truly strongest in, and how do you make that distinction honestly?",
+  "honest self-assessment;depth versus exposure;transferable concepts",
+  "Name the one you have shipped most with and can debug deeply, describe the others as working familiarity with examples, and explain that component, state and rendering concepts transfer. Honesty about depth builds trust."
+ ],
+ [
+  "Resume Walkthrough",
+  "M",
+  "Conceptual",
+  "How do you decide which projects to leave off your resume, and what do you do when an interviewer asks about one you omitted?",
+  "relevance filtering;brevity;candid follow-up",
+  "Keep items relevant to the target role and cut weaker or outdated ones so the strongest stand out. If asked about an omitted project, answer directly and briefly without regret or embellishment."
+ ],
+ [
+  "Resume Walkthrough",
+  "M",
+  "Practical",
+  "I see a technology on your resume that you used only briefly. How would you explain your actual depth with it?",
+  "accurate scoping;specific usage;willingness to learn",
+  "Say exactly what you built with it, for how long and what you did not touch, then explain how you would close the gap. Understating or overstating both hurt, so be precise."
+ ],
+ [
+  "Resume Walkthrough",
+  "M",
+  "Problem Solving",
+  "Your resume says you improved page speed by 40 percent. What questions should you be ready to answer about that claim?",
+  "baseline and metric;measurement method;your own contribution",
+  "Be ready to name the metric such as LCP or load time, the baseline, how and where it was measured, which changes caused the gain and which parts were yours versus the team's."
+ ],
+ [
+  "Resume Walkthrough",
+  "H",
+  "Case Study",
+  "Suppose we find that a date on your resume does not match what a past employer reports. How would you handle that conversation?",
+  "transparency;taking ownership;correcting records",
+  "Acknowledge it at once, explain the reason plainly whether it was a mistake or a rounding choice, offer documents to confirm the true dates and avoid blame. Quick, honest correction protects credibility."
+ ],
+ [
+  "Resume Walkthrough",
+  "H",
+  "Trade-off",
+  "Would you rather present a long list of technologies or a short list with deep stories behind each? Defend your choice for a frontend role.",
+  "breadth versus depth;signal quality;credibility",
+  "A short list backed by concrete stories gives stronger signal and survives follow-up questions, while a long list invites doubt. Mention breadth briefly only where it is relevant to the role."
+ ],
+ [
+  "Education and Learning Path",
+  "E",
+  "Conceptual",
+  "How has your formal education prepared you for frontend work, and where did you have to learn on your own?",
+  "fundamentals gained;self-taught gaps;practical application",
+  "Credit the fundamentals such as data structures, networking and software design, then name the practical frontend skills like CSS, frameworks and tooling that you built through projects. This shows you can learn independently."
+ ],
+ [
+  "Education and Learning Path",
+  "E",
+  "Practical",
+  "Which course, bootcamp or tutorial shaped your frontend thinking the most, and what did you take from it?",
+  "specific takeaway;applied learning;reflection",
+  "Name the resource, the single most useful idea it gave you and a place where you applied it. Specific impact is more convincing than a list of courses."
+ ],
+ [
+  "Education and Learning Path",
+  "M",
+  "Conceptual",
+  "You do not have a computer science degree. How do you reassure us about fundamentals such as data structures and networking?",
+  "fundamentals evidence;self-study;practical examples",
+  "Show fundamentals through work: explain how you use HTTP caching, complexity awareness in list rendering and the event loop, and mention any study you have done. Evidence from real problems beats claims."
+ ],
+ [
+  "Education and Learning Path",
+  "M",
+  "Practical",
+  "How do you decide what to study when a new frontend framework gains attention overnight?",
+  "signal versus hype;relevance to work;timeboxing",
+  "Check whether it solves a real problem you have, look at adoption, maturity and maintainers, and timebox a small prototype. Do not drop your core knowledge to chase novelty."
+ ],
+ [
+  "Education and Learning Path",
+  "M",
+  "Practical",
+  "Describe how you build a learning routine around a full-time job without burning out.",
+  "consistency;small blocks;rest",
+  "Use short, regular sessions tied to real goals, mix reading with building, protect rest days and review progress periodically. Sustainable routines outperform intense bursts."
+ ],
+ [
+  "Education and Learning Path",
+  "M",
+  "Problem Solving",
+  "What do you do when you realize the concept you are studying is far above your current level?",
+  "prerequisites;stepwise learning;seeking help",
+  "Step back to identify missing prerequisites, learn those first, use simpler examples and ask someone experienced when stuck. Return to the original topic with a stronger base."
+ ],
+ [
+  "Education and Learning Path",
+  "H",
+  "Trade-off",
+  "How would you decide between learning through structured courses and learning by building when picking up a topic like browser rendering internals?",
+  "learning styles;depth of mechanism;feedback loops",
+  "Combine them: read an authoritative explanation to get the mental model, then build experiments with the performance panel to confirm it. Structured material gives correctness, building gives retention."
+ ],
+ [
+  "Education and Learning Path",
+  "H",
+  "Problem Solving",
+  "How would you teach yourself accessibility well enough to review other people's code within a month?",
+  "learning plan;standards;practice with tools",
+  "Study WCAG basics and semantic HTML and ARIA, practice with a screen reader and keyboard-only testing, audit a few real pages with automated and manual tools, and compare your findings with experienced reviewers."
+ ],
+ [
+  "Adapting to Our Stack",
+  "E",
+  "Practical",
+  "If we use a framework you have never used, how will you become productive in your first two weeks?",
+  "official docs;existing code;asking questions",
+  "Work through the official getting-started material, read existing components and tests to learn conventions, take small tickets first and ask teammates targeted questions. Starting small builds speed safely."
+ ],
+ [
+  "Adapting to Our Stack",
+  "E",
+  "Conceptual",
+  "How do you react when a team decides to replace a tool you personally prefer?",
+  "open-mindedness;team decision;constructive input",
+  "Share your reasoning if useful, then support the decision and help with the transition. Tool preferences matter less than shared productivity and consistency."
+ ],
+ [
+  "Adapting to Our Stack",
+  "M",
+  "Scenario",
+  "Our codebase uses a legacy jQuery section alongside modern components. How do you feel about working in both?",
+  "pragmatism;legacy respect;incremental migration",
+  "Treat legacy code as the working product it is, learn its patterns, fix carefully with tests and migrate incrementally when the business case supports it. Avoid contempt for older code."
+ ],
+ [
+  "Adapting to Our Stack",
+  "M",
+  "Practical",
+  "How would you approach reading a large, unfamiliar frontend codebase on your first day?",
+  "entry points;running the app;tracing a feature",
+  "Run the app, locate the entry point and routing, trace one user flow through components, state and API calls, read tests and docs, and note questions to ask. Learn by following a real path."
+ ],
+ [
+  "Adapting to Our Stack",
+  "M",
+  "Problem Solving",
+  "What would you do if documentation for an internal component library is missing or outdated?",
+  "source reading;asking owners;updating docs",
+  "Read the source and stories, ask the maintainers, experiment in a sandbox and then contribute documentation so the next person benefits. Fixing the gap is part of being a good teammate."
+ ],
+ [
+  "Adapting to Our Stack",
+  "M",
+  "Trade-off",
+  "How do you judge whether to adopt a new library the team has not used before?",
+  "maintenance status;bundle cost;exit strategy",
+  "Check maintenance activity, licence, bundle size, accessibility, community support and how hard it would be to replace, then propose a small trial. Weigh benefit against long-term cost."
+ ],
+ [
+  "Adapting to Our Stack",
+  "H",
+  "Scenario",
+  "A senior engineer wants to rewrite the frontend in a framework you do not know. How do you contribute to that decision responsibly?",
+  "risk assessment;incremental alternatives;admitting knowledge gaps",
+  "Admit what you do not know, ask about goals, costs and migration plan, suggest a pilot or incremental strategy and evaluate it with evidence. Participate with questions rather than blocking or agreeing blindly."
+ ],
+ [
+  "Adapting to Our Stack",
+  "H",
+  "Trade-off",
+  "How do you balance personal interest in cutting-edge tools with the employer's need for stable, proven technology?",
+  "business priorities;experimentation outlets;risk management",
+  "Satisfy curiosity with side projects, spikes and internal talks, and propose new tools only with a clear business benefit and a limited-risk trial. Production should favour reliability."
+ ],
+ [
+  "Role Understanding",
+  "E",
+  "Conceptual",
+  "In your own words, what does a frontend developer own in a product team, and where does that ownership end?",
+  "user-facing behaviour;boundaries with backend;shared quality",
+  "A frontend developer owns the quality of what users see and interact with, including performance, accessibility and correctness of UI state, and works with backend and design on contracts and decisions at the edges."
+ ],
+ [
+  "Role Understanding",
+  "E",
+  "Conceptual",
+  "What is the difference between a frontend developer and a UI designer, and where do they overlap?",
+  "implementation versus design;shared concerns;collaboration",
+  "Designers define the experience and visual system, developers implement it in code with attention to behaviour and performance. They overlap on interaction details, responsiveness, states and design tokens."
+ ],
+ [
+  "Role Understanding",
+  "M",
+  "Practical",
+  "The job description says you will work closely with product. What do you expect that to look like day to day?",
+  "requirement refinement;feasibility feedback;shared planning",
+  "Expect to join refinement sessions, give effort and feasibility input, clarify edge cases early and demo work for feedback. Close collaboration reduces rework."
+ ],
+ [
+  "Role Understanding",
+  "M",
+  "Scenario",
+  "If you joined and found the role was mostly bug fixing rather than new features, how would you respond?",
+  "expectation gap;value of maintenance;raising concerns",
+  "Recognise that fixing bugs is valuable, learn from the patterns, and talk with your manager about the balance and your growth interests. Raise it constructively rather than complaining."
+ ],
+ [
+  "Role Understanding",
+  "M",
+  "Practical",
+  "What do you expect to do in your first ninety days that would make us feel hiring you was right?",
+  "ramp-up plan;early deliverables;relationship building",
+  "Learn the codebase and domain, ship a few small reliable changes, build working relationships, document what you learn and agree on goals with your manager. Visible steady progress matters."
+ ],
+ [
+  "Role Understanding",
+  "M",
+  "Conceptual",
+  "Which responsibilities in a frontend role do you think people most often underestimate?",
+  "accessibility;performance;cross-browser behaviour",
+  "People often underestimate accessibility, performance budgets, state edge cases, browser and device differences, and the communication work with designers and backend teams."
+ ],
+ [
+  "Role Understanding",
+  "H",
+  "Scenario",
+  "How would you handle being asked to take on duties outside the job description, such as basic backend or DevOps tasks?",
+  "flexibility;scope boundaries;growth versus overload",
+  "Be open when it serves the team and your growth, clarify expected scope and support, and discuss recognition and priorities if it keeps expanding. Helpfulness should not hide an unplanned role change."
+ ],
+ [
+  "Role Understanding",
+  "H",
+  "Scenario",
+  "What would you do if you realized after joining that the role is very different from how it was described in the interview?",
+  "communication;fact finding;decision options",
+  "Collect specific examples, speak to your manager early and neutrally, ask whether the change is temporary and discuss options. Decide after that conversation whether the fit still works."
+ ],
+ [
+  "Team Culture Fit",
+  "E",
+  "Conceptual",
+  "What kind of team culture helps you do your best frontend work?",
+  "psychological safety;clear communication;learning focus",
+  "Describe a team with open feedback, respectful reviews, clear priorities and room to experiment. Back each point with how it helps you do better work."
+ ],
+ [
+  "Team Culture Fit",
+  "E",
+  "Practical",
+  "How do you usually introduce yourself and settle in when you join a new team?",
+  "relationship building;curiosity;observing norms",
+  "Meet teammates one to one, ask how they work, observe norms in reviews and chat, and contribute early with small tasks. Being approachable speeds integration."
+ ],
+ [
+  "Team Culture Fit",
+  "M",
+  "Conceptual",
+  "Describe the working environment where you were least productive and what you learned from it.",
+  "self-awareness;environment factors;lessons",
+  "Be honest and avoid blaming: name conditions such as unclear goals or constant interruptions, show what you learned about your needs and how you would seek or shape better conditions."
+ ],
+ [
+  "Team Culture Fit",
+  "M",
+  "Practical",
+  "Our team has daily stand-ups and weekly demos. How comfortable are you showing unfinished UI work to others?",
+  "early feedback;vulnerability;iteration",
+  "Showing work early is valuable because it catches misunderstandings cheaply. Frame it as a work in progress, state what feedback you want and welcome input."
+ ],
+ [
+  "Team Culture Fit",
+  "M",
+  "Practical",
+  "How do you contribute to a team's culture beyond doing your assigned tickets?",
+  "helping others;sharing knowledge;positivity",
+  "Review pull requests thoughtfully, share findings, improve docs and tooling, help newcomers and recognise colleagues' work. Culture is built through small consistent actions."
+ ],
+ [
+  "Team Culture Fit",
+  "M",
+  "Trade-off",
+  "Would you prefer a team with heavy code review or one that merges quickly with light review? Which suits you and why?",
+  "quality versus speed;learning from review;risk tolerance",
+  "Heavy review improves quality and learning but slows delivery, while light review is faster but riskier. A good answer picks one with reasons and notes how to adapt, for example with automation."
+ ],
+ [
+  "Team Culture Fit",
+  "H",
+  "Scenario",
+  "You discover the team's unwritten norm is to stay online late. How do you respond while staying respectful and honest?",
+  "unwritten norms;boundaries;open conversation",
+  "Observe whether it is real expectation or habit, ask your manager about actual expectations and keep your commitments visible through reliable delivery. Set boundaries politely and let results speak."
+ ],
+ [
+  "Team Culture Fit",
+  "H",
+  "Problem Solving",
+  "How would you tell whether a team's stated values are real during your first month?",
+  "observation;behaviour versus statements;asking questions",
+  "Watch how decisions are made, how mistakes are treated, whether feedback flows both ways and how deadlines are handled. Compare behaviour with what was said in the interview."
+ ],
+ [
+  "Feedback and Growth",
+  "E",
+  "Conceptual",
+  "How do you react when a reviewer leaves many comments on your pull request?",
+  "receptiveness;separating self from code;learning",
+  "Treat comments as feedback on the code rather than on you, read them carefully, ask when something is unclear and apply patterns in later work. Gratitude and curiosity are the right tone."
+ ],
+ [
+  "Feedback and Growth",
+  "E",
+  "Practical",
+  "How often do you ask for feedback, and from whom?",
+  "regular cadence;multiple sources;specific requests",
+  "Ask regularly after milestones from your manager, peers and designers, and make requests specific rather than general. Frequent small feedback beats an annual review."
+ ],
+ [
+  "Feedback and Growth",
+  "M",
+  "Scenario",
+  "Describe feedback on your code that you initially disagreed with and how you decided what to do.",
+  "open mind;evidence;discussion",
+  "Explain how you listened, tested the claim against evidence or standards, asked for reasons and either adopted it or respectfully made your case. Show the decision was based on merit."
+ ],
+ [
+  "Feedback and Growth",
+  "M",
+  "Problem Solving",
+  "How do you turn vague feedback like 'this UI feels off' into something you can act on?",
+  "clarifying questions;examples;measurable criteria",
+  "Ask which element, what expectation and what comparison is in mind, review it together side by side with the design and then convert the findings into concrete changes. Confirm the fix with the person."
+ ],
+ [
+  "Feedback and Growth",
+  "M",
+  "Practical",
+  "How do you give feedback to a peer whose component is hard to maintain without hurting their confidence?",
+  "constructive tone;specific examples;collaboration",
+  "Begin with what works, point to specific code and its effect, suggest alternatives as questions and offer to pair. Focus on the code and shared goals rather than the person."
+ ],
+ [
+  "Feedback and Growth",
+  "M",
+  "Scenario",
+  "What do you do when your manager's feedback contradicts what a designer told you?",
+  "conflict surfacing;shared decision;documentation",
+  "Do not pick silently. Bring both parties together or relay each position transparently, decide based on user goals and constraints and record the outcome so everyone is aligned."
+ ],
+ [
+  "Feedback and Growth",
+  "H",
+  "Scenario",
+  "You receive harsh feedback in front of the whole team about a visual bug that shipped. How do you respond in the moment and afterwards?",
+  "composure;ownership;private follow-up",
+  "Stay calm, acknowledge the bug and state the next step, then follow up privately to understand the concern and fix the process gap. Separate the delivery of the feedback from its content."
+ ],
+ [
+  "Feedback and Growth",
+  "H",
+  "Problem Solving",
+  "How would you build a personal growth plan if your manager does not provide any structured reviews?",
+  "self-directed growth;goals;seeking mentors",
+  "Set your own goals, ask peers and stakeholders for regular feedback, find a mentor, track achievements and propose a recurring check-in with your manager. Take initiative rather than waiting."
+ ],
+ [
+  "Deadlines and Pressure",
+  "E",
+  "Practical",
+  "How do you prioritise when three urgent frontend tasks land on the same morning?",
+  "impact assessment;clarifying priorities;communication",
+  "Ask who is affected by each, check deadlines and dependencies, confirm priority with the requester or manager and tell the others the timeline. Do not guess silently."
+ ],
+ [
+  "Deadlines and Pressure",
+  "E",
+  "Conceptual",
+  "What do you do when you realize a sprint commitment will not be met?",
+  "early warning;options;transparency",
+  "Tell the team as soon as you know, explain the cause and offer options such as reducing scope or getting help. Early honest communication gives others time to adapt."
+ ],
+ [
+  "Deadlines and Pressure",
+  "M",
+  "Scenario",
+  "A launch is in two days and QA finds layout issues on Safari. How do you decide what to fix and what to postpone?",
+  "severity triage;user impact;risk of changes",
+  "Triage by severity and affected users, fix blocking and highly visible issues first, log lower ones with owners and dates and avoid risky last-minute changes. Share the plan with stakeholders."
+ ],
+ [
+  "Deadlines and Pressure",
+  "M",
+  "Trade-off",
+  "How do you decide when a quick hack is acceptable to meet a deadline and when it is not?",
+  "technical debt;risk;follow-up commitment",
+  "A hack is acceptable when it is contained, reversible, low risk and tracked with a ticket to resolve it. It is not acceptable for security, data integrity or accessibility regressions."
+ ],
+ [
+  "Deadlines and Pressure",
+  "M",
+  "Problem Solving",
+  "How would you estimate a UI task when the design is not finalized?",
+  "estimation uncertainty;ranges;assumptions",
+  "Give a range, list assumptions, break the work into known and unknown parts, flag risks and re-estimate once the design is stable. Honest ranges are better than false precision."
+ ],
+ [
+  "Deadlines and Pressure",
+  "M",
+  "Scenario",
+  "How do you push back when a deadline would force you to skip accessibility and testing?",
+  "quality standards;scope negotiation;risk explanation",
+  "Explain the risk and rework cost, offer scope or sequencing alternatives that keep essentials in place and ask the decision maker to accept the trade-off explicitly. Frame it as protecting the launch."
+ ],
+ [
+  "Deadlines and Pressure",
+  "H",
+  "Scenario",
+  "Your manager keeps adding last-minute scope to a feature already in progress. How do you protect quality and the relationship?",
+  "scope control;visible trade-offs;communication",
+  "Make the trade-offs visible by showing what moves if new scope is added, propose phasing and agree on a change process. Stay cooperative while insisting the schedule be reconsidered."
+ ],
+ [
+  "Deadlines and Pressure",
+  "H",
+  "Problem Solving",
+  "How would you recover a sprint that is already behind by a week without asking the team to work overtime?",
+  "re-scoping;removing blockers;focus",
+  "Reassess the backlog to cut or defer low-value items, remove blockers, pair on risky tasks, reduce work in progress and communicate a revised forecast. Sustainable pace stays intact."
+ ],
+ [
+  "Integrity and Ethics",
+  "E",
+  "Conceptual",
+  "Why does honesty about a mistake matter in a frontend team?",
+  "trust;fast recovery;learning",
+  "Early honesty lets the team fix problems quickly, prevents hidden damage and builds trust. Hiding errors makes outcomes worse and harms credibility."
+ ],
+ [
+  "Integrity and Ethics",
+  "E",
+  "Scenario",
+  "What would you do if you found a colleague copying code from a source with an incompatible license?",
+  "licence compliance;raising concerns;constructive approach",
+  "Raise it privately first, explain the legal risk and suggest alternatives such as rewriting or using a properly licensed library, and escalate if it continues. Protect the company and the colleague."
+ ],
+ [
+  "Integrity and Ethics",
+  "M",
+  "Security",
+  "You notice a bug in your merged code that could expose a user's personal data in the browser. Nobody else has noticed. What do you do?",
+  "disclosure;urgent fix;incident process",
+  "Report it immediately to your lead and the security process, prepare a fix or rollback, help assess exposure and participate in the post-mortem. Concealing it would be unethical and riskier."
+ ],
+ [
+  "Integrity and Ethics",
+  "M",
+  "Scenario",
+  "A product manager asks you to add tracking scripts without cookie consent. How do you respond?",
+  "privacy law;consent;alternatives",
+  "Explain the legal and trust risks such as GDPR and consent requirements, propose a compliant consent flow and involve legal or privacy staff. Decline to ship the non-compliant version."
+ ],
+ [
+  "Integrity and Ethics",
+  "M",
+  "Trade-off",
+  "How do you handle being asked to ship a feature you believe is misleading to users?",
+  "user trust;raising concerns;escalation",
+  "State your concern with specific examples, propose a clearer alternative, escalate through the proper channel if ignored and consider whether you can participate. Misleading users harms the product long term."
+ ],
+ [
+  "Integrity and Ethics",
+  "M",
+  "Conceptual",
+  "How do you treat confidential designs or roadmap details when talking with friends in the industry?",
+  "confidentiality;professional judgement;public information",
+  "Share only public information, avoid discussing unreleased features or internal metrics and respect agreements you signed. When unsure, ask or say nothing."
+ ],
+ [
+  "Integrity and Ethics",
+  "H",
+  "Scenario",
+  "Your manager asks you to report a task as done when part of it is still hardcoded. What do you do?",
+  "honest reporting;technical debt visibility;negotiation",
+  "Report it accurately as partially done, explain the remaining work and risk, offer a plan and date to finish and let the manager decide knowingly. Do not misrepresent status."
+ ],
+ [
+  "Integrity and Ethics",
+  "H",
+  "Case Study",
+  "A friend at a competitor asks about our unreleased UI. How do you think about the line between networking and breaching trust?",
+  "boundaries;confidentiality;professional reputation",
+  "Keep conversation to general industry topics, politely decline specifics about internal work and recognise that breaches can end careers and harm the company. Networking should never depend on secrets."
+ ],
+ [
+  "Working With Designers",
+  "E",
+  "Practical",
+  "How do you approach a design handoff that has missing states such as errors and empty screens?",
+  "missing states;asking early;defaults",
+  "List the missing states, ask the designer to define them before building and in the meantime use consistent defaults from the design system. Do not invent behaviour silently."
+ ],
+ [
+  "Working With Designers",
+  "E",
+  "Practical",
+  "What do you do when a design is hard to implement as drawn?",
+  "feasibility;alternatives;early communication",
+  "Explain the constraint, propose alternatives that keep the intent and show a quick prototype if useful. Raise the problem early rather than delivering something different silently."
+ ],
+ [
+  "Working With Designers",
+  "M",
+  "Trade-off",
+  "A designer insists on pixel-perfect spacing but the content is dynamic. How do you resolve the tension?",
+  "responsive design;design tokens;shared understanding",
+  "Explain how real content and screen sizes change layout, agree on spacing rules and tokens that hold under variation and review examples of extremes together. Perfection means consistent rules, not static pixels."
+ ],
+ [
+  "Working With Designers",
+  "M",
+  "Practical",
+  "How do you involve designers early so you avoid large rework late in the sprint?",
+  "early review;prototypes;continuous feedback",
+  "Share work-in-progress on staging, review key states in short sessions and agree acceptance criteria before building. Small early corrections avoid late rework."
+ ],
+ [
+  "Working With Designers",
+  "M",
+  "Scenario",
+  "What would you do if you strongly disagree with a designer's choice that you think hurts usability?",
+  "evidence;respectful challenge;user testing",
+  "Explain your concern with specific evidence or guidelines, propose a quick test or variant and accept the outcome. Frame it around user goals rather than preference."
+ ],
+ [
+  "Working With Designers",
+  "M",
+  "Practical",
+  "How do you make design review of your implementation efficient for both sides?",
+  "review environment;checklist;async feedback",
+  "Provide a preview link, list known deviations, use annotated screenshots and agree on what counts as a defect versus polish. Efficient reviews save everyone time."
+ ],
+ [
+  "Working With Designers",
+  "H",
+  "Problem Solving",
+  "There is no designer on your team, yet you must ship a new screen. How do you proceed?",
+  "existing design system;user research basics;validation",
+  "Reuse existing patterns and components, follow established usability guidelines, sketch options, test with a few users or colleagues and invite a design review from elsewhere if possible."
+ ],
+ [
+  "Working With Designers",
+  "H",
+  "Architecture",
+  "How would you build a shared language with design so that tokens, components and naming stay consistent?",
+  "design tokens;naming conventions;shared documentation",
+  "Agree on tokens for colour, spacing and typography, name components identically in design and code, document them in a shared library and review changes together regularly."
+ ],
+ [
+  "Mentoring and Leadership",
+  "E",
+  "Practical",
+  "Would you be comfortable helping a junior developer in their first week? What would you do?",
+  "onboarding help;patience;pairing",
+  "Yes: help with setup, walk through the codebase, assign a small starter task, pair on it and make it easy to ask questions. A good start builds confidence."
+ ],
+ [
+  "Mentoring and Leadership",
+  "M",
+  "Practical",
+  "How do you review a junior's pull request so they learn rather than just receive corrections?",
+  "explain reasoning;prioritising comments;positive reinforcement",
+  "Explain why behind suggestions, link to resources, separate must-fix issues from preferences and recognise good work. Offer to pair on harder issues."
+ ],
+ [
+  "Mentoring and Leadership",
+  "M",
+  "Conceptual",
+  "What does a good code-review culture look like to you and how would you help build it?",
+  "respect;shared standards;timely reviews",
+  "Reviews are timely, kind, specific and aimed at shared standards, supported by automation for style. Contribute by reviewing promptly and modelling constructive comments."
+ ],
+ [
+  "Mentoring and Leadership",
+  "M",
+  "Scenario",
+  "How would you handle a teammate who repeatedly asks for help instead of searching first?",
+  "coaching;boundaries;teaching how to debug",
+  "Ask what they have tried, teach debugging and search approaches, set expectations kindly and point to docs. Support learning rather than doing the work for them."
+ ],
+ [
+  "Mentoring and Leadership",
+  "H",
+  "Conceptual",
+  "If we asked you to lead a small team of two frontend developers in a year, what would you want to change in how you work today?",
+  "leadership skills;delegation;communication",
+  "Build delegation, planning, mentoring and communication skills, learn to prioritise team output over personal output and seek feedback and leadership training now."
+ ],
+ [
+  "Mentoring and Leadership",
+  "H",
+  "Problem Solving",
+  "How do you share knowledge so that you are not the only person who understands a critical UI module?",
+  "bus factor;documentation;pairing",
+  "Document architecture decisions, pair and rotate ownership, add tests that explain behaviour and give internal walkthroughs. Reducing single points of knowledge protects the team."
+ ]
+]

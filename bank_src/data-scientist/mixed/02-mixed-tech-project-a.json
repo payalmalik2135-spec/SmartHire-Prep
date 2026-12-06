@@ -1,0 +1,642 @@
+[
+ [
+  "Tech: Statistics",
+  "M",
+  "Conceptual",
+  "What is the difference between a p-value and the probability that the null hypothesis is true? Give a sentence a careful analyst would use when reporting p = 0.04.",
+  "conditional probability;prior;misinterpretation",
+  "The p-value is the probability of seeing data at least this extreme if the null were true, not the probability the null is true; that would need a prior via Bayes' rule. A careful statement is: if there were no effect, results this extreme would occur about 4 percent of the time."
+ ],
+ [
+  "Tech: Statistics",
+  "E",
+  "Conceptual",
+  "What is the difference between Type I and Type II errors, and how does increasing the sample size affect each?",
+  "alpha;beta;power;sample size",
+  "A Type I error rejects a true null (rate alpha, set by you); a Type II error fails to reject a false null (rate beta). A larger sample reduces beta and raises power while alpha stays fixed by the chosen threshold."
+ ],
+ [
+  "Tech: Statistics",
+  "M",
+  "Conceptual",
+  "When would you use a Mann-Whitney U test instead of a two-sample t-test, and what does it actually compare?",
+  "non-parametric;rank-based;outliers;stochastic dominance",
+  "Use it for small samples, ordinal data or heavy skew and outliers where the t-test's normality assumption is doubtful. It compares ranks, testing whether one group tends to have larger values (stochastic dominance), not strictly the medians unless the shapes are similar."
+ ],
+ [
+  "Tech: Statistics",
+  "H",
+  "Conceptual",
+  "How does multicollinearity affect the coefficients and standard errors of a linear regression, and why can predictions still be accurate?",
+  "variance inflation;unstable coefficients;VIF;ridge",
+  "Highly correlated predictors make X'X nearly singular, inflating coefficient variances so estimates are unstable and signs can flip, while individual significance is lost. The fitted values depend on the combined effect, so prediction can stay fine; remedies are dropping or combining features, ridge or PCA."
+ ],
+ [
+  "Tech: Statistics",
+  "M",
+  "Data Interpretation",
+  "What does a Q-Q plot of regression residuals show, and what would an S-shaped or curved pattern suggest?",
+  "quantiles;normality;heavy tails;skew",
+  "It plots residual quantiles against theoretical normal quantiles; points near the line mean approximately normal residuals. An S-shape indicates heavy or light tails and a curve indicates skew, which affects the validity of intervals and tests and may call for a transform or robust model."
+ ],
+ [
+  "Tech: ML Algorithms",
+  "E",
+  "Conceptual",
+  "Why does k-nearest neighbours degrade in high dimensions, and what would you do about it?",
+  "curse of dimensionality;distance concentration;dimensionality reduction",
+  "In high dimensions distances between points concentrate so the nearest and farthest neighbours become almost equally far, making neighbourhoods meaningless. Reduce dimensions with feature selection or PCA, learn a metric, or use a different model."
+ ],
+ [
+  "Tech: ML Algorithms",
+  "M",
+  "Conceptual",
+  "How does XGBoost-style gradient boosting use second-order information when fitting each new tree?",
+  "gradient;hessian;Newton step;regularized objective",
+  "It expands the loss to second order, using per-sample gradients and hessians to compute leaf weights and split gains in closed form, with L1/L2 penalties on leaves. This Newton-style step converges faster and gives a principled split criterion compared with fitting residuals only."
+ ],
+ [
+  "Tech: ML Algorithms",
+  "M",
+  "Trade-off",
+  "How does the soft-margin parameter C in an SVM trade off margin width against training errors?",
+  "margin;slack;regularization;overfitting",
+  "A large C penalizes margin violations heavily, giving a narrow margin that fits training data closely and risks overfitting. A small C tolerates violations for a wider margin and stronger regularization, and C is tuned by cross-validation."
+ ],
+ [
+  "Tech: ML Algorithms",
+  "M",
+  "Conceptual",
+  "Why does k-means fail on two concentric rings of points, and which algorithms handle such shapes?",
+  "spherical clusters;Euclidean distance;DBSCAN;spectral clustering",
+  "K-means assigns points to the nearest centroid, so it assumes convex, roughly spherical clusters and cuts the rings with a straight boundary. Density-based DBSCAN or spectral clustering, or a kernelized method, can separate non-convex shapes."
+ ],
+ [
+  "Tech: ML Algorithms",
+  "E",
+  "Conceptual",
+  "What does bagging reduce and what does boosting reduce, in terms of the bias-variance trade-off?",
+  "variance;bias;ensembles;weak learners",
+  "Bagging averages many high-variance models trained on bootstrap samples, mainly reducing variance. Boosting sequentially fits weak learners to previous errors, mainly reducing bias, though it can overfit if run too long."
+ ],
+ [
+  "Tech: ML Algorithms",
+  "H",
+  "Algorithmic Reasoning",
+  "Walk through how the EM algorithm fits a Gaussian mixture model and explain why it only finds a local optimum.",
+  "E-step;M-step;responsibilities;likelihood;initialization",
+  "The E-step computes each point's responsibility for each component given current parameters; the M-step re-estimates weights, means and covariances using those weights. Each iteration does not decrease the likelihood, but the likelihood is non-convex, so the result depends on initialization and you use multiple restarts."
+ ],
+ [
+  "Tech: Model Evaluation",
+  "M",
+  "Practical",
+  "How would you decide whether the accuracy difference between two classifiers on the same test set is statistically meaningful?",
+  "paired comparison;McNemar test;bootstrap;confidence interval",
+  "Because both models predict the same examples, use a paired method such as McNemar's test on the disagreements or a paired bootstrap of the metric difference. Report an interval for the difference rather than just two point estimates."
+ ],
+ [
+  "Tech: Model Evaluation",
+  "M",
+  "Conceptual",
+  "What is nested cross-validation, and when is ordinary cross-validation used for tuning too optimistic?",
+  "nested CV;inner loop;outer loop;selection bias",
+  "Nested CV runs hyperparameter search in an inner loop and evaluates the tuned model in an outer loop on data never used for tuning. Plain CV scores reused for both selection and reporting are optimistically biased, especially with many configurations or small data."
+ ],
+ [
+  "Tech: Model Evaluation",
+  "E",
+  "Conceptual",
+  "In multi-class classification, how do macro, micro and weighted F1 differ and when would you prefer each?",
+  "macro average;micro average;class imbalance",
+  "Macro averages F1 per class equally, so it highlights rare-class performance; micro pools all decisions and behaves like accuracy; weighted averages per-class F1 by class support. Choose macro when every class matters equally, weighted to reflect the class mix."
+ ],
+ [
+  "Tech: Model Evaluation",
+  "M",
+  "Practical",
+  "How would you evaluate a search-ranking model when users only look at the top few results?",
+  "NDCG;MRR;position bias;top-k metrics",
+  "Use rank-aware, top-k metrics such as NDCG@k, MRR or precision@k that discount lower positions, rather than whole-list accuracy. Be aware of position bias in click-based labels and validate online with interleaving or A/B tests."
+ ],
+ [
+  "Tech: Feature Engineering",
+  "M",
+  "Conceptual",
+  "How do you handle a numeric column whose values are missing not at random, and why is plain mean imputation risky?",
+  "MNAR;missing indicator;imputation bias;variance shrinkage",
+  "Missingness itself carries information, so add a missing-indicator feature alongside a sensible imputation, or use a model that handles NaNs natively. Mean imputation shrinks variance, weakens correlations and can hide the signal in the missingness pattern."
+ ],
+ [
+  "Tech: Feature Engineering",
+  "M",
+  "Practical",
+  "How would you encode a cyclical feature such as hour of day for a model, and why is the raw integer a problem?",
+  "sine cosine encoding;cyclic;distance;discontinuity",
+  "Map the value to sin(2*pi*h/24) and cos(2*pi*h/24) so 23 and 0 are neighbours. The raw integer implies 23 is far from 0 and imposes a false linear order on a circular variable."
+ ],
+ [
+  "Tech: Feature Engineering",
+  "M",
+  "Conceptual",
+  "Which preprocessing steps must be fit inside each cross-validation fold instead of on the full dataset, and why?",
+  "data leakage;pipeline;scaling;imputation",
+  "Any step that learns from data, such as scalers, imputers, encoders, feature selection and PCA, must be fit only on the training portion of each fold. Fitting on all data leaks information about validation rows and inflates scores; use a pipeline to enforce this."
+ ],
+ [
+  "Tech: Deep Learning",
+  "E",
+  "Conceptual",
+  "What problem does batch normalization address, and how does its behaviour differ between training and inference?",
+  "internal covariate shift;running statistics;stable training",
+  "It normalizes layer inputs to stabilize and speed up training, allowing higher learning rates and acting as mild regularization. In training it uses mini-batch mean and variance; at inference it uses running averages collected during training."
+ ],
+ [
+  "Tech: Deep Learning",
+  "M",
+  "Conceptual",
+  "Why does the vanishing gradient problem appear in deep sigmoid networks, and what are three remedies?",
+  "sigmoid saturation;ReLU;residual connections;initialization",
+  "Sigmoid derivatives are at most 0.25, so multiplying many of them through backpropagation shrinks gradients exponentially in early layers. Remedies include ReLU-family activations, careful initialization such as He or Xavier, batch norm and residual connections."
+ ],
+ [
+  "Tech: Deep Learning",
+  "H",
+  "Conceptual",
+  "Explain self-attention: what are queries, keys and values, and why are scores divided by the square root of d_k?",
+  "queries keys values;softmax;scaling;dot product",
+  "Each token is projected into a query, key and value; scores are query-key dot products, softmaxed to weights that mix the values. Dividing by sqrt(d_k) keeps dot-product variance near one so softmax does not saturate and gradients stay usable."
+ ],
+ [
+  "Tech: Deep Learning",
+  "M",
+  "Practical",
+  "How does transfer learning with a pretrained CNN work on a small image dataset, and when do you freeze versus fine-tune layers?",
+  "pretrained features;freezing layers;fine-tuning;learning rate",
+  "Reuse early layers that capture generic edges and textures and train a new head on your classes. With very little data freeze the backbone; with more data or a domain shift unfreeze later layers with a small learning rate."
+ ],
+ [
+  "Tech: SQL",
+  "M",
+  "Conceptual",
+  "Why can a filter on the right-hand table in the WHERE clause turn a LEFT JOIN into an inner join, and how do you avoid it?",
+  "LEFT JOIN;NULL rows;ON clause;WHERE filter",
+  "Unmatched rows have NULLs for the right table, and a WHERE condition like r.status = 'x' evaluates to false or unknown for them, discarding them. Put the filter in the ON clause, or add OR r.id IS NULL, to keep unmatched left rows."
+ ],
+ [
+  "Tech: SQL",
+  "M",
+  "Conceptual",
+  "How do window functions differ from GROUP BY, and when would you use ROW_NUMBER versus RANK versus DENSE_RANK?",
+  "window function;partition;ties;ranking",
+  "GROUP BY collapses rows into one per group while window functions compute over a partition and keep every row. ROW_NUMBER gives unique numbers, RANK leaves gaps after ties and DENSE_RANK gives tied rows the same rank with no gaps."
+ ],
+ [
+  "Tech: SQL",
+  "H",
+  "Optimization",
+  "How would you read a query execution plan to decide whether to add an index, and what are the costs of adding one?",
+  "execution plan;seq scan;selectivity;write overhead",
+  "Look for sequential scans on large tables with selective filters, large row estimate errors and expensive sorts or joins. An index speeds reads but adds storage and slows inserts and updates, and it is useless if the predicate is not selective or the column is wrapped in a function."
+ ],
+ [
+  "Tech: Python & Pandas",
+  "E",
+  "Conceptual",
+  "What is the difference between loc and iloc in pandas, and what does SettingWithCopyWarning tell you?",
+  "label indexing;positional indexing;chained assignment;view vs copy",
+  "loc selects by label and iloc by integer position. The warning means you may be assigning to a copy produced by chained indexing, so the original is not changed; use a single loc assignment or an explicit copy."
+ ],
+ [
+  "Tech: Python & Pandas",
+  "M",
+  "Conceptual",
+  "Why is vectorized NumPy code much faster than a Python loop, and what does broadcasting do?",
+  "vectorization;C loops;contiguous memory;broadcasting",
+  "Vectorized operations run in compiled C over contiguous typed arrays, avoiding per-element interpreter overhead. Broadcasting lets arrays of different shapes combine by virtually stretching size-1 dimensions without copying data."
+ ],
+ [
+  "Tech: Python & Pandas",
+  "M",
+  "Practical",
+  "How would you process a 30 GB CSV file on a 16 GB laptop using pandas or alternatives?",
+  "chunking;dtypes;parquet;out-of-core",
+  "Read in chunks with chunksize and aggregate incrementally, load only needed columns with compact dtypes, or convert to Parquet. Alternatively use out-of-core tools such as Dask, Polars lazy mode or DuckDB."
+ ],
+ [
+  "HR: Intro & Motivation",
+  "E",
+  "Conceptual",
+  "Walk me through your background in two minutes and tell me why this Data Scientist role is the logical next step.",
+  "career narrative;relevance;motivation",
+  "A strong answer is a concise story linking coursework and projects to the role, with one or two concrete achievements and a clear reason this role and company fit. It avoids reciting a resume and ends with what you want to build next."
+ ],
+ [
+  "HR: Intro & Motivation",
+  "E",
+  "Conceptual",
+  "Which data science tool or technique are you proudest of mastering, and how did you learn it?",
+  "self-learning;depth;evidence",
+  "A good answer names one tool with specifics on what you built with it, how you practised, and what mistakes taught you. It shows a repeatable way of learning."
+ ],
+ [
+  "HR: Intro & Motivation",
+  "M",
+  "Scenario",
+  "What do you expect to be the biggest gap between your academic projects and day-to-day work in this role?",
+  "expectations;messy data;stakeholders;maintenance",
+  "Realistic answers mention messy, undocumented data, ambiguous goals, stakeholder communication and maintaining models after launch, not just building them. Show how you plan to close the gap by asking questions and learning the team's workflow."
+ ],
+ [
+  "HR: Intro & Motivation",
+  "E",
+  "Conceptual",
+  "What kind of problem would you like to be given in your first month, and what kind would you rather not start with?",
+  "self-awareness;onboarding;growth",
+  "Show enthusiasm for a bounded, learnable problem such as an analysis or baseline model that builds context. Be honest about weaker areas without sounding unwilling, and say how you would ask for support."
+ ],
+ [
+  "HR: Teamwork & Conflict",
+  "M",
+  "Scenario",
+  "Two teammates disagree on whether to use a simple model or a deep model for your shared project. How do you help resolve it?",
+  "evidence-based decision;baseline;compromise;constraints",
+  "Propose a time-boxed experiment that compares both against agreed metrics and constraints such as latency, data size and interpretability. Letting the results and requirements decide keeps the discussion objective."
+ ],
+ [
+  "HR: Teamwork & Conflict",
+  "M",
+  "Scenario",
+  "How would you give feedback to a colleague whose notebooks are hard to reproduce?",
+  "constructive feedback;reproducibility;private conversation",
+  "Talk privately, be specific about the problem and its impact, and offer concrete help such as a shared template, seeds and environment files. Frame it as a team standard and follow up."
+ ],
+ [
+  "HR: Teamwork & Conflict",
+  "M",
+  "Scenario",
+  "Tell me about a time you depended on someone else's data or code and it arrived late. What did you do?",
+  "dependency management;communication;contingency",
+  "A strong answer shows early follow-up, working on parts that were not blocked, using a stand-in dataset and escalating politely with a clear impact statement. It ends with a process improvement."
+ ],
+ [
+  "HR: Teamwork & Conflict",
+  "E",
+  "Conceptual",
+  "How do you prefer to receive feedback, and how do you act when you disagree with it?",
+  "receptiveness;clarification;evidence",
+  "Prefer specific, timely feedback; first ask clarifying questions to understand it, then test it with evidence. If you still disagree, explain your reasoning respectfully and be willing to be wrong."
+ ],
+ [
+  "HR: Communication",
+  "M",
+  "Practical",
+  "How would you document a model so that someone else can maintain it six months after you leave?",
+  "model card;reproducibility;assumptions;runbook",
+  "Cover purpose, data sources and versions, features, training and evaluation setup, metrics, known limits, owners and a runbook for retraining and monitoring. Keep code, environment files and docs in the same repository."
+ ],
+ [
+  "HR: Communication",
+  "M",
+  "Scenario",
+  "A stakeholder wants a single number to summarize forecast risk. How do you communicate uncertainty without confusing them?",
+  "prediction interval;scenarios;plain language",
+  "Give a point forecast with a range and a plain statement like 'we expect X, and 8 times out of 10 it will fall between Y and Z'. Add a best and worst scenario and what decision each would trigger."
+ ],
+ [
+  "HR: Communication",
+  "E",
+  "Conceptual",
+  "How do you decide which charts to include in a one-page summary for a busy manager?",
+  "audience;key message;simplicity",
+  "Start from the decision or message the manager needs, then include only the few charts that support it, with clear titles that state the takeaway. Move detail to an appendix."
+ ],
+ [
+  "HR: Communication",
+  "M",
+  "Scenario",
+  "How do you respond when a stakeholder aggressively challenges your methodology in a meeting?",
+  "composure;listening;evidence;follow-up",
+  "Stay calm, restate the concern, answer with evidence and be upfront about limitations. If you cannot answer on the spot, commit to a specific follow-up and, where valid, adjust the analysis."
+ ],
+ [
+  "Project: Data",
+  "M",
+  "Project Discussion",
+  "How large was the dataset in your main project, how did you decide it was enough, and what evidence supports that?",
+  "learning curve;sample size;variance of metric",
+  "State the size and use a learning curve or metric variance across folds to show whether more data would help. A strong answer admits limits and how they affect conclusions."
+ ],
+ [
+  "Project: Data",
+  "M",
+  "Project Discussion",
+  "What did you do about class imbalance in your project data, and how did you confirm the fix actually helped?",
+  "resampling;class weights;PR curve;stratification",
+  "Name the technique such as class weights, SMOTE or threshold tuning, and show improvement in imbalance-aware metrics like recall, precision-recall AUC or F1 on an untouched, unmodified test set. Resampling must be applied only to training folds."
+ ],
+ [
+  "Project: Data",
+  "M",
+  "Project Discussion",
+  "Which data leakage risks did you consider in your project, and what checks did you run?",
+  "target leakage;temporal leakage;duplicates;pipeline",
+  "Discuss leakage from future information, duplicates across splits, and fitting preprocessing on all data. Checks include a time-aware split, deduplication, inspecting feature importances for suspicious dominance and using pipelines."
+ ],
+ [
+  "Project: Data",
+  "E",
+  "Project Discussion",
+  "How did you handle missing values and outliers in your project, and what effect did those choices have on results?",
+  "imputation;outlier treatment;sensitivity",
+  "Explain the chosen strategy and why, such as median imputation or capping, and show a comparison of results with and without it. The aim is to show decisions were justified and tested."
+ ],
+ [
+  "Project: Data",
+  "M",
+  "Project Discussion",
+  "Describe the new feature in your project that gave the biggest gain, and why you believe it worked.",
+  "feature engineering;domain knowledge;ablation",
+  "Describe the feature, the domain intuition behind it and the measured lift from adding it, ideally supported by an ablation or importance analysis. Mention whether it would be available at prediction time."
+ ],
+ [
+  "Project: Modeling",
+  "E",
+  "Project Discussion",
+  "Why did you pick your final algorithm over simpler or more complex alternatives in your project?",
+  "baseline;model selection;trade-offs",
+  "A strong answer compares candidates on the same validation protocol and links the choice to data size, feature types, interpretability and cost, not just the top score. A simple baseline should be part of the comparison."
+ ],
+ [
+  "Project: Modeling",
+  "M",
+  "Project Discussion",
+  "How did you tune hyperparameters in your project, and how did you avoid overfitting the validation set?",
+  "cross-validation;random search;held-out test;early stopping",
+  "Describe the search method such as random or Bayesian search with cross-validation, a limited search budget, and a final test set touched once. Early stopping and regularization help avoid overfit selection."
+ ],
+ [
+  "Project: Modeling",
+  "M",
+  "Project Discussion",
+  "How did you diagnose whether your project model was underfitting or overfitting, and what did you change?",
+  "learning curves;train vs validation gap;regularization",
+  "Compare training and validation scores: both poor means underfitting, a large gap means overfitting. Describe the fix, such as more capacity or features versus regularization, more data or simplification."
+ ],
+ [
+  "Project: Modeling",
+  "M",
+  "Project Discussion",
+  "Which assumptions does your project's chosen algorithm make, and did your data violate any of them?",
+  "assumptions;diagnostics;robustness",
+  "Name the assumptions, for example linearity and independence for linear models or feature scale sensitivity for distance-based methods, and describe the checks you ran. Explain what you did where the data did not comply."
+ ],
+ [
+  "Project: Modeling",
+  "M",
+  "Project Discussion",
+  "How did you explain your project model's predictions to users, for example with feature importance or SHAP?",
+  "interpretability;SHAP;global vs local;limitations",
+  "Describe the method used, a global view of what drives predictions and a local explanation for individual cases, and the caveats such as correlated features and that importance is not causation. Mention what users did with it."
+ ],
+ [
+  "Project: Modeling",
+  "H",
+  "Project Discussion",
+  "If your project used a pretrained model or embeddings, how did you decide what to fine-tune and what to keep frozen?",
+  "transfer learning;fine-tuning;catastrophic forgetting;data size",
+  "The choice depends on the dataset size and how close the domain is to pretraining: freeze when data is small, fine-tune upper layers with a low learning rate when there is more data. Compare against a frozen-feature baseline and a fully fine-tuned model."
+ ],
+ [
+  "Project: Evaluation",
+  "M",
+  "Project Discussion",
+  "Did you measure the uncertainty of your project's reported metric, for example with repeated runs or confidence intervals?",
+  "variance;random seeds;bootstrap;confidence interval",
+  "Describe running several seeds or folds, or bootstrapping the test set, and reporting a mean with spread. Single-run numbers can hide differences that are only noise."
+ ],
+ [
+  "Project: Evaluation",
+  "M",
+  "Project Discussion",
+  "Where does your project model fail most? Describe your error analysis and what you learned from it.",
+  "error analysis;confusion matrix;slices;data quality",
+  "Show how you inspected misclassified examples and grouped them into patterns such as label noise, rare classes or specific input types. Describe the resulting data or model improvement."
+ ],
+ [
+  "Project: Evaluation",
+  "E",
+  "Project Discussion",
+  "What is the cost to a user or business of a false positive versus a false negative in your project, and how did that shape your metric?",
+  "error costs;threshold;metric choice",
+  "Quantify or describe the asymmetric cost and show how it drove the metric and decision threshold, such as favouring recall in screening tasks. It shows evaluation was tied to real consequences."
+ ],
+ [
+  "Project: Evaluation",
+  "M",
+  "Project Discussion",
+  "How did you check that your project model performs consistently across subgroups or data slices?",
+  "slice analysis;fairness;disaggregated metrics",
+  "Compute metrics separately by relevant slices such as category, region or length, and compare gaps. Describe what you found and any mitigation like reweighting or collecting more data."
+ ],
+ [
+  "Project: Evaluation",
+  "H",
+  "Project Discussion",
+  "What ablation or comparison would convince a skeptical reviewer that the key component of your project really matters?",
+  "ablation study;controlled comparison;confounders",
+  "Remove or replace the component while keeping everything else fixed, run multiple seeds and report the metric difference with uncertainty. Also compare against a strong simple baseline so the gain is not due to other changes."
+ ],
+ [
+  "Project: Deployment",
+  "M",
+  "Project Discussion",
+  "How is your project packaged and run, for example as a notebook, API or Docker container, and why that choice?",
+  "packaging;API;Docker;reproducibility",
+  "Explain the packaging chosen and its fit to users and constraints, for example a FastAPI service in Docker for integration versus a notebook for exploration. Mention dependencies pinned and how someone else would run it."
+ ],
+ [
+  "Project: Deployment",
+  "M",
+  "Project Discussion",
+  "What is the end-to-end latency of your project's prediction path, and where does the time go?",
+  "latency;profiling;preprocessing;model loading",
+  "Give measured numbers and a breakdown across input handling, preprocessing, inference and response. Describe optimizations such as loading the model once, batching or caching."
+ ],
+ [
+  "Project: Deployment",
+  "M",
+  "Project Discussion",
+  "How did you version the data, code and model artifacts in your project?",
+  "version control;DVC;model registry;traceability",
+  "Describe Git for code and a tool or convention for data and models, such as DVC, tagged files or a registry, plus logging which data and parameters produced each model. The goal is to reproduce any reported result."
+ ],
+ [
+  "Project: Deployment",
+  "M",
+  "Project Discussion",
+  "What logging and error handling did you add to your project, and what would you add before real production use?",
+  "logging;input validation;monitoring;alerts",
+  "Describe request and error logging and input validation, then name production additions such as prediction and drift monitoring, alerting, retries and a rollback path."
+ ],
+ [
+  "Problem: SQL",
+  "M",
+  "Coding",
+  "Table sales(store_id, sale_date, revenue). Write a query for the 7-day moving average of revenue per store.",
+  "window function;ROWS BETWEEN;partition by store",
+  "AVG(revenue) OVER (PARTITION BY store_id ORDER BY sale_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW). If dates have gaps, first build a daily calendar or use a RANGE interval window so the window means 7 days, not 7 rows."
+ ],
+ [
+  "Problem: SQL",
+  "H",
+  "Coding",
+  "Tables users(id, signup_date) and events(user_id, event_date). Write a query for day-7 retention by signup cohort.",
+  "cohort;LEFT JOIN;date arithmetic;distinct users",
+  "Join users to events on user_id and event_date = signup_date + 7, then group by signup_date with COUNT(DISTINCT e.user_id) divided by COUNT(DISTINCT u.id). Use a LEFT JOIN so cohorts with zero retention still appear."
+ ],
+ [
+  "Problem: SQL",
+  "M",
+  "Coding",
+  "Table products(id, category, price). Return the three most expensive products in each category.",
+  "ROW_NUMBER;partition by;top-N per group",
+  "Use ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) in a subquery or CTE and keep rn <= 3. Use RANK or DENSE_RANK instead if ties at the cutoff should all be included."
+ ],
+ [
+  "Problem: SQL",
+  "M",
+  "Coding",
+  "Table payments(id, user_id, amount, status, created_at). Find users whose first-ever payment failed.",
+  "first event;window function;filtering",
+  "Rank each user's payments by created_at with ROW_NUMBER, keep rank 1 and filter status = 'failed'. A correlated subquery on MIN(created_at) works too but needs a tie-break for identical timestamps."
+ ],
+ [
+  "Problem: SQL",
+  "H",
+  "Coding",
+  "Table sessions(user_id, start_ts, end_ts) may contain overlapping sessions per user. Write a query that merges overlapping sessions into continuous blocks.",
+  "gaps and islands;running max;LAG;grouping",
+  "Order by start_ts per user, compute the running max of end_ts over previous rows, flag a new block when start_ts exceeds that value, take a cumulative sum of flags as a block id, then group by it using MIN(start_ts) and MAX(end_ts)."
+ ],
+ [
+  "Problem: Probability",
+  "E",
+  "Problem Solving",
+  "A bag has 5 red and 3 blue balls. You draw two without replacement. What is the probability that they are the same colour?",
+  "sequential probability;without replacement",
+  "(5/8)(4/7) + (3/8)(2/7) = 20/56 + 6/56 = 26/56 = 13/28, about 0.464."
+ ],
+ [
+  "Problem: Probability",
+  "M",
+  "Problem Solving",
+  "You flip a fair coin until the first head. What is the expected number of flips, and the probability that it takes an even number of flips?",
+  "geometric distribution;expectation;infinite series",
+  "The count is geometric with p = 1/2, so the expectation is 2. P(even) = sum over even k of (1/2)^k = (1/4)/(1 - 1/4) = 1/3."
+ ],
+ [
+  "Problem: Probability",
+  "M",
+  "Problem Solving",
+  "There are three cards: one red on both sides, one blue on both sides and one red on one side and blue on the other. You draw one at random and see a red face. What is the probability the other side is red?",
+  "Bayes theorem;conditioning;sample space",
+  "Three red faces are equally likely, two on the red-red card and one on the mixed card, so the probability is 2/3, not 1/2."
+ ],
+ [
+  "Problem: Probability",
+  "H",
+  "Problem Solving",
+  "What is the expected number of rolls of a fair die until every face has appeared at least once?",
+  "coupon collector;linearity of expectation;harmonic number",
+  "It is the coupon collector problem: 6(1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = 14.7 rolls, summing geometric waiting times for each new face."
+ ],
+ [
+  "Problem: Probability",
+  "M",
+  "Problem Solving",
+  "Monty Hall with 100 doors: you pick one, the host opens 98 doors showing goats, and offers a switch. What is the winning probability if you switch, and why?",
+  "conditional probability;information;switching",
+  "Switching wins with probability 99/100, because your original pick had a 1/100 chance and the host's deliberate reveal concentrates the remaining 99/100 on the one other closed door."
+ ],
+ [
+  "Problem: Analytics Case",
+  "M",
+  "Case Study",
+  "Customer support wait time rose 30 percent after a new ticketing tool launched. How would you tell whether the tool caused it?",
+  "confounders;volume;before-after;segmentation",
+  "Check ticket volume, staffing, ticket mix and seasonality for confounders, compare tool and non-tool queues if rollout was staggered, and break down time spent by stage. A difference-in-differences design would give a causal read."
+ ],
+ [
+  "Problem: Analytics Case",
+  "M",
+  "Case Study",
+  "A ride-hailing company sees cancellations rising in one city only. Outline your investigation.",
+  "segmentation;data pipeline;supply and demand;local changes",
+  "First verify the data and definition, then split by rider versus driver cancellations, time, area, app version and wait time. Check local changes such as pricing, driver supply, events or competitors and test the leading hypothesis."
+ ],
+ [
+  "Problem: Analytics Case",
+  "M",
+  "Case Study",
+  "How would you measure the success of a new Save for later button on an e-commerce site?",
+  "success metrics;guardrails;A/B test;cannibalization",
+  "Define a primary metric such as purchases from saved items or overall conversion and revenue per visitor, with guardrails like checkout rate and page speed. Run an A/B test and check whether it cannibalizes direct purchases or only delays them."
+ ],
+ [
+  "Problem: Analytics Case",
+  "H",
+  "Case Study",
+  "Marketing claims a campaign drove 20 percent of sales because 20 percent of buyers saw the ad. What is wrong with that, and how would you measure true incremental impact?",
+  "attribution;incrementality;holdout;selection bias",
+  "Exposure is not causation, since people who saw the ad may have bought anyway. Use a randomized holdout or geo experiment, or a causal method such as matching, to estimate the lift against a control group."
+ ],
+ [
+  "Problem: Analytics Case",
+  "H",
+  "Case Study",
+  "How would you detect fraudulent seller accounts on a marketplace when you have no labelled fraud examples?",
+  "anomaly detection;unsupervised;rules;feedback loop",
+  "Start with rules and unsupervised anomaly detection on behaviour such as velocity, shared devices or payment details and graph links. Send top-scoring cases for manual review to create labels, then move toward a supervised model."
+ ],
+ [
+  "Problem: Coding",
+  "M",
+  "Coding",
+  "Write a function that computes precision, recall and F1 from two lists of binary labels without sklearn, and say which edge cases you handle.",
+  "confusion counts;division by zero;edge cases",
+  "Count TP, FP and FN, then precision = TP/(TP+FP), recall = TP/(TP+FN) and F1 = 2PR/(P+R). Guard against zero denominators (return 0 or flag undefined) and mismatched list lengths."
+ ],
+ [
+  "Problem: Coding",
+  "M",
+  "Coding",
+  "Implement k-fold index splitting for n samples without sklearn. What changes for stratified or grouped splits?",
+  "shuffling;fold sizes;stratification;group leakage",
+  "Shuffle indices with a seed, split into k nearly equal chunks and yield each chunk as validation with the rest as training. Stratified splits keep class proportions per fold, and grouped splits keep all rows of a group in the same fold."
+ ],
+ [
+  "Problem: Coding",
+  "M",
+  "Algorithmic Reasoning",
+  "Write Python to find the top k most frequent words in a large text file with limited memory, and give the complexity.",
+  "hash map;heap;streaming;memory",
+  "Stream the file, count words in a dict, then use a min-heap of size k for O(n log k) time. If the vocabulary does not fit in memory, use external partitioning by hash or an approximate counter such as count-min sketch."
+ ],
+ [
+  "Problem: Coding",
+  "H",
+  "Algorithmic Reasoning",
+  "Given an integer array, find the length of the longest subarray whose sum is zero. Describe the approach and its complexity.",
+  "prefix sums;hash map;first occurrence",
+  "Keep a running prefix sum and store the first index of each sum in a hash map; when a sum repeats, the subarray between the indices sums to zero, so track the maximum length. Time and space are O(n)."
+ ],
+ [
+  "Problem: Coding",
+  "E",
+  "Coding",
+  "Write a Python function that checks whether a string is a palindrome ignoring case and non-alphanumeric characters.",
+  "two pointers;string cleaning;complexity",
+  "Filter to lowercase alphanumeric characters and compare with its reverse, or use two pointers moving inward to avoid the copy. Time is O(n), with O(1) extra space for two pointers."
+ ]
+]

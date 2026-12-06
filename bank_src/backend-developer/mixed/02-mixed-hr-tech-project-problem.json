@@ -1,0 +1,362 @@
+[
+ [
+  "HR: Onboarding and Communication",
+  "E",
+  "Scenario",
+  "What would you do in your first month on a new backend team to become productive in an unfamiliar codebase?",
+  "read code and docs;small first tasks;ask questions",
+  "Set up the environment, read the architecture notes, trace one request end to end, and take small bug fixes to learn conventions. Asking focused questions early and pairing with teammates speeds up learning."
+ ],
+ [
+  "HR: Onboarding and Communication",
+  "M",
+  "Scenario",
+  "How do you learn a technology your team already uses but you have never touched, and how do you decide you know it well enough to ship with it?",
+  "structured learning;hands-on prototype;review",
+  "Combine the official docs with a small prototype, then ask a teammate to review it. You know enough when you can explain the failure modes and have tests and monitoring around your use of it."
+ ],
+ [
+  "HR: Onboarding and Communication",
+  "M",
+  "Scenario",
+  "How would you explain a delay caused by a failed database migration to a non-technical manager?",
+  "plain language;impact and timeline;mitigation",
+  "State the user or business impact, the cause in one plain sentence, the fix and a realistic new date, and what you are doing to prevent recurrence. Avoid jargon and avoid blaming people."
+ ],
+ [
+  "HR: Onboarding and Communication",
+  "E",
+  "Conceptual",
+  "What are your biggest strengths and one weakness you are actively working on as a backend developer?",
+  "self-awareness;concrete example;improvement plan",
+  "A good answer names a real strength with evidence and a genuine weakness with specific steps being taken to improve it, not a disguised strength."
+ ],
+ [
+  "HR: Onboarding and Communication",
+  "M",
+  "Scenario",
+  "You are handed a task with vague requirements and the product owner is unavailable for two days. What do you do?",
+  "clarify assumptions;small deliverable;document decisions",
+  "List assumptions and open questions, confirm what you can with other stakeholders, and start with the part that is clearly needed. Document the assumptions so they can be corrected cheaply later."
+ ],
+ [
+  "HR: Pressure and Ownership",
+  "M",
+  "Scenario",
+  "Your release is due tomorrow and you discover a data-corruption bug in a minor feature. What do you do?",
+  "raise early;assess impact;decide with the team",
+  "Report it immediately with an impact assessment, then decide with the team whether to fix, disable the feature or delay. Silently shipping known corruption is never acceptable."
+ ],
+ [
+  "HR: Pressure and Ownership",
+  "M",
+  "Scenario",
+  "Three teammates each ask you for urgent help at the same time. How do you prioritise?",
+  "impact and urgency;communicate;timeboxing",
+  "Clarify what is truly blocking users or others, handle the highest impact first, tell the others when you can help, and suggest alternatives. Visible communication prevents resentment."
+ ],
+ [
+  "HR: Pressure and Ownership",
+  "H",
+  "Scenario",
+  "How would you push back on an unrealistic deadline, and what would you offer instead?",
+  "evidence-based estimate;scope options;stakeholder communication",
+  "Present your estimate with the main risks and propose options such as reducing scope, phasing the release or adding people, so the decision stays with stakeholders who now see the trade-offs."
+ ],
+ [
+  "HR: Pressure and Ownership",
+  "E",
+  "Conceptual",
+  "How do you protect your focus and avoid burnout when on-call interruptions break up your planned work?",
+  "boundaries;handover;sustainable pace",
+  "Keep planned work in small increments, rely on a clear on-call rotation and runbooks, rest after heavy incidents and raise recurring alerts so they get fixed rather than endured."
+ ],
+ [
+  "HR: Pressure and Ownership",
+  "M",
+  "Production Incident",
+  "A production outage starts shortly after your own deployment. How do you handle the first thirty minutes and the aftermath?",
+  "rollback first;communicate;blameless review",
+  "Roll back or disable the change to restore service, keep stakeholders updated, then investigate with logs and metrics. Afterwards write a blameless postmortem with concrete follow-up actions."
+ ],
+ [
+  "Tech: Containers and Orchestration",
+  "E",
+  "Conceptual",
+  "What is the difference between a Docker image and a container, and why do containers start faster than virtual machines?",
+  "image layers;running instance;shared kernel",
+  "An image is a read-only layered template and a container is a running instance of it. Containers share the host kernel instead of booting a full guest operating system, so they start in seconds."
+ ],
+ [
+  "Tech: Containers and Orchestration",
+  "M",
+  "Debugging",
+  "A container keeps restarting with exit code 137. What does it usually mean and how do you investigate?",
+  "SIGKILL;out-of-memory kill;resource limits",
+  "Exit code 137 is 128 plus signal 9, commonly the kernel OOM killer enforcing a memory limit. Check docker inspect or kubectl describe for OOMKilled, review memory use and limits, and look for leaks."
+ ],
+ [
+  "Tech: Containers and Orchestration",
+  "M",
+  "Conceptual",
+  "In Kubernetes, how do liveness and readiness probes differ, and what goes wrong if you use the same check for both?",
+  "restart vs traffic routing;dependency checks;cascading restarts",
+  "Liveness failure restarts the container while readiness failure only removes it from service endpoints. A liveness check that depends on a slow database can cause needless restarts that worsen an outage."
+ ],
+ [
+  "Tech: Containers and Orchestration",
+  "M",
+  "Trade-off",
+  "Why should data written to a container's own filesystem not be treated as durable, and what are the alternatives for persistence?",
+  "ephemeral storage;volumes;managed data stores",
+  "The writable layer disappears when the container is replaced. Use mounted volumes for local needs, and managed databases or object storage for application data."
+ ],
+ [
+  "Tech: Containers and Orchestration",
+  "H",
+  "Architecture",
+  "How does a Kubernetes Horizontal Pod Autoscaler decide to add replicas, and why might scaling not help when the database is the bottleneck?",
+  "target metric;replica calculation;downstream saturation",
+  "It compares a metric such as average CPU against a target and scales replicas proportionally. More app pods add more database connections and load, so a saturated database gets worse without shared capacity fixes."
+ ],
+ [
+  "Tech: NoSQL Choices",
+  "E",
+  "Trade-off",
+  "Give two situations where you would choose MongoDB over PostgreSQL and two where you would not.",
+  "flexible schema;relational integrity;query patterns",
+  "MongoDB suits nested, varied documents and rapidly evolving schemas. PostgreSQL is better for strong relational integrity, multi-row transactions and complex joins or reporting."
+ ],
+ [
+  "Tech: NoSQL Choices",
+  "M",
+  "Conceptual",
+  "In DynamoDB, what is the role of the partition key, and why does a poorly chosen one cause throttling?",
+  "partition key;hot partition;even distribution",
+  "The partition key's hash decides which partition holds an item, and throughput is divided among partitions. A skewed key concentrates traffic on one partition, which throttles even if the table has spare capacity."
+ ],
+ [
+  "Tech: NoSQL Choices",
+  "M",
+  "Problem Solving",
+  "How does a Redis sorted set support a game leaderboard, and what is the cost of updating a score and reading the top 10?",
+  "ZADD;ZREVRANGE;logarithmic complexity",
+  "ZADD updates a member's score in O(log N) and ZREVRANGE 0 9 returns the top ten in O(log N + 10). Ranks stay ordered automatically without sorting on read."
+ ],
+ [
+  "Tech: NoSQL Choices",
+  "H",
+  "Trade-off",
+  "A search feature uses LIKE '%term%' on a 20-million-row table and is slow. When is moving to Elasticsearch justified, and what new problem does it add?",
+  "inverted index;relevance ranking;sync lag",
+  "A leading wildcard cannot use a B-tree, while a search engine's inverted index handles text, ranking and typo tolerance. It adds a second data store that must be synchronised and is eventually consistent."
+ ],
+ [
+  "Tech: NoSQL Choices",
+  "M",
+  "Conceptual",
+  "What is eventual consistency in a replicated store, and how can a user see stale data right after their own write?",
+  "replication lag;read-your-writes;quorum reads",
+  "Replicas converge over time but may lag, so a read routed to a lagging replica returns old data. Mitigations include reading from the primary after writes, session stickiness or quorum reads."
+ ],
+ [
+  "Tech: Git and Code Review",
+  "E",
+  "Conceptual",
+  "What is the difference between git merge and git rebase, and when would you avoid rebasing?",
+  "merge commit;history rewriting;shared branches",
+  "Merge joins histories with a merge commit, while rebase replays commits on a new base for linear history. Avoid rebasing commits already pushed and shared, because it rewrites history for others."
+ ],
+ [
+  "Tech: Git and Code Review",
+  "M",
+  "Security",
+  "You pushed an API key to a public repository. What are your steps, in order?",
+  "revoke and rotate;remove from history;audit usage",
+  "First revoke and rotate the key, since it must be assumed compromised, then check logs for misuse. Afterwards remove it from history, add secret scanning and move secrets to a manager."
+ ],
+ [
+  "Tech: Git and Code Review",
+  "M",
+  "Practical",
+  "What do you look for first when reviewing a teammate's pull request that changes a database query?",
+  "correctness;indexes and plan;tests and migrations",
+  "Check correctness against requirements, whether indexes support it, the possibility of N+1 or full scans, test coverage, and whether any schema change is backward compatible."
+ ],
+ [
+  "Tech: Git and Code Review",
+  "E",
+  "Conceptual",
+  "What makes a good commit message and a good pull request size?",
+  "small focused changes;explain why;reviewability",
+  "A message summarises what and why in an imperative line with detail when needed, and a pull request does one logical change small enough for a careful review."
+ ],
+ [
+  "Tech: Git and Code Review",
+  "H",
+  "Debugging",
+  "A bug appeared somewhere in the last 200 commits and you do not know which one. How do you find it efficiently with git?",
+  "git bisect;binary search;automated test",
+  "git bisect marks a good and a bad commit and checks out the midpoint each time, so about eight steps find the culprit among 200 commits. A script that runs a failing test can automate it."
+ ],
+ [
+  "Project: Security Review",
+  "M",
+  "Security",
+  "Looking at a backend project you built, where could a malicious user abuse it, and which single fix would you ship first?",
+  "threat modelling;trust boundaries;prioritisation",
+  "Walk through each input and privilege boundary, such as auth, object access and uploads, and fix the highest-impact, most likely issue first, often a missing ownership check."
+ ],
+ [
+  "Project: Security Review",
+  "M",
+  "Security",
+  "How does your project guard against users uploading dangerous files, and which checks happen on the server?",
+  "content type validation;size limits;safe storage",
+  "Validate size and real file type server-side, rename files, store them outside the web root or in object storage, and never execute uploaded content. Scanning can add another layer."
+ ],
+ [
+  "Project: Security Review",
+  "E",
+  "Security",
+  "Which data in your project is sensitive, and how is it protected at rest and in transit?",
+  "data classification;TLS;hashing and encryption",
+  "Sensitive data such as credentials and personal information travels over HTTPS and is stored with hashing for passwords and encryption for other protected fields, with access limited by role."
+ ],
+ [
+  "Project: Security Review",
+  "H",
+  "Security",
+  "A researcher reports that your API leaks other users' data by changing sequential IDs in the URL. How do you triage, fix and verify it?",
+  "insecure direct object reference;ownership check;regression test",
+  "Confirm and scope the exposure, then enforce an ownership or permission check on every object access, since opaque IDs alone only obscure it. Add regression tests and review similar endpoints and logs for abuse."
+ ],
+ [
+  "Project: Security Review",
+  "M",
+  "Security",
+  "Which HTTP security headers or server settings did you apply to your project, and why?",
+  "HSTS;content security policy;nosniff",
+  "Headers such as Strict-Transport-Security, X-Content-Type-Options and a Content-Security-Policy reduce downgrade, MIME-sniffing and script injection risks. Disabling verbose server banners also helps."
+ ],
+ [
+  "Project: Scaling Plan",
+  "M",
+  "Architecture",
+  "Which table or collection in your project would you partition or archive first as data grows, and what would you partition by?",
+  "largest growing table;partition key;archival policy",
+  "Pick the fastest growing table, typically logs or events, and partition by time or tenant so old data can be archived or dropped cheaply and queries prune partitions."
+ ],
+ [
+  "Project: Scaling Plan",
+  "M",
+  "Architecture",
+  "If your project's single database became a read bottleneck, what would you do before sharding?",
+  "indexes;caching;read replicas",
+  "First tune queries and indexes, add caching, then use read replicas for read traffic while accounting for replication lag. Sharding adds major complexity and comes last."
+ ],
+ [
+  "Project: Scaling Plan",
+  "H",
+  "Architecture",
+  "Which operations in your project would need to become asynchronous at ten times the load, and how would that change what users see?",
+  "queue-based processing;eventual results;status feedback",
+  "Slow, non-critical work such as emails or report generation moves to a queue, so users receive an immediate acknowledgement and later status or notification instead of a final result in the same response."
+ ],
+ [
+  "Project: Scaling Plan",
+  "E",
+  "Conceptual",
+  "What is the first metric you would add to your project to know when it needs to scale?",
+  "latency percentiles;utilisation;saturation",
+  "Request latency percentiles and error rate, together with resource utilisation such as database connections and CPU, show approaching limits before users are affected."
+ ],
+ [
+  "Project: Scaling Plan",
+  "M",
+  "Architecture",
+  "How would you add a new capability such as notifications to your project without making existing code harder to change?",
+  "modularity;events or interfaces;low coupling",
+  "Isolate it behind an interface or consume domain events, so existing code only publishes what happened and the new module handles delivery separately."
+ ],
+ [
+  "Problem: Log Analysis",
+  "E",
+  "Algorithmic Reasoning",
+  "From log lines 'GET /a 200', 'GET /b 500', 'GET /a 200', 'POST /a 201', count requests per path. Which structure do you use, and what are the complexities?",
+  "hash map;single pass;O(n) time",
+  "Use a hash map from path to count and increment per line, giving O(n) time and O(k) space for k distinct paths. Here /a has 3 and /b has 1."
+ ],
+ [
+  "Problem: Log Analysis",
+  "M",
+  "Problem Solving",
+  "A 20 GB file of 'timestamp,user,action' lines must be scanned for users with over five failed logins in any 10-minute window, with limited memory. How do you process it?",
+  "streaming;per-user sliding window;time ordering",
+  "Stream the file in time order and keep a small deque of recent failure timestamps per user, evicting entries older than 10 minutes and flagging when the size exceeds five. Memory depends on active users, not file size."
+ ],
+ [
+  "Problem: Log Analysis",
+  "M",
+  "Data Interpretation",
+  "An access log shows p99 latency of 4 seconds while the mean is 120 ms. Name two likely causes and the first breakdown you would build.",
+  "tail latency;outliers;group by endpoint and time",
+  "A few slow requests dominate the tail, possibly due to slow queries, GC pauses, cold caches or a slow dependency. Group latency by endpoint, time and instance to see where the tail comes from."
+ ],
+ [
+  "Problem: Log Analysis",
+  "M",
+  "Data Interpretation",
+  "An endpoint's error rate was 0.2%, 0.2%, 0.3%, 4.1%, 4.0% from Monday to Friday, with a deployment on Thursday. What do you check and in which order?",
+  "change correlation;logs and traces;rollback decision",
+  "Correlate the jump with the Thursday release, inspect error types and traces, compare affected endpoints and inputs, and roll back or hotfix if the change is the cause."
+ ],
+ [
+  "Problem: Log Analysis",
+  "H",
+  "Algorithmic Reasoning",
+  "Find the first non-repeating request ID in a stream where duplicates may arrive far apart. What structure gives efficient answers?",
+  "hash map of counts;insertion order;amortised O(1)",
+  "Keep counts in a hash map and a queue or linked hash map of candidates in arrival order, removing from the front when its count exceeds one. The first non-repeating ID is then at the queue front with amortised O(1) updates."
+ ],
+ [
+  "Problem: Complexity Reasoning",
+  "E",
+  "Algorithmic Reasoning",
+  "What is the time complexity of 'for i in range(n): for j in range(i, n): work()', and how does it change if j doubles each iteration?",
+  "nested loops;arithmetic series;logarithmic inner loop",
+  "The first form performs n(n+1)/2 iterations, so O(n^2). If j doubles each time the inner loop runs about log n times, giving O(n log n)."
+ ],
+ [
+  "Problem: Complexity Reasoning",
+  "M",
+  "Algorithmic Reasoning",
+  "Roughly how many comparisons does binary search need on 1 million sorted IDs, and how does that compare with a linear scan?",
+  "log2 n;worst case;linear comparison",
+  "About log2(1,000,000), roughly 20 comparisons in the worst case, compared with up to a million for a linear scan."
+ ],
+ [
+  "Problem: Complexity Reasoning",
+  "M",
+  "Problem Solving",
+  "Two services each return a sorted list of one million user IDs. How do you find IDs present in both while using little memory?",
+  "two-pointer merge;O(n+m);hash set alternative",
+  "Walk both lists with two pointers, advancing the smaller and recording equal values, for O(n+m) time and O(1) extra space. A hash set is simpler but needs memory for one list."
+ ],
+ [
+  "Problem: Complexity Reasoning",
+  "M",
+  "Algorithmic Reasoning",
+  "Given isBadVersion(v) for versions 1 to n, how do you find the first bad version with the fewest calls, and how do you avoid overflow computing the midpoint?",
+  "binary search;monotonic predicate;safe midpoint",
+  "Binary search on the monotonic predicate, moving high to mid when bad and low to mid+1 otherwise, using mid = low + (high - low) / 2 to avoid integer overflow. It takes O(log n) calls."
+ ],
+ [
+  "Problem: Complexity Reasoning",
+  "H",
+  "Problem Solving",
+  "You must sort 100 million 100-byte records using 4 GB of memory. Explain why in-memory sorting will not work and outline an external merge sort.",
+  "memory limit;sorted runs;k-way merge",
+  "The data is about 10 GB, larger than memory. Sort chunks that fit and write them as sorted runs, then merge the runs with a k-way merge using a heap, giving O(n log n) with sequential disk access."
+ ]
+]

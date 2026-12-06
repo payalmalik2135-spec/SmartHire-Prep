@@ -1,0 +1,282 @@
+[
+ [
+  "Cross-Functional Teamwork",
+  "E",
+  "Conceptual",
+  "What do you expect from a data engineer on your team, and what should they be able to expect from you in return?",
+  "clear handoffs;data contracts;mutual respect;shared ownership",
+  "A strong answer names reliable pipelines, documented schemas and timely notice of changes from engineering, and reproducible code, clear data requirements and early feedback on data issues from the data scientist. It frames the relationship as two-way and shows respect for the other discipline."
+ ],
+ [
+  "Cross-Functional Teamwork",
+  "M",
+  "Practical",
+  "Your model code works in a notebook, but the engineers say it is hard to deploy. How do you work with them to close that gap?",
+  "productionisation;code review;shared standards;early involvement",
+  "A strong answer involves engineers early, agrees on interfaces and environments, refactors notebooks into tested modules and pairs on deployment instead of blaming either side. It shows humility about software practices and a goal of a shared working service."
+ ],
+ [
+  "Cross-Functional Teamwork",
+  "M",
+  "Trade-off",
+  "A teammate prefers a quick baseline and you prefer a careful, more complex approach. How do you reach a decision together?",
+  "shared criteria;baseline first;time-boxing;evidence over opinion",
+  "A strong answer proposes agreeing on success metrics and a deadline, building the simple baseline first and justifying added complexity with measured gains. It treats disagreement as a technical question settled by evidence, not seniority or stubbornness."
+ ],
+ [
+  "Cross-Functional Teamwork",
+  "E",
+  "Practical",
+  "How do you make sure analysts and data scientists on a shared project do not duplicate each other's work?",
+  "communication cadence;shared documentation;task ownership",
+  "A strong answer mentions regular stand-ups or syncs, a shared board or tracker, a common repository and documentation of datasets and findings. It stresses stating who owns what up front and checking before starting new work."
+ ],
+ [
+  "Cross-Functional Teamwork",
+  "H",
+  "Problem Solving",
+  "You join a team where two senior data scientists openly disagree and the group is split. How do you operate without taking sides or becoming silent?",
+  "neutrality;facts-based discussion;escalation judgement;relationship building",
+  "A strong answer keeps relationships with both, steers discussions toward data and shared goals, offers to run a small test to settle the technical dispute and escalates to the manager only if it blocks delivery. It avoids gossip and avoids staying passive."
+ ],
+ [
+  "Cross-Functional Teamwork",
+  "M",
+  "Conceptual",
+  "How do you share credit and visibility for a model when many people contributed to the data, features and deployment?",
+  "credit attribution;transparency;team morale",
+  "A strong answer credits specific contributions by name in presentations and write-ups, distinguishes your role accurately and makes sure data and platform contributors are visible to leadership. It explains that fair credit builds trust and future cooperation."
+ ],
+ [
+  "Cross-Functional Teamwork",
+  "M",
+  "Practical",
+  "How do you onboard a new junior colleague into an existing data science codebase so they become productive in their first month?",
+  "structured onboarding;documentation;pairing;small first tasks",
+  "A strong answer includes a map of the repository and data sources, a safe first task with quick feedback, pairing sessions, a clear point of contact and regular check-ins. It shows patience and concern for the junior's confidence."
+ ],
+ [
+  "Handling Stakeholder Distrust",
+  "M",
+  "Case Study",
+  "A sales director says she does not trust your churn model because 'it flagged a customer who is obviously happy'. What do you do in the next conversation?",
+  "listen first;investigate the case;explain error rates;rebuild trust",
+  "A strong answer listens, looks at the specific customer to learn whether it is a genuine error or a reasonable false positive, explains precision and recall in business terms and invites her to supply cases for validation. It concedes valid points and avoids defensiveness."
+ ],
+ [
+  "Handling Stakeholder Distrust",
+  "H",
+  "Trade-off",
+  "A VP overrides your model's recommendation using intuition. Do you push back, comply or find a middle path, and why?",
+  "respect for authority;evidence presentation;pilot test;documenting the decision",
+  "A strong answer treats the VP's context as valuable information, presents the evidence and its uncertainty once, proposes a small controlled test comparing both approaches and records the decision and rationale. It shows judgement about when to escalate versus accept."
+ ],
+ [
+  "Handling Stakeholder Distrust",
+  "E",
+  "Conceptual",
+  "Why do some stakeholders distrust data-driven results, and how does that shape the way you present your work?",
+  "past bad experiences;opacity;involvement;transparency",
+  "A strong answer identifies causes such as earlier wrong numbers, black-box methods, threat to expertise and unclear data sources. It describes involving stakeholders early, showing methods plainly and being open about limits."
+ ],
+ [
+  "Handling Stakeholder Distrust",
+  "M",
+  "Practical",
+  "Two dashboards in your company show different revenue totals and executives now doubt all analytics. How do you rebuild confidence?",
+  "reconciliation;single source of truth;definitions;communication",
+  "A strong answer reconciles the discrepancy by tracing definitions, filters and data sources, publishes the cause and a single agreed metric definition and communicates the fix openly. It also sets up checks to prevent recurrence."
+ ],
+ [
+  "Handling Stakeholder Distrust",
+  "M",
+  "Practical",
+  "How do you handle a stakeholder who keeps asking you to re-run the analysis until the result matches what they hoped for?",
+  "analytical integrity;pre-specified questions;multiple comparisons;polite boundaries",
+  "A strong answer explains that repeated slicing inflates false findings, agrees on hypotheses and metrics beforehand and reports what the data shows including the unwelcome result. It stays courteous while holding a firm line on integrity."
+ ],
+ [
+  "Handling Stakeholder Distrust",
+  "H",
+  "Case Study",
+  "Your analysis contradicts a strategy the CEO publicly announced last month. How do you deliver that message and to whom first?",
+  "private briefing;evidence clarity;manager alignment;constructive options",
+  "A strong answer validates the work thoroughly, briefs your manager first, then presents the findings privately with a clear explanation of confidence and limitations and offers options for adjusting the strategy. It avoids surprising the CEO in a public setting."
+ ],
+ [
+  "Handling Stakeholder Distrust",
+  "E",
+  "Conceptual",
+  "What small habits make a stakeholder more likely to trust your numbers over time?",
+  "consistency;reproducibility;proactive disclosure of errors;responsiveness",
+  "A strong answer lists habits such as consistent metric definitions, reproducible analyses, quickly admitting and correcting mistakes, delivering what was promised on time and sharing sources. It treats trust as built through repeated reliable behaviour."
+ ],
+ [
+  "Handling Stakeholder Distrust",
+  "M",
+  "Problem Solving",
+  "A domain expert says your model's top feature makes no business sense. How do you decide whether the model or the expert is right?",
+  "feature investigation;data leakage;domain knowledge;validation",
+  "A strong answer takes the claim seriously, checks for leakage or proxy effects, inspects feature behaviour on holdout data and reviews with the expert. It treats the conflict as a way to find either a data bug or a missing business insight."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "E",
+  "Conceptual",
+  "What kind of manager and management style helps you do your best work as a data scientist?",
+  "expectations clarity;autonomy;feedback frequency;support",
+  "A strong answer is honest and specific, such as clear goals with room to choose methods, regular feedback, and access to context about business priorities. It shows adaptability and does not demand an unrealistic ideal."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "M",
+  "Conceptual",
+  "How do you prefer to balance exploratory research time with delivering on committed deadlines, and what would you expect from this role?",
+  "time-boxing;prioritisation;stakeholder expectations;realistic scoping",
+  "A strong answer describes time-boxed exploration tied to business value, early communication about risks to timelines and willingness to ship a simpler result on time. It asks how this team treats research time instead of assuming."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "E",
+  "Practical",
+  "How do you stay productive and connected when working in a remote or hybrid data team?",
+  "asynchronous communication;documentation;regular check-ins;self-management",
+  "A strong answer mentions written updates, clear documentation, scheduled sync and pairing sessions, and proactive visibility into progress. It shows self-discipline and attention to teammates who are remote."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "M",
+  "Trade-off",
+  "This company has less mature data infrastructure than your previous employer. What would make you accept that trade-off and what would not?",
+  "data readiness;growth opportunity;leadership commitment;personal limits",
+  "A strong answer weighs impact and ownership against slower modelling work, looks for leadership commitment to invest in data quality and states clear boundaries such as being the only person doing both engineering and science with no support. It shows self-awareness."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "M",
+  "Practical",
+  "What salary expectations do you have, and how did you come up with that range?",
+  "market research;total compensation;flexibility;honesty",
+  "A strong answer cites market data for the role, location and experience, mentions total compensation including learning and growth and gives a reasoned range without being rigid. It stays honest and professional."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "E",
+  "Conceptual",
+  "How would you handle a sudden urgent request from a senior leader while you are mid-way through a planned project?",
+  "prioritisation;communication;trade-off visibility;manager involvement",
+  "A strong answer clarifies the real urgency and effort, tells your manager and current stakeholders what will slip and agrees on priorities explicitly. It avoids silently dropping work or silently overcommitting."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "H",
+  "Trade-off",
+  "Would you take a role with a high-visibility but short-lived project over a quieter long-term platform investment? Explain how you would decide.",
+  "impact horizon;career capital;team need;sustainability",
+  "A strong answer compares business impact, learning, durability of the work and the team's needs and links the choice to personal goals, while noting that platform work can multiply other people's output. It does not claim there is one correct answer."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "M",
+  "Conceptual",
+  "How do you maintain a sustainable workload during periods such as model launches or quarter-end reporting without burning out?",
+  "boundaries;planning buffers;communication;recovery",
+  "A strong answer describes realistic planning with buffers, saying no or renegotiating scope early, protecting recovery time and recognising burnout signals. It shows commitment without glorifying overwork."
+ ],
+ [
+  "Expectations and Workplace Fit",
+  "H",
+  "Practical",
+  "How would you handle joining a team whose working culture, such as heavy documentation and slow reviews, is quite different from what you prefer?",
+  "adaptability;observation first;respectful change proposals;learning the reason",
+  "A strong answer first learns why the practices exist, adapts and then proposes improvements backed by small experiments and evidence. It balances humility with willingness to contribute new ideas."
+ ],
+ [
+  "Feedback and Continuous Learning",
+  "E",
+  "Conceptual",
+  "How do you keep your data science knowledge current when new papers, libraries and tools appear every month?",
+  "learning routine;prioritising relevance;hands-on practice;community",
+  "A strong answer describes a regular routine such as selective reading, small experiments, courses and communities and filters what to learn by relevance to current problems. It avoids chasing every trend."
+ ],
+ [
+  "Feedback and Continuous Learning",
+  "M",
+  "Conceptual",
+  "Tell me how you take criticism of your analysis in a code or methodology review and what you do with it.",
+  "openness;separating self from work;clarifying questions;follow-through",
+  "A strong answer shows listening, asking clarifying questions, separating critique of the work from personal worth, acting on valid points and thanking the reviewer. It admits that it can sting but shows maturity."
+ ],
+ [
+  "Feedback and Continuous Learning",
+  "M",
+  "Project Discussion",
+  "Describe a project where your first modelling approach failed. What did you learn, and what would you do differently at the start next time?",
+  "honest reflection;root cause;iteration;process improvement",
+  "A strong answer gives a specific failure, such as leakage or wrong target, identifies the root cause honestly and shows concrete changes like earlier baselines and sanity checks. It avoids blaming others or the data."
+ ],
+ [
+  "Feedback and Continuous Learning",
+  "H",
+  "Problem Solving",
+  "You are asked to use a technique you have never worked with, such as causal inference, to deliver in three weeks. How do you plan your learning and delivery?",
+  "scoping;learning plan;expert consultation;risk communication",
+  "A strong answer breaks down what must be learned, studies core references, builds a small example first, seeks a mentor or reviewer and tells stakeholders openly about risk and what a first version can claim. It balances learning with delivery."
+ ],
+ [
+  "Feedback and Continuous Learning",
+  "E",
+  "Practical",
+  "How would you ask a senior colleague to mentor you, and what would you do to make it worthwhile for them?",
+  "specific ask;preparation;respect for time;acting on advice",
+  "A strong answer proposes a specific, limited request, comes prepared with questions, respects their time and shows progress on advice received. It also considers giving back, such as sharing what they learned."
+ ],
+ [
+  "Feedback and Continuous Learning",
+  "M",
+  "Conceptual",
+  "How do you decide whether to deepen your expertise in one area or broaden into several areas of data science?",
+  "T-shaped skills;team needs;career stage;market demand",
+  "A strong answer describes a T-shaped profile, with depth in one area and working knowledge elsewhere, and links the choice to team gaps and career stage. It gives reasons instead of a slogan."
+ ],
+ [
+  "Ethics and Professional Judgment",
+  "M",
+  "Conceptual",
+  "What responsibility do you feel when a model you built affects real people, such as loan or hiring decisions?",
+  "accountability;fairness checks;human oversight;impact assessment",
+  "A strong answer accepts shared responsibility, describes checking for bias across groups, documenting limits, keeping a human review path and monitoring outcomes after launch. It does not push all responsibility to others."
+ ],
+ [
+  "Ethics and Professional Judgment",
+  "H",
+  "Case Study",
+  "You find that a deployed model performs noticeably worse for one customer group, but fixing it will delay a major launch. What do you do?",
+  "raise the issue promptly;quantify harm;mitigation options;transparent decision",
+  "A strong answer escalates quickly with evidence, quantifies the harm and the fix cost, proposes mitigations such as a limited launch or human review for the affected group and lets informed leaders decide while documenting. It does not hide the issue."
+ ],
+ [
+  "Ethics and Professional Judgment",
+  "M",
+  "Practical",
+  "A manager asks you to use customer data for a purpose the customers were never told about. How do you respond?",
+  "privacy principles;consent;legal consultation;alternatives",
+  "A strong answer cites purpose limitation and consent, asks legal or privacy teams to review, proposes anonymised or consented alternatives and explains risk to the company. It is polite but firm."
+ ],
+ [
+  "Ethics and Professional Judgment",
+  "E",
+  "Conceptual",
+  "How do you decide when an error in your past analysis is serious enough to report to others, even if nobody has noticed?",
+  "honesty;impact assessment;prompt disclosure;correction plan",
+  "A strong answer says to assess who relied on the result and the potential impact, disclose promptly with a corrected figure and a cause, and fix the process. It shows that quick honest correction protects credibility."
+ ],
+ [
+  "Ethics and Professional Judgment",
+  "H",
+  "Trade-off",
+  "A client wants a headline accuracy figure for a press release, but your honest metric is less impressive once class imbalance is accounted for. How do you handle the wording?",
+  "honest reporting;appropriate metrics;context for claims;reputation risk",
+  "A strong answer insists on a metric that reflects the imbalance, such as recall or precision at a stated threshold, offers wording that is accurate and still positive and explains that overstated claims risk reputation and regulatory trouble. It stays collaborative."
+ ]
+]

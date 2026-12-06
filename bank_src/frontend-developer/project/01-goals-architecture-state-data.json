@@ -1,0 +1,698 @@
+[
+[
+"Project Goals and Users",
+"E",
+"Project Discussion",
+"In your project, who were the intended users and what problem were you solving for them?",
+"target users;problem statement;value delivered",
+"A strong answer names concrete user groups, the pain point they had, and how the app addressed it. It should show the candidate understood the problem before choosing technology."
+],
+[
+"Project Goals and Users",
+"E",
+"Project Discussion",
+"How did you gather or infer requirements for your frontend project, and who did you consult?",
+"requirements gathering;stakeholders;user stories",
+"A good answer describes sources such as stakeholders, designers, user feedback or mockups, and how they were turned into user stories or tickets. It should mention clarifying vague requirements rather than guessing."
+],
+[
+"Project Goals and Users",
+"M",
+"Project Discussion",
+"Pick one feature in your project and walk me through how it served a specific user need from the first idea to what shipped.",
+"feature lifecycle;user need;scope decisions",
+"The candidate should trace the feature from the need through design, implementation and release, mentioning scope cuts and feedback. Interviewers want to see ownership and an outcome-oriented mindset."
+],
+[
+"Project Goals and Users",
+"M",
+"Project Discussion",
+"How did you decide what was in the minimum viable version of your project and what you deliberately left out?",
+"MVP scoping;prioritisation;deferred features",
+"Strong answers explain a prioritisation method such as impact versus effort or must-have versus nice-to-have, name features cut, and say why. They should show awareness that cut items were tracked for later."
+],
+[
+"Project Goals and Users",
+"M",
+"Project Discussion",
+"What measurable success criteria did you or your team set for the project, and did the frontend hit them?",
+"success metrics;user outcomes;measurement",
+"A good answer names metrics such as task completion, load time, conversion or error rate, explains how they were measured, and honestly reports whether they were met. Honesty about misses is a plus."
+],
+[
+"Project Goals and Users",
+"M",
+"Project Discussion",
+"Did users behave differently than you expected once your project was in front of them? What did you change as a result?",
+"user feedback;assumptions;iteration",
+"The candidate should give a real example of an assumption proven wrong through feedback, analytics or testing, and the concrete UI change made. This shows a learning loop rather than building in isolation."
+],
+[
+"Project Goals and Users",
+"M",
+"Project Discussion",
+"How did the devices, network conditions and technical skill of your users shape the frontend decisions you made?",
+"user context;low bandwidth;device constraints",
+"Strong answers connect user context to decisions such as mobile-first layouts, light bundles, simple flows or offline tolerance. They should show the candidate designed for real users rather than their own laptop."
+],
+[
+"Project Goals and Users",
+"H",
+"Project Discussion",
+"If your project's user base grew tenfold or changed to a very different audience, which frontend assumptions would break first and how would you find out?",
+"scaling assumptions;audience change;risk identification",
+"A strong answer identifies specific assumptions such as data volume, locales, device mix or accessibility needs, and proposes ways to verify them like load tests, analytics and user research. It should prioritise by risk."
+],
+[
+"Project Goals and Users",
+"H",
+"Project Discussion",
+"Describe a time the stakeholders and the actual users wanted conflicting things from your project. How did you resolve it?",
+"conflicting requirements;stakeholder management;evidence-based decisions",
+"The candidate should show using data, prototypes or compromise to resolve conflict, and communicating the reasoning. Interviewers look for negotiation skills and putting user value ahead of opinion."
+],
+[
+"Project Goals and Users",
+"E",
+"Project Discussion",
+"What was your own role in the project, and which parts of the frontend did you personally build?",
+"individual contribution;ownership;team context",
+"A clear answer separates what the candidate built from what the team built, naming specific modules or features. Vague or inflated claims are a red flag, so concrete detail matters."
+],
+[
+"Framework Choice",
+"E",
+"Project Discussion",
+"Which frontend framework or library did you use for your project and why did you pick it over the alternatives?",
+"framework selection;alternatives considered;justification",
+"A good answer compares at least two options against project needs such as team familiarity, ecosystem, performance and hiring. It should avoid answering only with it is popular."
+],
+[
+"Framework Choice",
+"E",
+"Project Discussion",
+"Was your framework choice something you made yourself or inherited? How did that affect your work?",
+"inherited stack;ownership;learning curve",
+"The candidate should honestly state whether they chose or inherited the stack and describe how they adapted, learned conventions, or proposed improvements. Maturity shows in working within constraints."
+],
+[
+"Framework Choice",
+"M",
+"Project Discussion",
+"What concrete limitations of your chosen framework did you hit during the project, and how did you work around them?",
+"framework limitations;workarounds;trade-offs",
+"Strong answers cite real friction such as hydration issues, re-render control or ecosystem gaps, and the pragmatic workaround. They should show knowing the tool well enough to see its edges."
+],
+[
+"Framework Choice",
+"M",
+"Project Discussion",
+"Did you use a meta-framework or build on a plain library plus your own tooling? Explain what you gained or gave up.",
+"meta-framework;routing and rendering built in;configuration cost",
+"A good answer explains benefits such as built-in routing, SSR and conventions against costs such as lock-in, upgrades and less control. It should tie the choice to project needs."
+],
+[
+"Framework Choice",
+"M",
+"Project Discussion",
+"How did you decide between client-side rendering, server-side rendering or static generation for your project?",
+"rendering strategy;SEO and performance;data freshness",
+"The candidate should map the choice to content type, SEO needs, personalisation and freshness. A strong answer names the trade-offs such as server cost, time to first byte and interactivity delay."
+],
+[
+"Framework Choice",
+"M",
+"Project Discussion",
+"How did you handle upgrading your framework or major dependencies during the life of your project?",
+"dependency upgrades;breaking changes;changelogs and codemods",
+"Good answers describe reading release notes, upgrading incrementally, using codemods and tests as a safety net, and scheduling the work. They should show awareness of the cost of falling behind."
+],
+[
+"Framework Choice",
+"M",
+"Project Discussion",
+"Which third-party libraries in your project did you evaluate most carefully before adding, and what criteria did you use?",
+"library evaluation;bundle cost;maintenance health",
+"A strong answer lists criteria such as bundle size, maintenance activity, licence, TypeScript support, accessibility and API fit, and gives an example of rejecting a library. It shows disciplined dependency choices."
+],
+[
+"Framework Choice",
+"H",
+"Project Discussion",
+"If you had to rewrite your project in a different framework tomorrow, what would you migrate first and how would you keep the product shipping?",
+"incremental migration;risk management;feature parity",
+"A strong answer proposes an incremental strangler-style migration with shared design tokens and routes migrated one at a time, plus tests to guard parity. It should note why a big-bang rewrite is risky."
+],
+[
+"Framework Choice",
+"H",
+"Project Discussion",
+"What does your framework do under the hood when your UI state changes, and how did that knowledge affect how you wrote components?",
+"rendering model;reconciliation;update batching",
+"The candidate should explain the framework's update mechanism, such as virtual DOM diffing or fine-grained reactivity, and give examples of how it influenced memoisation, keys or state placement. Depth beyond API usage is the signal."
+],
+[
+"Component Architecture",
+"E",
+"Project Discussion",
+"How did you decide what should be its own component in your project and what should stay inside a parent?",
+"component boundaries;single responsibility;reuse",
+"A good answer uses criteria such as reuse, distinct responsibility, testability and readability, and avoids over-fragmentation. Examples from the project should illustrate a split and a deliberate non-split."
+],
+[
+"Component Architecture",
+"E",
+"Project Discussion",
+"Describe the component hierarchy of the main screen in your project and how data flows through it.",
+"component tree;props flow;data ownership",
+"The candidate should sketch the tree from page to leaf, say where data enters and how props and events move. Clarity and awareness of prop drilling pain are good signs."
+],
+[
+"Component Architecture",
+"M",
+"Project Discussion",
+"What is the difference between presentational and container responsibilities in your components, and did you apply that separation?",
+"separation of concerns;logic versus view;hooks or composables",
+"A strong answer explains separating data and logic from markup, perhaps using custom hooks or composables, and states the benefits for testing and reuse. It should be honest about where the separation was bent."
+],
+[
+"Component Architecture",
+"M",
+"Project Discussion",
+"Give an example from your project where you refactored a large component. What signals told you it needed splitting, and how did you do it safely?",
+"code smells;refactoring;test safety net",
+"Good answers cite signs such as long files, many props, mixed concerns or hard tests, then describe extracting pieces step by step with tests or visual checks. The outcome should be measurable such as smaller files or fewer bugs."
+],
+[
+"Component Architecture",
+"M",
+"Project Discussion",
+"How did you design the props or inputs API of your most reused component, and what mistakes did you make along the way?",
+"component API design;prop explosion;composition",
+"The candidate should discuss keeping props minimal and predictable, favouring composition or slots over boolean flags, and share a mistake like a prop explosion that was later fixed. This shows API empathy for other developers."
+],
+[
+"Component Architecture",
+"M",
+"Project Discussion",
+"Where in your project did you use composition, such as children, slots or render props, instead of configuration props, and why?",
+"composition over configuration;slots and children;flexibility",
+"A strong answer gives a concrete example such as a card, modal or layout component, explains the flexibility gained, and notes the cost in discoverability. It shows understanding of composition patterns."
+],
+[
+"Component Architecture",
+"M",
+"Project Discussion",
+"How did you keep components in your project controlled and predictable regarding who owns their state, whether parent or child?",
+"controlled versus uncontrolled;state ownership;lifting state",
+"Good answers define controlled and uncontrolled usage, give an example such as an input or toggle, and describe when state was lifted. They should recognise the trade-off between convenience and parent control."
+],
+[
+"Component Architecture",
+"H",
+"Project Discussion",
+"Which components in your project caused unnecessary re-renders or updates, how did you discover them, and what did you do?",
+"render profiling;memoisation;stable references",
+"A strong answer describes using a profiler, finding causes such as unstable props or context changes, and applying fixes like memoisation, splitting state or moving state down. It should also say when not to optimise."
+],
+[
+"Component Architecture",
+"H",
+"Project Discussion",
+"How would you restructure the component architecture of your project so that two different teams could own different parts without constantly conflicting?",
+"team boundaries;module ownership;shared contracts",
+"The candidate should propose clear feature or domain boundaries, public interfaces, a shared component library with versioning and perhaps lint rules enforcing imports. Awareness of coordination cost and micro-frontend trade-offs is a plus."
+],
+[
+"Component Architecture",
+"E",
+"Project Discussion",
+"Did you write any higher-order components, custom hooks, composables or mixins in your project? Describe one and what it solved.",
+"reusable logic;custom hooks;abstraction",
+"A good answer presents a real reusable logic unit such as data fetching, debounce or media queries, explains the repeated code it removed and its interface. It shows practical abstraction skills."
+],
+[
+"Folder Structure",
+"E",
+"Project Discussion",
+"Describe how the source folders in your project are organised and why you laid them out that way.",
+"folder layout;organisation rationale;conventions",
+"The candidate should describe the top-level layout and the reasoning, such as by feature or by type. A good answer links the structure to ease of finding code and onboarding."
+],
+[
+"Folder Structure",
+"M",
+"Project Discussion",
+"Did you organise by file type or by feature in your project, and what problems showed up as it grew?",
+"feature-based structure;type-based structure;scalability",
+"A strong answer compares the two approaches, shares which was used and the pain such as scattering related files, and mentions migrating or keeping a hybrid. Honest reflection matters."
+],
+[
+"Folder Structure",
+"M",
+"Project Discussion",
+"Where did shared code live in your project, and how did you stop it becoming a dumping ground?",
+"shared modules;utils sprawl;ownership rules",
+"Good answers describe a deliberate shared or common layer with criteria for entry, such as used by at least two features, and naming rules. They should mention reviews or lint rules to prevent a junk drawer."
+],
+[
+"Folder Structure",
+"M",
+"Project Discussion",
+"How did your project handle import paths, such as aliases or barrel files, and did that ever cause problems?",
+"path aliases;barrel files;circular imports",
+"A strong answer explains the readability of aliases, and the risks of barrel files such as circular dependencies and tree-shaking issues. It shows hands-on experience with module resolution."
+],
+[
+"Folder Structure",
+"M",
+"Project Discussion",
+"How did you decide where to put tests, styles, types and assets relative to the components in your project?",
+"colocation;tests and styles placement;discoverability",
+"The candidate should explain a colocation policy and its benefits for deleting or moving features, along with any exceptions like global assets. Consistency and team agreement are the key points."
+],
+[
+"Folder Structure",
+"M",
+"Project Discussion",
+"What conventions did you use for naming files, components and folders, and how were they enforced?",
+"naming conventions;linting;consistency",
+"A good answer names concrete conventions such as PascalCase components and kebab-case files, and enforcement via ESLint rules, code review or generators. It shows that consistency was a team practice."
+],
+[
+"Folder Structure",
+"H",
+"Project Discussion",
+"If your project doubled in features and grew to several teams, how would you evolve the folder structure or repository layout?",
+"monorepo;module boundaries;scaling structure",
+"A strong answer discusses domain-based modules, enforced boundaries, possibly a monorepo with shared packages and build caching, and the cost of tooling. It should relate to ownership and build time."
+],
+[
+"Folder Structure",
+"E",
+"Project Discussion",
+"How would a new developer joining your project find where a given feature lives, and did you do anything to make that easier?",
+"onboarding;discoverability;documentation",
+"The candidate should describe predictable structure, a README or architecture note and naming that maps to features. It shows awareness of developer experience."
+],
+[
+"State Management",
+"E",
+"Project Discussion",
+"In your project, how did you decide where state should live, and what would you change if the app tripled in size?",
+"state placement;local versus global;scaling state",
+"A strong answer separates local, shared and server state, explains why each lives where it does, and names what would move such as to a store or query cache as the app grows. It shows deliberate rather than default choices."
+],
+[
+"State Management",
+"E",
+"Project Discussion",
+"Which state management approach did you use in your project and what made it suitable?",
+"state library choice;context or store;suitability",
+"The candidate should name the tool, such as context, Redux, Zustand, Pinia or signals, and relate it to app complexity and team knowledge. Reasons should go beyond popularity."
+],
+[
+"State Management",
+"M",
+"Project Discussion",
+"How did you separate server state, such as fetched data, from UI state in your project, and what benefits did that bring?",
+"server state;UI state;caching library",
+"A good answer explains that server data has caching, staleness and sync concerns and was handled with a query library or dedicated layer, while UI state stayed local. Benefits include less boilerplate and fewer stale bugs."
+],
+[
+"State Management",
+"M",
+"Project Discussion",
+"Was there any state in your project that you regretted putting in a global store? What went wrong?",
+"global state pitfalls;coupling;re-renders",
+"Strong answers give a real example such as form or modal state in a global store causing coupling or re-renders, and how it was moved. It demonstrates learning from experience."
+],
+[
+"State Management",
+"M",
+"Project Discussion",
+"How did you derive values such as filtered lists or totals in your project without duplicating or desynchronising state?",
+"derived state;selectors;single source of truth",
+"The candidate should explain computing derived data from a single source via selectors, memoised computed values or inline calculation, avoiding copying state into more state. They should mention the bugs duplicated state causes."
+],
+[
+"State Management",
+"M",
+"Project Discussion",
+"Describe how you kept URL, form and application state consistent in a screen of your project, such as filters reflected in the address bar.",
+"URL as state;synchronisation;shareable links",
+"A strong answer treats the URL as a source of truth for filters, pagination or tabs, explains syncing with query parameters, and notes benefits of shareable and back-button-friendly views."
+],
+[
+"State Management",
+"M",
+"Project Discussion",
+"How did you handle state updates that depend on asynchronous operations in your project, such as race conditions or out-of-order responses?",
+"async state;race conditions;cancellation",
+"Good answers describe cancelling requests with AbortController, ignoring stale responses, using request ids or a query library, and a concrete bug where order mattered."
+],
+[
+"State Management",
+"H",
+"Project Discussion",
+"Did you implement optimistic updates in your project? Explain how you handled rollback and conflicts if the server rejected the change.",
+"optimistic updates;rollback;conflict handling",
+"A strong answer applies the UI change immediately, stores the previous value, rolls back and informs the user on failure, and reconciles with server truth. It should discuss when optimistic updates are inappropriate."
+],
+[
+"State Management",
+"H",
+"Project Discussion",
+"How did you test your state logic in your project, and how did the design of your state layer make that easier or harder?",
+"state testing;pure reducers;test isolation",
+"The candidate should talk about pure reducers or isolated store tests, mocking network boundaries, and testing behaviour rather than implementation. It shows testability was considered in the design."
+],
+[
+"State Management",
+"H",
+"Project Discussion",
+"What persistence did you use for state in your project, such as local storage or session, and what risks and migration issues did you consider?",
+"state persistence;storage versioning;sensitive data",
+"A strong answer covers what was persisted, schema versioning so old data does not break the app, expiry, size limits and not storing secrets. It shows an awareness of real-world persistence pitfalls."
+],
+[
+"State Management",
+"E",
+"Project Discussion",
+"What is one piece of state in your project that you kept local to a component on purpose, and why?",
+"local state;encapsulation;avoid over-globalising",
+"A good answer picks an example like a dropdown open flag, explains that nothing else needs it, and that keeping it local reduces coupling and re-renders."
+],
+[
+"Routing",
+"E",
+"Project Discussion",
+"How is navigation structured in your project, and which routing library or mechanism did you use?",
+"route structure;routing library;navigation",
+"The candidate should outline the main routes, the router used and how layouts are shared. Clarity on page hierarchy shows a good grasp of the app."
+],
+[
+"Routing",
+"E",
+"Project Discussion",
+"How did your project handle unknown URLs and pages the user was not allowed to see?",
+"404 handling;fallback routes;access control",
+"A good answer describes a catch-all not-found route with helpful navigation and handling of forbidden pages via redirect or a message. It should distinguish not found from unauthorised."
+],
+[
+"Routing",
+"M",
+"Project Discussion",
+"How did you implement protected routes in your project, and what happened to a user who landed on one while logged out?",
+"route guards;redirect after login;auth state",
+"A strong answer shows a guard component or loader check, redirecting to login while preserving the intended destination, and mentions that client guards are UX only with the server enforcing real access."
+],
+[
+"Routing",
+"M",
+"Project Discussion",
+"Did you use dynamic route parameters or nested routes in your project? Give an example and how you validated the parameters.",
+"dynamic routes;nested layouts;parameter validation",
+"The candidate should give a real route such as a detail page by id, describe parsing and validating the param, and handling invalid or missing data. Nested layout reuse is a bonus."
+],
+[
+"Routing",
+"M",
+"Project Discussion",
+"How did you split code by route in your project, and how did you handle the loading experience when a lazy route was fetched?",
+"route-based code splitting;lazy loading;suspense or fallback",
+"Good answers explain dynamic imports per route, a fallback UI, and prefetching likely next routes. They should note measuring the improvement in initial bundle size."
+],
+[
+"Routing",
+"M",
+"Project Discussion",
+"How did you manage scroll position, focus and page titles when users navigated between routes in your project?",
+"scroll restoration;focus management;document title",
+"A strong answer covers resetting or restoring scroll, moving focus for screen reader users, updating titles per route and announcing changes. It shows attention to accessibility and polish."
+],
+[
+"Routing",
+"M",
+"Project Discussion",
+"How did you deal with unsaved changes when a user tried to leave a page in your project?",
+"navigation blocking;beforeunload;data loss prevention",
+"The candidate should describe a confirm prompt via router blocking and beforeunload, tracking dirty state, and avoiding annoying prompts when nothing changed. Draft saving is an alternative."
+],
+[
+"Routing",
+"H",
+"Project Discussion",
+"How would you handle deep links, back-button behaviour and shareable URLs for a complex multi-step flow like the ones in your project?",
+"deep linking;history management;step state in URL",
+"A strong answer puts step and key state in the URL or history, validates that earlier steps are complete, and handles replace versus push so back behaves sensibly. It should consider reload and sharing edge cases."
+],
+[
+"Routing",
+"H",
+"Project Discussion",
+"If your project had to support server-rendered pages and client navigation together, how would routing and data loading need to be arranged to avoid duplicate fetches or flashes?",
+"SSR routing;data loaders;hydration",
+"A good answer explains route-level data loaders running on the server and reusing results on the client after hydration, avoiding refetch, and handling transitions with pending states. It shows full-stack routing understanding."
+],
+[
+"API Integration",
+"E",
+"Project Discussion",
+"How does your frontend talk to the backend in your project, and what tool or wrapper do you use for requests?",
+"HTTP client;fetch or axios;API layer",
+"The candidate should name the client and explain any wrapper that centralises base URL, headers and error handling. A single API layer rather than scattered calls is a good sign."
+],
+[
+"API Integration",
+"E",
+"Project Discussion",
+"Who defined the API contract in your project, and what did you do when the backend was not ready yet?",
+"API contract;mocking;parallel development",
+"A strong answer mentions agreeing on a schema or OpenAPI spec, then using mock servers, fixtures or MSW to keep working. It shows collaboration with backend developers."
+],
+[
+"API Integration",
+"M",
+"Project Discussion",
+"How did you structure your API calls in the code so components did not need to know URLs or response shapes?",
+"API abstraction;separation of concerns;data mapping",
+"Good answers describe service modules or hooks that return typed, mapped data, shielding components from backend naming and shape changes. They should explain the maintenance benefit."
+],
+[
+"API Integration",
+"M",
+"Project Discussion",
+"How did you handle authentication tokens and automatic refresh in your API layer?",
+"token handling;interceptors;refresh flow",
+"A strong answer covers attaching tokens through an interceptor, refreshing on 401 once, queuing concurrent requests during refresh, and logging out on failure. Secure storage choices should be mentioned."
+],
+[
+"API Integration",
+"M",
+"Project Discussion",
+"How did you deal with pagination or large lists coming from your API in your project?",
+"pagination;infinite scroll;cursor versus offset",
+"The candidate should explain the style used, why, and how the UI handled page changes, loading and empty results. Knowledge of cursor pagination advantages for changing data is a plus."
+],
+[
+"API Integration",
+"M",
+"Project Discussion",
+"What did you do to avoid sending redundant requests in your project, such as duplicate calls on rapid typing or repeated mounts?",
+"debouncing;request deduplication;caching",
+"A good answer describes debouncing search input, caching or deduplicating via a query library, and cancelling outdated requests. It should give a measured effect where possible."
+],
+[
+"API Integration",
+"M",
+"Project Discussion",
+"How did your project cope when the API response shape changed or a field was missing unexpectedly?",
+"runtime validation;defensive parsing;contract drift",
+"Strong answers talk about runtime validation with schemas, safe defaults, typed mapping layers, and contract tests or monitoring. They should show that types alone do not guarantee runtime safety."
+],
+[
+"API Integration",
+"H",
+"Project Discussion",
+"Did you face CORS, rate limits or timeouts when integrating the API in your project? How did you diagnose and solve them?",
+"CORS;rate limiting;timeouts and retries",
+"The candidate should explain the cause of the real issue, such as server headers or a dev proxy for CORS, backoff for rate limits and timeouts with retry for idempotent calls. Diagnosis steps in network tools matter."
+],
+[
+"API Integration",
+"H",
+"Project Discussion",
+"Would REST, GraphQL or another approach have suited your project better, and what would change in your frontend code?",
+"REST versus GraphQL;over-fetching;client caching",
+"A strong answer compares data shape needs, over and under-fetching, caching complexity and tooling, and says honestly what would be gained or lost. It should ground the comparison in the project's screens."
+],
+[
+"API Integration",
+"E",
+"Project Discussion",
+"How did you keep API keys and environment-specific URLs out of your frontend source in your project?",
+"environment variables;config per environment;secrets exposure",
+"A good answer uses build-time environment variables for base URLs, and explains that anything shipped to the browser is public so true secrets belong server-side."
+],
+[
+"Loading and Error States",
+"E",
+"Project Discussion",
+"What does the user see in your project while data is loading, and why did you choose that approach?",
+"loading indicators;skeletons;perceived performance",
+"The candidate should describe spinners or skeleton screens and justify the choice by layout stability and perceived speed. Awareness of avoiding flashes for fast responses is a plus."
+],
+[
+"Loading and Error States",
+"E",
+"Project Discussion",
+"How does your project present an error to the user when an API request fails?",
+"error messages;user-friendly feedback;retry option",
+"A good answer shows clear, non-technical messages, a way to retry or recover, and no raw stack traces. It should reflect empathy for the user."
+],
+[
+"Loading and Error States",
+"M",
+"Project Discussion",
+"How did you design the empty, loading, error and success states for a data-driven screen in your project?",
+"UI state matrix;empty states;consistency",
+"A strong answer treats these as explicit states modelled in code, perhaps via a status union, and designs each with helpful content. It shows avoiding impossible states like loading with data and error together."
+],
+[
+"Loading and Error States",
+"M",
+"Project Discussion",
+"How did you differentiate between errors you can recover from and those you cannot in your project, such as network failure versus a validation error?",
+"error classification;recoverable errors;status codes",
+"The candidate should map status and error types to different handling, such as retry for network or 5xx and field messages for 4xx validation, and redirect for 401. Clear categorisation shows maturity."
+],
+[
+"Loading and Error States",
+"M",
+"Project Discussion",
+"Did you use error boundaries or a global error handler in your project? What did they catch and what did they not?",
+"error boundaries;global handlers;uncaught errors",
+"A good answer explains boundaries catching render errors but not async or event handler errors, and how global handlers and reporting filled the gap. A friendly fallback UI should be mentioned."
+],
+[
+"Loading and Error States",
+"M",
+"Project Discussion",
+"How did you avoid layout shift or flicker between loading and loaded states in your project?",
+"layout stability;skeleton dimensions;minimum display time",
+"Strong answers describe reserving space with fixed dimensions, skeletons matching content, delaying spinners briefly and keeping old data visible during refetch. CLS awareness is a plus."
+],
+[
+"Loading and Error States",
+"M",
+"Project Discussion",
+"How did your project handle slow or flaky networks, including offline users or long-pending requests?",
+"offline handling;timeouts;retry with backoff",
+"The candidate should discuss timeouts, retries with backoff, an offline indicator, and possibly caching or service worker support. They should explain how the user is informed rather than left waiting."
+],
+[
+"Loading and Error States",
+"H",
+"Project Discussion",
+"How did you handle partial failures in your project, such as one widget on a dashboard failing while others load fine?",
+"partial failure;isolated error handling;graceful degradation",
+"A strong answer isolates errors per section with local boundaries and independent queries, so the rest of the page remains usable, and offers per-widget retry. It shows resilient design."
+],
+[
+"Loading and Error States",
+"H",
+"Project Discussion",
+"What was the most confusing loading or error bug you encountered in your project, and how did you track down the root cause?",
+"debugging async states;root cause analysis;reproduction",
+"The candidate should tell a specific story such as a stuck spinner from an unhandled rejection or missed state reset, and describe the debugging steps, fix and the guard added to avoid recurrence."
+],
+[
+"Loading and Error States",
+"E",
+"Project Discussion",
+"What messages or wording did you use for errors in your project, and who reviewed them?",
+"error copy;UX writing;tone",
+"A good answer shows that wording was considered, telling the user what happened and what to do next, ideally reviewed by design or content staff. It shows care for the user experience."
+],
+[
+"Forms and Validation",
+"E",
+"Project Discussion",
+"Which forms exist in your project and how did you build them, with a library or by hand?",
+"form implementation;form library;controlled inputs",
+"The candidate should name the main forms and the approach used, with the reason such as reducing boilerplate or needing fine control. Understanding of the trade-off is the point."
+],
+[
+"Forms and Validation",
+"E",
+"Project Discussion",
+"What validation rules did you apply on the frontend of your project and why did you not rely on them alone?",
+"client-side validation;server-side validation;trust boundary",
+"A good answer lists rules like required, format and length, and states that the server must revalidate because client checks can be bypassed. It shows security awareness."
+],
+[
+"Forms and Validation",
+"M",
+"Project Discussion",
+"When did your forms show validation errors, on blur, on change or on submit, and what drove that decision?",
+"validation timing;user experience;error display",
+"A strong answer explains a deliberate approach such as validating on blur and revalidating on change after an error, to avoid nagging. It should reference user testing or UX reasoning."
+],
+[
+"Forms and Validation",
+"M",
+"Project Discussion",
+"How did you show server-side validation errors next to the right fields in your project?",
+"server errors mapping;field-level messages;error contract",
+"The candidate should describe a consistent error format from the API, mapping it to field names, focusing the first error and handling generic errors. It shows end-to-end thinking."
+],
+[
+"Forms and Validation",
+"M",
+"Project Discussion",
+"How did you make the forms in your project accessible, for example labels, error announcements and keyboard use?",
+"accessible forms;labels and aria;error announcements",
+"Good answers mention proper label association, aria-describedby or aria-live for errors, logical tab order, and not relying on colour alone. They should have actually tested with a keyboard or screen reader."
+],
+[
+"Forms and Validation",
+"M",
+"Project Discussion",
+"How did you prevent double submissions and handle the submitting state in your forms?",
+"double submit prevention;disabled state;idempotency",
+"A strong answer disables or guards the submit while pending, shows progress, handles failure to re-enable, and mentions idempotency keys on the server side for safety."
+],
+[
+"Forms and Validation",
+"M",
+"Project Discussion",
+"How did you structure validation schemas so they could be shared or reused, and did you use a schema library?",
+"validation schemas;reuse;type inference",
+"The candidate should describe a central schema such as with Zod or Yup, reuse across forms or with the backend and type inference. They should note keeping messages and rules in one place."
+],
+[
+"Forms and Validation",
+"H",
+"Project Discussion",
+"Describe the most complex form in your project, such as multi-step, dynamic fields or dependent fields, and how you managed its state and validation.",
+"complex forms;multi-step wizard;dependent validation",
+"A strong answer explains the state shape, per-step validation, handling dynamic field arrays, saving drafts and navigation between steps. Performance with many fields should be mentioned."
+],
+[
+"Forms and Validation",
+"H",
+"Project Discussion",
+"How did you handle file uploads in your project, including size and type checks, progress and failure recovery?",
+"file uploads;progress feedback;client and server checks",
+"The candidate should cover limits and type checks, previews, progress via XHR or fetch streams, cancel and retry, and direct-to-storage presigned URLs. Server validation must still be mentioned."
+],
+[
+"Forms and Validation",
+"E",
+"Project Discussion",
+"What did you do to make long forms in your project less tiring for users, such as autofill, defaults or input types?",
+"input types;autocomplete;form usability",
+"A good answer includes correct input types and autocomplete attributes, sensible defaults, inline hints and grouping fields. This shows attention to mobile and general usability."
+]
+]
